@@ -1,0 +1,31 @@
+---
+/**
+ * Artwork · Dropdown menu molecule (Figma 368:14669 · Desktop; Tablet 367:27646; Mobile 368:20322 — identical).
+ * Seven countries with flags. 145 × 173.
+ */
+import FlagRect from './FlagRect.astro';
+import type { FlagCode } from '../../lib/assets';
+
+const countries: { code: FlagCode; name: string; size?: 'lg' }[] = [
+  { code: 'de', name: 'Germany' },
+  { code: 'ie', name: 'Ireland' },
+  { code: 'nl', name: 'Netherlands' },
+  { code: 'nz', name: 'New Zealand', size: 'lg' },
+  { code: 'es', name: 'Spain' },
+  { code: 'gb', name: 'United Kingdom', size: 'lg' },
+  { code: 'us', name: 'United States', size: 'lg' },
+];
+---
+
+<div aria-hidden="true" class="h-173 w-145">
+  <div class="h-173 w-145 rounded-(--art-radius-swatch) border border-(--art-border-subtle) bg-bg-surface-raised px-1 pt-3 shadow-[0_--spacing(1)_--spacing(1)_0_var(--color-shadow-ring),0_--spacing(4)_--spacing(10)_--spacing(-5)_var(--art-shadow-soft)]">
+    {
+      countries.map((c) => (
+        <div class="flex h-24 items-center gap-5 pl-8 art-type-ui-13 whitespace-nowrap text-text-primary">
+          <FlagRect code={c.code} size={c.size} />
+          {c.name}
+        </div>
+      ))
+    }
+  </div>
+</div>

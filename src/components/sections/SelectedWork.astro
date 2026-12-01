@@ -1,0 +1,28 @@
+---
+/**
+ * "Selected work": featured case study + upcoming ones.
+ * Upcoming cards: 1 column below Desktop, 2 from Desktop (≥ 960) — by mode, not a wrap minimum (D14),
+ * so the grid and the card's own per-mode layout switch at the same breakpoint.
+ */
+import { getCollection } from 'astro:content';
+import Section from '../layout/Section.astro';
+import WorkCardFeatured from './WorkCardFeatured.astro';
+import WorkCardUpcoming from './WorkCardUpcoming.astro';
+
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const published = work.filter((w) => w.data.status === 'published');
+const upcoming = work.filter((w) => w.data.status === 'upcoming');
+---
+
+<Section aria-label="Selected work" class="flex flex-col gap-gap">
+  {published.map((entry) => <WorkCardFeatured entry={entry} />)}
+  {
+    upcoming.length > 0 && (
+      <div class="grid grid-cols-1 gap-gap desktop:grid-cols-2">
+        {upcoming.map((entry, i) => (
+          <WorkCardUpcoming entry={entry} side={i % 2 === 0 ? 'left' : 'right'} />
+        ))}
+      </div>
+    )
+  }
+</Section>

@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import './tokens.generated.css';
+
+@layer base {
+  html {
+    background-color: var(--color-bg-page);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Italic accent fragment inside a heading (brief §11.1.2):
+     same style, italic, its own tracking, colour text/accent-display. */
+  .headline em {
+    font-style: italic;
+    letter-spacing: var(--type-italic-tracking);
+    color: var(--color-text-accent-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-border-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Concave corner piece for BlockLabel / ColorTab (brief §10.2: negative radius, never SVG).
+   A radius/card × radius/card square (12×12) filled with the tab colour except a quarter circle, so the tab blends into its parent edge. */
+@utility concave {
+  position: absolute;
+  width: var(--radius-card);
+  height: var(--radius-card);
+  background: radial-gradient(
+    circle at var(--concave-at),
+    transparent calc(var(--radius-card) - 0.5px),
+    var(--tab-bg) var(--radius-card)
+  );
+  pointer-events: none;
+}
+
+/* Artwork scale layer (components/art/ArtScale.astro, art README rule 10). Values relative to the native Figma size. */
+@layer components {
+  .art-scale {
+    zoom: var(--art-scale-mobile, 1);
+    @variant tablet {
+      zoom: var(--art-scale-tablet, 1);
+    }
+    @variant tablet-l {
+      zoom: var(--art-scale-tablet-l, 1);
+    }
+    @variant desktop {
+      zoom: var(--art-scale-desktop, 1);
+    }
+  }
+}

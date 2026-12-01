@@ -1,0 +1,14 @@
+{
+  "order": 1,
+  "status": "published",
+  "href": "/work/centiment",
+  "headline": "Hired for a facelift. Built *the foundations.*",
+  "summary": "Centiment is an enterprise survey platform. Powerful as Qualtrics. Friendly as Typeform.",
+  "tools": [
+    { "name": "Figma", "logo": "figma", "bg": "#1e1e1e" },
+    { "name": "Linear", "logo": "linear", "bg": "#5e6ad2" },
+    { "name": "Loom", "logo": "loom", "bg": "#625df5" }
+  ],
+  "moreTools": 1,
+  "artLabel": "Figma file structure"
+}

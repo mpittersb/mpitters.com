@@ -1,0 +1,14 @@
+{
+  "order": 2,
+  "status": "upcoming",
+  "releaseLabel": "Releasing dec 2026",
+  "headline": "Started as a note. Became *a product.*",
+  "summary": "Salsa, bachata and kizomba events across Spain. Found by AI on Instagram.",
+  "tools": [
+    { "name": "GitHub", "logo": "github", "bg": "#6e6e6a" },
+    { "name": "Vercel", "logo": "vercel-15", "bg": "#6e6e6a" },
+    { "name": "Convex", "logo": "convex", "bg": "#6e6e6a" },
+    { "name": "Cloudflare", "logo": "cloudflare", "bg": "#6e6e6a" }
+  ],
+  "moreTools": 5
+}

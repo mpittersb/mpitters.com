@@ -1,0 +1,89 @@
+---
+/**
+ * CTA pill (Figma: "CTA · View case study", "Email me").
+ *
+ * Three independent axes:
+ * - variant (style)
+ *     primary   → bg/inverse + text/on-accent
+ *     secondary → bg/surface-raised + text/primary + shadow/float
+ *     outline   → no fill, 1 inset line border/accent + text/primary; disabled: border/divider + text/tertiary
+ *                 (stays outline, no gray fill). Let's talk send (2026-12-01).
+ * - state
+ *     default · hover (opacity 85%) · disabled (no action, gray; brief §6.6: Social Radar / Appical).
+ *     A form button can also be enabled/disabled at runtime (`disabled` attribute): outline follows it.
+ *     `disabled` is a state, not a variant: it applies to any variant.
+ * - layout
+ *     compactBelowMd → icon-only 36×36 circle on Mobile (Figma Variant=Icon only) (decision D5);
+ *     the label stays for screen readers.
+ *
+ * Since 2026-11-30 the code is the reference for this component (Figma is not updated).
+ */
+import ArrowRight from '../../assets/icons/arrow-right-18.svg';
+import ArrowUpRight from '../../assets/icons/arrow-up-right.svg';
+
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'outline';
+  /** State: no action, gray. A link without `href` (and not a form button) is also disabled. */
+  disabled?: boolean;
+  icon?: 'arrow-right' | 'arrow-up-right';
+  external?: boolean;
+  compactBelowMd?: boolean;
+  /** Render a <button> (form submit) instead of a link. */
+  type?: 'submit' | 'button';
+  class?: string;
+}
+
+const {
+  label,
+  href,
+  variant = 'primary',
+  disabled: disabledProp = false,
+  icon = 'arrow-right',
+  external = false,
+  compactBelowMd = false,
+  type,
+  class: className,
+} = Astro.props;
+
+const Icon = icon === 'arrow-right' ? ArrowRight : ArrowUpRight;
+const disabled = disabledProp || (!href && !type);
+const Tag = type ? 'button' : disabled ? 'span' : 'a';
+const outlineEnabled = 'ring-border-accent text-text-primary hover:opacity-85';
+const outlineDisabled = 'cursor-default ring-border-divider text-text-tertiary';
+---
+
+<Tag
+  type={type}
+  disabled={type && disabled ? true : undefined}
+  href={disabled || type ? undefined : href}
+  aria-disabled={disabled && !type ? 'true' : undefined}
+  target={external && !disabled ? '_blank' : undefined}
+  rel={external && !disabled ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'type-button inline-flex shrink-0 items-center gap-8 rounded-pill px-20 py-16 whitespace-nowrap transition-opacity',
+    variant === 'outline'
+      ? [
+          'ring-1 ring-inset',
+          type
+            ? [outlineEnabled, 'cursor-pointer disabled:cursor-default disabled:text-text-tertiary disabled:opacity-100 disabled:ring-border-divider']
+            : disabled
+              ? outlineDisabled
+              : outlineEnabled,
+        ]
+      : disabled
+      ? 'cursor-default bg-border-divider text-text-tertiary'
+      : [
+          'hover:opacity-85',
+          type && 'cursor-pointer',
+          variant === 'primary' && 'bg-bg-inverse text-text-on-accent',
+          variant === 'secondary' && 'bg-bg-surface-raised text-text-primary shadow-float',
+        ],
+    compactBelowMd && 'max-tablet:size-36 max-tablet:justify-center max-tablet:p-0',
+    className,
+  ]}
+>
+  <span class:list={[compactBelowMd && 'max-tablet:sr-only']} data-label>{label}</span>
+  <Icon aria-hidden="true" class="size-12 shrink-0" />
+</Tag>

@@ -1,0 +1,87 @@
+---
+/**
+ * Home "How I work · Map" (Figma "Map card" 352:7346 and the Home artboards; brief §6.4).
+ * Desktop & Tablet L: "Section header" (forced to the Desktop Layout mode in Figma) + world map 868×347,
+ * centred and cropped by the box (never scaled, §14.1.9).
+ * Tablet & Mobile: no map, country pills that wrap (gap 6).
+ * Stats: 4 metric cards, gap 12 both ways on every mode. Mobile wraps (min 161); Tablet & Tablet L 2 × 2; Desktop 4 in a row.
+ * Map dots are SVG masks coloured with tokens (map/land, text/accent-display).
+ */
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import Headline from '../ui/Headline.astro';
+import Chip from '../ui/Chip.astro';
+import MetricGrid from '../ui/MetricGrid.astro';
+import MetricCard from '../ui/MetricCard.astro';
+import TimeZone from '../ui/TimeZone.astro';
+import mapDots from '../../assets/art/map-dots.svg?url';
+import mapHighlighted from '../../assets/art/map-highlighted.svg?url';
+import { countries, remoteStats } from '../../lib/site';
+
+/** Pill groups on the 868×347 map canvas (Figma "Map canvas" 358:5870 → Country pills): each group is a vertical
+ *  auto layout with gap 6, placed by its top-left corner. Later pills paint over earlier ones (DOM order), so a
+ *  pill's shadow never lands on top of the pill below it. */
+/* Oceania ends where New Zealand ended before the groups (339), so it is not cut by the 347 canvas. */
+const pinGroups: { label: string; at: [number, number]; codes: string[] }[] = [
+  { label: 'North America', at: [224, 52], codes: ['ca', 'us'] },
+  { label: 'Europe', at: [474, 10], codes: ['gb', 'ie', 'nl', 'de', 'ch', 'es'] },
+  { label: 'Oceania', at: [620, 259], codes: ['au', 'nz'] },
+];
+const byCode = Object.fromEntries(countries.map((c) => [c.code, c]));
+---
+
+<Section aria-label="How I work">
+  <Box>
+    <Container1920 class="flex flex-col gap-28 pt-20 tablet-l:gap-0 tablet:pt-40 tablet-l:pt-gap">
+      <!-- Header: text at the standard section inset (px-header-padding, like SectionHeader); vertical: Mobile 12 · Tablet 0 · Tablet L / Desktop 28 -->
+      <div class="map-header flex flex-col gap-12 px-header-padding py-12 tablet:py-0 tablet-l:py-28">
+        <p class="type-eyebrow text-text-accent">Remote since 2014</p>
+        <Headline style="heading-xl" class="tablet-l:max-w-429"><em>Remote</em> long before it was the standard.</Headline>
+      </div>
+
+      <!-- Map + list + stats grouped: header → map has no gap while the map is on screen (Tablet L / Desktop);
+           map → stats keeps 28. -->
+      <div class="flex flex-col gap-28">
+        <!-- Map (Tablet L & Desktop). overflow-x-clip crops the sides only, so pill shadows (New Zealand) are not cut at the bottom. -->
+        <div class="-mx-gap hidden h-347 justify-center overflow-x-clip tablet-l:flex" aria-hidden="true">
+          <div class="relative h-347 w-868 shrink-0">
+            <div class="map-layer bg-map-land" style={`--mask:url(${mapDots})`}></div>
+            <div class="map-layer bg-text-accent-display" style={`--mask:url(${mapHighlighted})`}></div>
+            {
+              pinGroups.map((g) => (
+                <div
+                  class="absolute flex flex-col items-start gap-6"
+                  style={`left:round(calc(var(--u) * ${g.at[0]}), var(--u-round));top:round(calc(var(--u) * ${g.at[1]}), var(--u-round))`}
+                >
+                  {g.codes.map((code) => (
+                    <Chip flag={byCode[code].code} label={byCode[code].short ?? byCode[code].name} class="relative" />
+                  ))}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Country list (Tablet & Mobile; also the accessible list on every breakpoint) -->
+        <ul class="flex flex-wrap gap-6 px-4 tablet:px-20 tablet-l:sr-only" aria-label="Countries">
+          {countries.map((c) => <li><Chip flag={c.code} label={c.short ?? c.name} /></li>)}
+        </ul>
+
+        <!-- Stats -->
+        <MetricGrid>
+          <MetricCard label=""><TimeZone /></MetricCard>
+          {remoteStats.map((s) => <MetricCard label={s.label} value={s.value} />)}
+        </MetricGrid>
+      </div>
+    </Container1920>
+  </Box>
+</Section>
+
+<style>
+  .map-layer {
+    position: absolute;
+    inset: 0;
+    mask: var(--mask) center / 100% 100% no-repeat;
+  }
+</style>

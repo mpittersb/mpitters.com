@@ -1,0 +1,221 @@
+---
+/**
+ * Artwork · UI window — Survey builder (Figma 368:15070 "Artwork · Builder card", Centiment 1440 artboard).
+ * Top bar (breadcrumb, Build / Collect / Analyze, collaborators), tool rail, question list with question 2
+ * selected and expanded, and the question settings panel. 1104 wide, rendered inside WindowCard.
+ *
+ * The product screen is drawn at ≈0.72 of the real app (Centiment builder at 1440; 0.951 × 0.756), so sizes are
+ * fractional Figma px. Texts are the real Centiment sizes × 0.72 (2026-11-30, from app screenshots): 18 → 13,
+ * 16 → 11.5, 13 → 9.5, 11 → 8. They do not use the shared art-type-* styles. All colours are Artwork / Portfolio tokens. Collaborator photos are replaced by
+ * initials avatars (no images in art).
+ */
+import BrowserFrame from './BrowserFrame.astro';
+
+/** Inline icons (24-unit viewBox, stroked unless noted). */
+const icons = {
+  editNote: '<path d="M4 6.5h12M4 10.5h12M4 14.5h7"/><path d="M13.5 19.5v-1.75l5.25-5.25 1.75 1.75-5.25 5.25z"/>',
+  logic: '<rect x="3.5" y="4" width="5" height="5"/><rect x="15.5" y="4" width="5" height="5"/><rect x="15.5" y="15" width="5" height="5"/><path d="M8.5 6.5h7M12 6.5v11h3.5"/>',
+  quotas: '<path d="M4.6 18.5a8.5 8.5 0 1 1 14.8 0z"/><path d="M12 15.5l3.5-5"/>',
+  settings:
+    '<circle cx="12" cy="12" r="2.25" fill="currentColor"/><path d="M12 3.2l1.9 2.1 2.8-.5.8 2.8 2.6 1.2-.9 2.7 1.4 2.5-2.4 1.6-.2 2.8-2.8.1L12 20.8l-1.9-2.1-2.8.4-.6-2.8-2.5-1.4 1-2.6-1.3-2.6 2.5-1.4.5-2.8 2.8.3z"/>',
+  more: '<g fill="currentColor" stroke="none"><circle cx="6" cy="12" r="1.25"/><circle cx="12" cy="12" r="1.25"/><circle cx="18" cy="12" r="1.25"/></g>',
+  single: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/>',
+  multiple: '<rect x="4.5" y="4.5" width="15" height="15" rx="1"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+  star: '<path stroke-linejoin="round" d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/>',
+  text: '<path d="M5 10.5h14M5 14h9"/>',
+  upload: '<path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/>',
+  matrix: '<rect x="4.5" y="4.5" width="15" height="15"/><path d="M4.5 9.5h15M4.5 14.5h15M9.5 4.5v15M14.5 4.5v15"/>',
+  dropdown: '<circle cx="12" cy="12" r="8"/><path d="M9.5 11l2.5 2.5 2.5-2.5"/>',
+  nps: '<circle cx="12" cy="12" r="8"/><path d="M12 12V7.5A4.5 4.5 0 1 1 7.5 12z" fill="currentColor" stroke="none"/>',
+  ranking: '<path d="M10 7h10M10 12h10M10 17h10"/><path d="M4.5 6l1.5-1v4"/>',
+  chevronDown: '<path d="M7 10l5 5 5-5"/>',
+  groupAdd:
+    '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.7-4.75 5.5-4.75S13.9 16 14.5 19z"/><path d="M15 5.75a3 3 0 0 1 0 5.5M16.5 14.5c1.9.6 3.2 2.1 3.6 4.5M19.5 4.5v5M17 7h5"/>',
+  displayLogic: '<path d="M12 21v-8L6 6M12 13l6-7M3.5 6.5L6 4l2.5 2.5M15.5 6.5L18 4l2.5 2.5"/>',
+  skipLogic: '<path d="M18 8.5H8a4 4 0 0 0 0 8h9M15 5.5l3 3-3 3"/>',
+  carryForward: '<path d="M3.5 18v-2a5 5 0 0 1 5-5h4M10.5 8l3 3-3 3M14.5 8l3 3-3 3M18.5 8l3 3-3 3"/>',
+};
+
+const tools = [
+  { icon: icons.editNote, label: 'Import editor' },
+  { icon: icons.logic, label: 'Logic' },
+  { icon: icons.quotas, label: 'Quotas' },
+  { icon: icons.settings, label: 'Survey<br>settings', tall: true },
+  { icon: icons.more, label: 'More' },
+];
+const before = [{ n: 1, icon: icons.single, title: 'Which age group are you in?', type: 'Single choice' }];
+const after = [
+  { n: 3, icon: icons.multiple, title: 'Which of these products do you usually buy online?', type: 'Multiple choice' },
+  { n: 4, icon: icons.star, title: 'How would you rate the freshness of your produce?', type: 'Star rating' },
+  { n: 5, icon: icons.text, title: 'What would make you shop with us more often?', type: 'Open text' },
+  { n: 6, icon: icons.upload, title: 'Upload a photo of your last receipt', type: 'File upload' },
+  { n: 7, icon: icons.matrix, title: 'How satisfied are you with each of these services?', type: 'Matrix' },
+  { n: 8, icon: icons.dropdown, title: 'Which delivery slot works best for you?', type: 'Dropdown' },
+  { n: 9, icon: icons.nps, title: 'How likely are you to recommend us to a friend?', type: 'NPS' },
+  { n: 10, icon: icons.ranking, title: 'Rank these features by importance', type: 'Ranking' },
+];
+const options = ['Every week', 'A few times a month', 'Once a month', 'Rarely', 'Never'];
+const settings = [['Optional', 'Subtext', 'Minimum time'], ['Randomize', '“Other” option']];
+const logicLinks = [
+  { icon: icons.displayLogic, label: 'Display logic' },
+  { icon: icons.skipLogic, label: 'Skip logic' },
+  { icon: icons.carryForward, label: 'Carry forward' },
+];
+
+const icon = 'shrink-0 fill-none stroke-current stroke-[1.5]';
+const hairline = 'border-[length:--spacing(0.95)] border-(--art-border-subtle)';
+const small = 'font-sans text-[length:--spacing(8.08)] leading-10';
+const avatar = 'flex size-[--spacing(21.4)] shrink-0 items-center justify-center rounded-full font-sans text-[length:--spacing(8)] leading-none font-[600]';
+---
+
+<BrowserFrame title="Grocery habits 2025">
+  <div class="flex h-[--spacing(656.65)] flex-col text-text-primary">
+    <!-- Top bar -->
+    <div class:list={['relative flex h-[--spacing(34.25)] shrink-0 items-center border-0 border-b pr-9.5 pl-[--spacing(9.46)]', hairline]}>
+      <svg class="size-[--spacing(16.64)] shrink-0" viewBox="0 0 16 16">
+        <path d="M13.2 6.1A5.6 5.6 0 1 1 8.6 2.43" fill="none" stroke="var(--art-showcase-sky-500)" stroke-width="3" />
+        <path d="M10.4 1.2l2.9 1.25-2.55 1.85z" fill="var(--art-showcase-blue-300)" />
+        <circle cx="13.6" cy="5" r="1.1" fill="var(--art-showcase-sky-200)" />
+      </svg>
+      <div class="ml-[--spacing(15.2)] flex gap-6 whitespace-nowrap font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">
+        <span class="text-text-subtle">Acme Research</span>
+        <span class="text-(--art-text-disabled)">›</span>
+        <span>Grocery habits 2025</span>
+      </div>
+      <div class="absolute left-[--spacing(504.9)] flex gap-[--spacing(16.6)] font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">
+        <span class="text-(--art-effect-tab-indicator)">Build</span>
+        <span>Collect</span>
+        <span>Analyze</span>
+      </div>
+      <div class="ml-auto flex items-center">
+        <div class="flex items-center gap-[--spacing(4.76)] text-text-accent">
+          <svg class:list={['size-[--spacing(13.79)] text-(--art-icon-info)', icon]} viewBox="0 0 24 24" set:html={icons.groupAdd} />
+          <span class="font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">Collaborate</span>
+        </div>
+        <div class="ml-[--spacing(12.3)] flex">
+          <span class:list={[avatar, 'bg-(--art-showcase-red-500) text-bg-surface-raised']}>LR</span>
+          <span class:list={[avatar, '-ml-[--spacing(4.76)] bg-(--art-showcase-neutral-900) text-bg-surface-raised ring-[length:--spacing(1.4)] ring-bg-surface-raised']}>DK</span>
+        </div>
+        <span class="mx-[--spacing(10.46)] h-[--spacing(15.2)] w-[--spacing(0.95)] bg-(--art-bg-muted)"></span>
+        <span class:list={[avatar, 'bg-(--art-showcase-amber-400) text-(--art-text-on-warning)']}>AM</span>
+      </div>
+    </div>
+
+    <div class="flex min-h-0 flex-1 overflow-hidden">
+      <!-- Tool rail -->
+      <div class:list={['flex w-[--spacing(64.67)] shrink-0 flex-col border-0 border-r pt-[--spacing(2.85)]', hairline]}>
+        {
+          tools.map(({ icon: path, label, tall }) => (
+            <>
+              <div
+                class:list={[
+                  'flex flex-col items-center gap-[--spacing(3.1)] pt-[--spacing(10.22)] text-center',
+                  tall ? 'h-[--spacing(59.44)]' : 'h-[--spacing(49.93)]',
+                ]}
+              >
+                <svg class:list={['size-[--spacing(16.64)]', icon]} viewBox="0 0 24 24" set:html={path} />
+                <span class={small} set:html={label} />
+              </div>
+              <span class="h-[--spacing(0.95)] shrink-0 bg-(--art-bg-muted)" />
+            </>
+          ))
+        }
+      </div>
+
+      <!-- Question list -->
+      <div class="flex w-[--spacing(845.96)] shrink-0 flex-col gap-[--spacing(7.6)] bg-bg-surface p-[--spacing(10.46)]">
+        {
+          before.map((q) => (
+            <div class:list={['flex h-[--spacing(36.14)] shrink-0 items-center rounded-[--spacing(2.85)] border bg-bg-surface-raised pr-[--spacing(15.7)] pl-[--spacing(15.7)]', hairline]}>
+              <svg class:list={['size-[--spacing(15.22)]', icon]} viewBox="0 0 24 24" set:html={q.icon} />
+              <span class="ml-[--spacing(7.6)] w-[--spacing(18.62)] font-sans text-[length:--spacing(11.5)] leading-[--spacing(14.5)] font-[600]">{q.n}</span>
+              <span class="flex-1 font-sans text-[length:--spacing(13)] leading-[--spacing(17.5)] whitespace-nowrap">{q.title}</span>
+              <span class="w-80 font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)] whitespace-nowrap text-text-subtle">{q.type}</span>
+              <svg class:list={['size-[--spacing(15.22)] text-text-subtle', icon]} viewBox="0 0 24 24" set:html={icons.chevronDown} />
+            </div>
+          ))
+        }
+
+        <!-- Question 2 · selected -->
+        <div class="relative h-[--spacing(259.64)] shrink-0 rounded-[--spacing(2.85)] border-[length:--spacing(1.43)] border-(--art-border-focus) bg-bg-surface-raised">
+          <div class="absolute top-[--spacing(16.6)] left-[--spacing(15.2)] flex items-start">
+            <svg class:list={['mt-[--spacing(0.5)] size-[--spacing(15.22)]', icon]} viewBox="0 0 24 24" set:html={icons.single} />
+            <span class="ml-[--spacing(6.2)] font-sans text-[length:--spacing(11.5)] leading-14 font-[600]">2</span>
+            <div class="ml-[--spacing(4.6)] flex flex-col gap-[--spacing(1.5)]">
+              <p class="whitespace-nowrap font-sans text-[length:--spacing(13)] leading-[--spacing(17.5)]">How often do you shop for groceries online?</p>
+              <p class="whitespace-nowrap text-text-subtle font-sans text-[length:--spacing(11.5)] leading-[--spacing(14.5)]">Think about the last three months.</p>
+            </div>
+          </div>
+          <div class="absolute top-[--spacing(65.1)] left-[--spacing(35.2)] flex flex-col">
+            {
+              options.map((option) => (
+                <div class="flex h-[--spacing(30.43)] items-center gap-[--spacing(9.5)]">
+                  <span class="size-[--spacing(12.7)] rounded-full border-[length:--spacing(1.2)] border-(--art-showcase-sky-400) m-[--spacing(1.26)]" />
+                  <span class="font-sans text-[length:--spacing(11.5)] leading-[--spacing(14.5)]">{option}</span>
+                </div>
+              ))
+            }
+            <span class="mt-[--spacing(8.9)] flex size-[--spacing(18.07)] items-center justify-center rounded-[--spacing(2.85)] bg-(--art-bg-muted) text-(--art-text-muted) font-sans text-[length:--spacing(11.5)] leading-[--spacing(14.5)]">+</span>
+          </div>
+        </div>
+
+        {
+          after.map((q) => (
+            <div class:list={['flex h-[--spacing(36.14)] shrink-0 items-center rounded-[--spacing(2.85)] border bg-bg-surface-raised pr-[--spacing(15.7)] pl-[--spacing(15.7)]', hairline]}>
+              <svg class:list={['size-[--spacing(15.22)]', icon]} viewBox="0 0 24 24" set:html={q.icon} />
+              <span class="ml-[--spacing(7.6)] w-[--spacing(18.62)] font-sans text-[length:--spacing(11.5)] leading-[--spacing(14.5)] font-[600]">{q.n}</span>
+              <span class="flex-1 font-sans text-[length:--spacing(13)] leading-[--spacing(17.5)] whitespace-nowrap">{q.title}</span>
+              <span class="w-80 font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)] whitespace-nowrap text-text-subtle">{q.type}</span>
+              <svg class:list={['size-[--spacing(15.22)] text-text-subtle', icon]} viewBox="0 0 24 24" set:html={icons.chevronDown} />
+            </div>
+          ))
+        }
+      </div>
+
+      <!-- Settings panel -->
+      <div class:list={['relative flex min-w-0 flex-1 flex-col border-0 border-l', hairline]}>
+        <div class:list={['flex h-[--spacing(41.85)] shrink-0 items-center gap-[--spacing(6.2)] border-0 border-b px-[--spacing(9.04)]', hairline]}>
+          <span class="flex h-[--spacing(22.83)] w-[--spacing(76.08)] items-center justify-center border-[length:--spacing(0.95)] border-(--art-border-strong) font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">Preview</span>
+          <span class="flex h-[--spacing(22.83)] w-[--spacing(76.08)] items-center justify-center bg-(--art-bg-accent) text-text-on-accent font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">Publish</span>
+        </div>
+        <div class:list={['flex h-[--spacing(29.48)] shrink-0 items-center gap-[--spacing(16.6)] border-0 border-b px-[--spacing(9.04)] font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]', hairline]}>
+          <span class="text-(--art-effect-tab-indicator)">Question</span>
+          <span class="text-text-subtle">Navigator</span>
+        </div>
+        <div class="mx-[--spacing(6.18)] mt-[--spacing(7.6)] flex h-[--spacing(29)] items-center rounded-[--spacing(1.43)] border-[length:--spacing(0.95)] border-(--art-border-strong) pr-[--spacing(5.6)] pl-[--spacing(5.7)]">
+          <svg class:list={['size-[--spacing(15.22)]', icon]} viewBox="0 0 24 24" set:html={icons.single} />
+          <span class="ml-[--spacing(7.6)] flex-1 font-sans text-[length:--spacing(11.5)] leading-[--spacing(14.5)]">Single select</span>
+          <svg class:list={['size-[--spacing(13.79)] text-text-subtle', icon]} viewBox="0 0 24 24" set:html={icons.chevronDown} />
+        </div>
+        <div class="mt-[--spacing(6.2)] flex flex-col">
+          {
+            settings.map((group, g) => (
+              <>
+                {g > 0 && <span class="mt-[--spacing(5.23)] mb-[--spacing(4.28)] h-[--spacing(0.95)] bg-(--art-bg-muted)" />}
+                <div class="flex flex-col px-[--spacing(12.36)]">
+                  {group.map((label) => (
+                    <div class="flex h-[--spacing(24.25)] items-center justify-between">
+                      <span class="font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">{label}</span>
+                      <span class="size-[--spacing(11.41)] rounded-(--art-radius-checkbox) border-[length:--spacing(0.95)] border-(--art-border-input)" />
+                    </div>
+                  ))}
+                </div>
+              </>
+            ))
+          }
+          <span class="mx-[--spacing(12.36)] mt-[--spacing(4.76)] flex h-[--spacing(22.83)] items-center justify-center rounded-[--spacing(1.43)] bg-(--art-bg-muted) font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">Suggested choices</span>
+        </div>
+        <div class:list={['absolute inset-x-0 bottom-0 flex h-[--spacing(77.04)] flex-col gap-[--spacing(9.04)] border-0 border-t px-[--spacing(12.36)] pt-[--spacing(10.46)]', hairline]}>
+          {
+            logicLinks.map(({ icon: path, label }) => (
+              <div class="flex items-center gap-[--spacing(6.2)] text-text-accent">
+                <svg class:list={['size-[--spacing(12.36)] text-(--art-icon-info)', icon]} viewBox="0 0 24 24" set:html={path} />
+                <span class="font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">{label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</BrowserFrame>

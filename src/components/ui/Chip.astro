@@ -1,0 +1,47 @@
+---
+/**
+ * "Chip" (Figma "Country chip" 42:2524 + the Centiment tool pills): one pill with a round media (flag or tool logo) and a label.
+ * Used by the Home map / country list and the Centiment intro tools (Matías, 2026-12-01: one component for both).
+ *
+ * Values from the Centiment tool pills (1:1 px, D13): inset 4, end 12. Gap icon → text 8 (Matías, 2026-12-01; was 4).
+ * Text type-chip (13 on every mode), icon 24, logo 12 (Matías, 2026-12-01: bigger text and icon, same padding).
+ *
+ * Variants (Matías, 2026-12-01): `shadow` (default, shadow/chip: Home map + country list) · `shadow={false}` (flat: Centiment hero tools).
+ */
+import Flag from './Flag.astro';
+import { logos, type FlagCode } from '../../lib/assets';
+
+interface Props {
+  label: string;
+  /** Round flag (countries). */
+  flag?: FlagCode;
+  /** Tool logo key (lib/assets) on its brand background. */
+  logo?: string;
+  /** Brand background behind the logo (artwork/brand colour, passed as data). */
+  bg?: string;
+  /** shadow/chip under the pill. false = flat variant (Centiment hero). */
+  shadow?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { label, flag, logo, bg, shadow = true, class: className, style } = Astro.props;
+
+const ICON = 24;
+const u = (n: number) => `calc(var(--u) * ${n})`;
+---
+
+<span
+  class:list={['type-chip inline-flex items-center gap-8 rounded-pill bg-bg-surface-raised py-4 pr-12 pl-4 whitespace-nowrap text-text-primary', shadow && 'shadow-chip', className]}
+  style={style}
+>
+  {flag && <Flag code={flag} size={ICON} />}
+  {
+    logo && (
+      <span class="flex shrink-0 items-center justify-center rounded-pill" style={`width:${u(ICON)};height:${u(ICON)};background-color:${bg}`}>
+        <img src={logos[logo]?.src} alt="" style={`max-width:${u(ICON / 2)};max-height:${u(ICON / 2)}`} />
+      </span>
+    )
+  }
+  {label}
+</span>

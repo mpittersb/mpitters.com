@@ -1,0 +1,69 @@
+---
+/**
+ * "Color tab" (Figma 225:3831): accent selector as a negative-radius tab on the hero box (brief §6.3).
+ * Radio group: one swatch selected, Blue by default. Each swatch shows its own Accent mode
+ * (left half accent, right half accent-tint) by setting data-accent on the dot itself.
+ * Horizontal + inset on the top edge from Tablet up; vertical in the top-right corner on Mobile.
+ * Behaviour: src/scripts/accent.ts
+ * PENDIENTE: switching accent is not enabled yet. The swatches render (Blue selected) but are
+ * disabled; set ACCENT_SWITCHING to true to turn the picker on.
+ */
+import BlockLabel from './BlockLabel.astro';
+import { tokens } from '../../styles/tokens.generated';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const modes = Object.keys(tokens.accentModes);
+const ACCENT_SWITCHING = false;
+---
+
+<BlockLabel
+  edge="top"
+  align="end"
+  alignTablet="inset"
+  insetSide="right"
+  surface="raised"
+  class={className}
+  bodyClass="h-auto! pt-0! pb-12! pl-12 pr-0 tablet:px-12"
+>
+  <fieldset data-accent-picker class="flex flex-col gap-4 tablet:flex-row">
+    <legend class="sr-only">Accent colour</legend>
+    {
+      modes.map((mode) => (
+        <label
+          class:list={[
+            'relative flex size-20 items-center justify-center rounded-pill',
+            ACCENT_SWITCHING && 'cursor-pointer',
+          ]}
+        >
+          <input
+            type="radio"
+            name="accent"
+            value={mode}
+            checked={mode === tokens.accentDefault}
+            disabled={!ACCENT_SWITCHING}
+            class:list={[
+              'peer absolute inset-0 appearance-none rounded-pill',
+              ACCENT_SWITCHING && 'cursor-pointer',
+            ]}
+            aria-label={mode[0].toUpperCase() + mode.slice(1)}
+          />
+          <span class="pointer-events-none absolute inset-0 rounded-pill border-[length:--spacing(2)] border-transparent peer-checked:border-text-accent-display peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-border-accent" />
+          <span
+            data-accent={mode}
+            class="pointer-events-none size-12 rounded-pill bg-[linear-gradient(90deg,var(--color-accent)_50%,var(--color-accent-tint)_50%)]"
+            aria-hidden="true"
+          />
+        </label>
+      ))
+    }
+  </fieldset>
+</BlockLabel>
+
+<script>
+  import { initAccentPicker } from '../../scripts/accent';
+  initAccentPicker();
+</script>

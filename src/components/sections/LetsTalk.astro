@@ -1,0 +1,245 @@
+---
+/**
+ * "Let's talk" (Figma 352:5527: Desktop 352:5525 / Mobile 352:5526; brief §6.1 and §13.4).
+ * A single sentence with two inline fields. States 1–8 from "Let's talk · States" are driven by
+ * src/scripts/lets-talk.ts through data-state on the form.
+ *
+ * Text: Heading/LG, which follows the Layout mode like everything else (the Desktop mode forced on the
+ * Tablet / Tablet L instances in Figma was not intentional, 2026-11-30).
+ *
+ * Send (2026-12-01, every breakpoint and device): Send button, `outline` variant, under the sentence, aligned left.
+ * Disabled until both fields are valid. Clicking it while disabled shows what is missing next to it (vertically
+ * centred); the disabled button has no pointer events, so the click reaches its row. Enter in the email field
+ * does the same. No "Press Enter" hint.
+ * Sentence → send row (per breakpoint, D15): 28 · 28 · 28 · 40 (form gap 8 + mt 20 / 32). The helper
+ * ("Your best email", absolute under the email field) fits inside that gap.
+ *
+ * `preview` freezes one state for /lab/lets-talk (values, focus, error, success weekday).
+ */
+import { Image } from 'astro:assets';
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import InfoPill from '../ui/InfoPill.astro';
+import BlockLabel from '../ui/BlockLabel.astro';
+import Button from '../ui/Button.astro';
+import photo from '../../assets/photos/matt-lets-talk.png';
+import { site } from '../../lib/site';
+import { SENDING, successMessage, type LetsTalkState } from '../../scripts/lets-talk';
+
+interface Props {
+  /** Section id (anchor). Lab previews pass their own so ids stay unique. */
+  id?: string;
+  preview?: {
+    state: LetsTalkState;
+    name?: string;
+    email?: string;
+    focus?: 'name' | 'email';
+    error?: string;
+    /** Weekday for the success message. */
+    day?: string;
+  };
+}
+
+const { id = 'lets-talk', preview } = Astro.props;
+const helperId = `${id}-helper`;
+const errorId = `${id}-error`;
+// Enabled only when both fields are valid (filled); while sending it reads "Sending…" (clicks ignored).
+const sendDisabled = preview?.state !== 'filled' && preview?.state !== 'sending';
+const sendLabel = preview?.state === 'sending' ? SENDING : 'Send';
+const successHtml =
+  preview?.state === 'success' ? successMessage(preview.name ?? '', preview.email ?? '', site.timeZone, preview.day) : undefined;
+---
+
+<Section id={id} aria-label="Contact">
+  <Box class="max-tablet:pb-180">
+    <Container1920 class="relative flex gap-gap">
+      <!-- Visual (Tablet up, max 232): photo + pills, slides out to the left when the form reaches its minimum (268).
+           The "Let's talk" pill sticks out 37 to the left of this column (−13 −38 +14); the form absorbs the margin.
+           Tablet / Tablet L: ml-17 → pill 12 from the viewport edge (column starts at 32).
+           Desktop: ml-37 → pill's left edge lines up with the content edge of the cards above. -->
+      <div class="relative tablet:ml-17 desktop:ml-37 hidden max-w-232 flex-1 self-stretch tablet:block">
+        <!-- Figma "Push top": if the box is taller than the photo, the photo sticks to the bottom;
+             otherwise it starts at the top and is cut at the bottom (brief §13.4).
+             "Let's talk" goes under the person (Figma: "Pill layer" below "Photo clip"). -->
+        <!-- Clipped vertically like the photo layer (the pill still sticks out on the left): otherwise the 364
+             photo frame overflows the box and adds empty scroll below the footer. -->
+        <div class="absolute -top-26 right-0 -bottom-13 -left-13 flex flex-col items-end overflow-y-clip pr-12">
+          <div class="min-h-px flex-1"></div>
+          <div class="relative h-364 w-219 shrink-0">
+            <InfoPill icon="chat" eyebrow="Contact" value="Let's talk" class="absolute top-42 -left-38" />
+          </div>
+        </div>
+        <!-- Photo clip = the box's edge on the left and bottom (gap + column margin: 12 + 17 / 12 + 37), so when the
+             photo slides out to the left it is cut by the box itself and its rounded corner matches the box's. -->
+        <div class="pointer-events-none absolute -top-26 right-0 -bottom-gap -left-29 desktop:-left-49 flex flex-col items-end overflow-hidden rounded-bl-box pr-12">
+          <div class="min-h-px flex-1"></div>
+          <Image src={photo} alt={site.name} widths={[219, 438]} sizes="219px" class="h-364 w-219 max-w-none shrink-0 object-cover object-bottom" />
+        </div>
+        <InfoPill icon="linkedin" eyebrow="Find me on" value="Linkedin" href={site.linkedin} external class="absolute right-47 -bottom-39" />
+      </div>
+
+      <!-- Form -->
+      <form
+        class="lets-talk relative flex min-w-0 flex-1 flex-col gap-8 rounded-inner rounded-tl-none bg-bg-surface-raised p-24 pt-56 tablet:min-w-268 tablet:p-32 tablet:pt-64 desktop:p-48 desktop:pt-80"
+        data-lets-talk
+        data-state={preview?.state ?? 'empty'}
+        data-preview={preview ? '' : undefined}
+        data-home-tz={site.timeZone}
+        action="/api/contact"
+        method="post"
+        novalidate
+      >
+        <BlockLabel edge="top" align="start" surface="surface" label="Send me a message" class="absolute top-0 left-0" />
+
+        <p class="lets-talk__message type-heading-lg" data-message>
+          Hey Matías, I'm&nbsp;
+          <span class="lets-talk__field"
+            ><input
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-label="Your name"
+              enterkeyhint="next"
+              value={preview?.name}
+              data-filled={preview?.name ? '' : undefined}
+              data-focus={preview?.focus === 'name' ? '' : undefined}
+              data-field="name"
+            />.</span
+          >{' '}
+          I'd love to start a conversation with you. Please reach me at&nbsp;
+          <span class="lets-talk__field lets-talk__field--email"
+            ><input
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              aria-label="Your email"
+              aria-describedby={helperId}
+              enterkeyhint="send"
+              value={preview?.email}
+              data-filled={preview?.email ? '' : undefined}
+              data-focus={preview?.focus === 'email' ? '' : undefined}
+              data-field="email"
+            />.<span id={helperId} class="lets-talk__helper type-helper">Your best email</span></span
+          >
+        </p>
+
+        <p class="lets-talk__message lets-talk__success type-heading-lg" data-success aria-live="polite" set:html={successHtml} />
+        <!-- Send row: button + what is missing (or send failure), vertically centred. -->
+        <div class="lets-talk__submit mt-20 desktop:mt-32 flex items-center gap-16" data-submit-row>
+          <Button label={sendLabel} type="submit" variant="outline" disabled={sendDisabled} />
+          <p id={errorId} class="type-body-lg min-w-0 text-text-warning" data-error aria-live="assertive" hidden={!preview?.error}>{preview?.error}</p>
+        </div>
+      </form>
+    </Container1920>
+
+    <!-- Mobile: photo row at the bottom (235 tall), cut on the left at 390 then centred (brief §13.4) -->
+    <div class="absolute inset-x-0 bottom-0 h-235 tablet:hidden">
+      <!-- "Let's talk" under the person, LinkedIn over it. -->
+      <div class="lets-talk-photo absolute bottom-0 h-234 w-219">
+        <InfoPill icon="chat" eyebrow="Contact" value="Let's talk." class="absolute top-117 left-184" />
+      </div>
+      <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-b-box">
+        <Image src={photo} alt={site.name} widths={[219, 438]} sizes="219px" class="lets-talk-photo absolute bottom-0 h-234 w-219 max-w-none object-cover object-top" />
+      </div>
+      <div class="lets-talk-photo absolute bottom-0 h-234 w-219">
+        <InfoPill icon="linkedin" eyebrow="Find me on" value="Linkedin" href={site.linkedin} external class="absolute top-213 left-59" />
+      </div>
+    </div>
+  </Box>
+</Section>
+
+<style>
+  .lets-talk__message {
+    color: var(--color-text-primary);
+  }
+
+  .lets-talk__field {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+  }
+  .lets-talk__field input {
+    font: inherit;
+    letter-spacing: inherit;
+    font-style: italic;
+    color: var(--color-text-accent-display);
+    caret-color: var(--color-text-accent-display);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-text-subtle);
+    padding: 0;
+    outline: none;
+    /* Figma "Blank": 92 at 29px (≈ 3.2em) and 137 (≈ 4.7em) for the email. */
+    min-width: 3.2em;
+    width: 3.2em;
+  }
+  .lets-talk__field--email input {
+    min-width: 4.7em;
+    width: 4.7em;
+  }
+  .lets-talk__field input:focus,
+  .lets-talk__field input[data-focus] {
+    border-bottom-color: var(--color-border-accent);
+  }
+  /* With text: no blank line and no minimum width; the width follows the text (set by lets-talk.ts). */
+  .lets-talk__field input[data-filled] {
+    min-width: 0;
+    border-bottom-color: transparent;
+  }
+
+  /* "Your best email": always under the email field, absolutely positioned (brief §6.1).
+     Figma: 10 below the field and 8 in on Mobile, 7 below and flush left from Tablet up. */
+  .lets-talk__helper {
+    position: absolute;
+    left: calc(var(--u) * 8);
+    top: calc(100% + var(--u) * 10);
+    color: var(--color-text-tertiary);
+    white-space: nowrap;
+  }
+  @media (min-width: 512px) {
+    .lets-talk__helper {
+      left: 0;
+      top: calc(100% + var(--u) * 7);
+    }
+  }
+  [data-state='typing-email'] .lets-talk__helper,
+  [data-state='filled'] .lets-talk__helper {
+    visibility: hidden;
+  }
+
+  .lets-talk__success {
+    display: none;
+  }
+  .lets-talk__success :global(em) {
+    font-style: italic;
+    color: var(--color-text-accent-display);
+  }
+  [data-state='success'] [data-message] {
+    display: none;
+  }
+  [data-state='success'] .lets-talk__success {
+    display: block;
+  }
+  [data-state='success'] .lets-talk__submit {
+    display: none;
+  }
+  /* Disabled: the click goes to the row, which shows what is missing (lets-talk.ts). */
+  .lets-talk__submit :global(button:disabled) {
+    pointer-events: none;
+  }
+
+  /* Mobile photo (Figma "Photo row": −27 → right edge, push right min 64): moves 1:1 to the right
+     until centred, then stays centred (brief §13.4). */
+  .lets-talk-photo {
+    left: min(calc(100% - var(--u) * 283), calc(50% - var(--u) * 123));
+  }
+</style>
+
+<script>
+  import { initLetsTalk } from '../../scripts/lets-talk';
+  initLetsTalk();
+</script>

@@ -1,0 +1,13 @@
+---
+/**
+ * First-level section (brief §9.2.2): horizontal padding = space/page-margin, never vertical padding.
+ * Vertical spacing between sections comes from the parent (`gap-gap`).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'section'> & { as?: 'section' | 'div' | 'header' | 'footer' | 'nav' };
+
+const { as: Tag = 'section', class: className, ...rest } = Astro.props;
+---
+
+<Tag class:list={['px-page-margin', className]} {...rest}><slot /></Tag>

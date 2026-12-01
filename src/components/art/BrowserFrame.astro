@@ -1,0 +1,34 @@
+---
+/**
+ * Shared browser-window chrome for the product UI windows (Figma: "Browser frame" 411:14648 / "Artwork · Builder card"
+ * 411:16536, Centiment Desktop artboard). The windows kept their size in the real-px Figma (2026-11-30): 1104 wide,
+ * radius radius/24 (primitive, not radius/media) → glass frame (8 inset) → 1088 window (radius/card) with a 22.5 title bar
+ * (traffic-light dots + optional page title, 9/11) and the product screen as the default slot.
+ * The slot sets its own height (the frame wraps it). Root is aria-hidden: WindowCard gives the accessible name.
+ *
+ *   <BrowserFrame title="Grocery habits 2025">…screen…</BrowserFrame>
+ */
+interface Props {
+  /** Page title shown in the title bar, after the dots. Optional. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+const dots = ['bg-(--art-browser-close)', 'bg-(--art-browser-minimize)', 'bg-(--art-browser-maximize)'];
+---
+
+<div
+  aria-hidden="true"
+  class="w-1104 rounded-[--spacing(24)] border border-(--art-border-frame) bg-(--art-bg-glass) p-7 shadow-[0_calc(var(--u)*40)_calc(var(--u)*80)_calc(var(--u)*-40)_var(--color-shadow-drop)]"
+>
+  <div class="flex flex-col overflow-hidden rounded-card border border-(--art-border-frame) bg-bg-surface-raised">
+    <!-- Title bar -->
+    <div class="flex h-22.5 shrink-0 items-center gap-16 border-b border-(--art-border-subtle) bg-bg-surface pl-8.5">
+      <div class="flex gap-5">
+        {dots.map((bg) => <span class:list={['size-8 rounded-full', bg]} />)}
+      </div>
+      {title && <p class="whitespace-nowrap text-(--art-text-muted) font-sans text-[length:--spacing(9)] leading-[--spacing(11)]">{title}</p>}
+    </div>
+    <slot />
+  </div>
+</div>

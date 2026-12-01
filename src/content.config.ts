@@ -1,0 +1,29 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/**
+ * Case studies (tech-brief §8). Teasers on the home and case-study pages read from here,
+ * so adding Social Radar / Appical is filling data, not touching components.
+ *
+ * Headlines use *asterisks* around the italic accent fragment (brief §11.1.2).
+ */
+const tool = z.object({ name: z.string(), logo: z.string(), bg: z.string() });
+
+const work = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/work' }),
+  schema: z.object({
+    order: z.number(),
+    status: z.enum(['published', 'upcoming']),
+    /** PENDIENTE (brief §3): final slugs. */
+    href: z.string().optional(),
+    releaseLabel: z.string().optional(),
+    headline: z.string(),
+    summary: z.string(),
+    tools: z.array(tool),
+    moreTools: z.number().optional(),
+    artLabel: z.string().optional(),
+  }),
+});
+
+export const collections = { work };

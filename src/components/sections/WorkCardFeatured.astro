@@ -1,0 +1,64 @@
+---
+/**
+ * "Work card · Centiment" (published case study; Figma Home artboards, Selected work).
+ * Tablet L & Desktop: text column left, art right (both fill; gap 20 on Tablet L). Tablet: art on top, text below.
+ * Mobile: card padding 12, art 351 tall, block label in the bottom-left corner.
+ * The art (FileStructure, built in code — D12) sits inside a raised card with a "Block label" in its bottom corner.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import Headline from '../ui/Headline.astro';
+import AccentText from '../ui/AccentText.astro';
+import Button from '../ui/Button.astro';
+import ToolStack from '../ui/ToolStack.astro';
+import BlockLabel from '../ui/BlockLabel.astro';
+import FileStructure from '../art/FileStructure.astro';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { data } = Astro.props.entry;
+---
+
+<Box as="article">
+  <Container1920 class="flex flex-col-reverse gap-12 tablet:gap-20 tablet-l:flex-row tablet-l:items-stretch desktop:gap-0">
+    <!-- Text column -->
+    <div class="flex flex-col justify-between gap-32 p-12 tablet:gap-28 tablet:px-header-padding tablet:py-28 tablet-l:flex-1">
+      <div class="flex flex-col gap-12 tablet:gap-20">
+        <Headline style="heading-xl"><AccentText text={data.headline} /></Headline>
+        <p class="type-body-summary text-text-tertiary">{data.summary}</p>
+      </div>
+      <div class="flex items-center justify-between gap-16">
+        <Button label="View case study" href={data.href} compactBelowMd />
+        <ToolStack tools={data.tools} more={data.moreTools} />
+      </div>
+    </div>
+
+    <!-- Art: 351 tall on Mobile (label bottom-left), 402 from Tablet (label bottom-right) -->
+    <div
+      class="relative h-351 overflow-hidden rounded-inner rounded-bl-none bg-bg-surface-raised tablet:h-402 tablet:rounded-bl-inner tablet:rounded-br-none tablet-l:flex-1"
+    >
+      <div
+        role="img"
+        aria-label="Figma file structure: Foundations, Libraries and Features."
+        class="absolute top-16 left-0 tablet:top-51 tablet-l:top-35"
+      >
+        <FileStructure scale={{ mobile: 0.955, tablet: 1 }} />
+      </div>
+      {
+        data.artLabel && (
+          <BlockLabel
+            edge="bottom"
+            align="start"
+            alignTablet="end"
+            surface="surface"
+            label={data.artLabel}
+            class="absolute bottom-0 left-0 tablet:right-0 tablet:left-auto"
+          />
+        )
+      }
+    </div>
+  </Container1920>
+</Box>

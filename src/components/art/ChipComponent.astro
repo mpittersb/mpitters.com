@@ -1,0 +1,81 @@
+---
+/**
+ * Artwork · Chip component (Figma 368:14496 · Desktop / Tablet; Mobile 368:20157). Shown as "Label component".
+ * 3 styles (Icon · Label · Icon + Label) × 6 tones, with annotation pills and dashed connectors.
+ * 187 × 176. The Mobile artboard draws it at 0.78 (146 × 138); the site uses 1 on Mobile and 1.4 from Tablet (Matías 2026-12-01): `scale` on its ArtPanel.
+ */
+type Tone = { name: string; top: number; chip: string; text: string; icon: string; border?: boolean };
+
+// Row offsets of the chips inside the "Chip" frame (Figma: 0 / 26 / 52 / 78 / 104 / 130).
+const tones: Tone[] = [
+  { name: 'Default', top: 0, chip: 'bg-bg-surface border border-(--art-border-strong)', text: 'text-(--art-text-muted)', icon: 'text-(--art-icon-subtle)', border: true },
+  { name: 'Brand', top: 26, chip: 'bg-(--art-showcase-blue-500)', text: 'text-text-on-accent', icon: 'text-icon-on-accent' },
+  { name: 'Accent', top: 52, chip: 'bg-(--art-showcase-sky-500)', text: 'text-text-on-accent', icon: 'text-icon-on-accent' },
+  { name: 'Success', top: 78, chip: 'bg-(--art-showcase-green-500)', text: 'text-text-on-accent', icon: 'text-icon-on-accent' },
+  { name: 'Alert', top: 104, chip: 'bg-(--art-showcase-amber-400)', text: 'text-(--art-text-on-warning)', icon: 'text-(--art-icon-on-warning)' },
+  { name: 'Danger', top: 130, chip: 'bg-(--art-showcase-red-500)', text: 'text-text-on-accent', icon: 'text-icon-on-accent' },
+];
+
+// Column headers: pill x (Figma) and the centre of the chip column below it (dashed connector).
+const headers = [
+  { label: 'Icon', left: 60, line: 73 },
+  { label: 'Text', left: 98, line: 111 },
+  { label: 'Icon + Text', left: 139, line: 163 },
+];
+
+const pill = 'flex h-13 items-center rounded-pill border border-(--art-border-annotation) px-4 art-type-ui-10 whitespace-nowrap text-(--art-text-annotation)';
+const dashV = 'absolute top-13 h-16 w-0 border-l border-dashed border-(--art-border-annotation)';
+const check = 'M9.16667 2.75L4.125 7.79167L1.83333 5.5';
+---
+
+<div aria-hidden="true" class="relative h-176 w-187">
+  {
+    headers.map((h) => (
+      <>
+        <div class={dashV} style={`left:round(calc(var(--u) * ${h.line}), var(--u-round))`} />
+        <div class:list={[pill, 'absolute top-0']} style={`left:round(calc(var(--u) * ${h.left}), var(--u-round))`}>{h.label}</div>
+      </>
+    ))
+  }
+  {
+    tones.map((t) => (
+      <div class="absolute left-0 flex h-16 items-center" style={`top:round(calc(var(--u) * ${29 + t.top}), var(--u-round))`}>
+        <!-- Annotation: pill + dashed line up to the chips (64 wide) -->
+        <div class="flex w-64 items-center">
+          <div class={pill}>{t.name}</div>
+          <div class="h-0 flex-1 border-t border-dashed border-(--art-border-annotation)" />
+        </div>
+        <!-- Icon -->
+        <div class:list={['flex size-16 items-center justify-center rounded-pill', t.chip]}>
+          <svg class:list={['size-7', t.icon]} viewBox="0 0 11 11" fill="none">
+            <path d={check} stroke="currentColor" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <!-- Label -->
+        <div
+          class:list={[
+            'ml-14 flex h-16 w-33 items-center justify-center rounded-pill art-type-ui-12 whitespace-nowrap',
+            t.chip,
+            t.text,
+          ]}
+        >
+          Label
+        </div>
+        <!-- Icon + Label -->
+        <div
+          class:list={[
+            'ml-14 flex h-16 w-43 items-center gap-4 rounded-pill art-type-ui-12 whitespace-nowrap',
+            t.border ? 'pl-4' : 'pl-5',
+            t.chip,
+            t.text,
+          ]}
+        >
+          <svg class:list={['size-7 shrink-0', t.icon]} viewBox="0 0 11 11" fill="none">
+            <path d={check} stroke="currentColor" stroke-width="1.57" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          Label
+        </div>
+      </div>
+    ))
+  }
+</div>

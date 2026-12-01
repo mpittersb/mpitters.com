@@ -1,0 +1,222 @@
+---
+/**
+ * /lab — living catalogue of tokens and components (tech-brief §9).
+ * noindex and out of the sitemap. PENDIENTE: publish it or keep it dev-only.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Box from '../components/layout/Box.astro';
+import Container1920 from '../components/layout/Container1920.astro';
+import Headline from '../components/ui/Headline.astro';
+import Button from '../components/ui/Button.astro';
+import InfoPill from '../components/ui/InfoPill.astro';
+import RemotePill from '../components/ui/RemotePill.astro';
+import Chip from '../components/ui/Chip.astro';
+import MetricCard from '../components/ui/MetricCard.astro';
+import FactCard from '../components/ui/FactCard.astro';
+import Tag from '../components/ui/Tag.astro';
+import BlockLabel from '../components/ui/BlockLabel.astro';
+import ColorTab from '../components/ui/ColorTab.astro';
+import TimeZone from '../components/ui/TimeZone.astro';
+import SectionHeader from '../components/ui/SectionHeader.astro';
+import { tokens, tokenClass } from '../styles/tokens.generated';
+import { countries } from '../lib/site';
+
+const modes = Object.keys(tokens.layout.breakpoints) as (keyof typeof tokens.layout.breakpoints)[];
+const tabCases = [
+  { edge: 'top', align: 'start' },
+  { edge: 'top', align: 'inset' },
+  { edge: 'top', align: 'end' },
+  { edge: 'bottom', align: 'start' },
+  { edge: 'bottom', align: 'inset' },
+  { edge: 'bottom', align: 'end' },
+] as const;
+const position = (edge: string, align: string) =>
+  `absolute ${edge === 'top' ? 'top-0' : 'bottom-0'} ${align === 'start' ? 'left-0' : align === 'end' ? 'right-0' : ''}`;
+const flat = (edge: string, align: string) =>
+  align === 'inset' ? [] : ([`${edge === 'top' ? 't' : 'b'}${align === 'start' ? 'l' : 'r'}`] as ('tl' | 'tr' | 'bl' | 'br')[]);
+---
+
+<BaseLayout title="Lab · mpitters.com" noindex>
+  <main class="flex flex-col gap-gap overflow-x-clip py-gap">
+    <Section>
+      <div class="flex flex-wrap items-end justify-between gap-16 px-content-inset py-32">
+        <div>
+          <p class="type-eyebrow text-text-accent">mpitters.com</p>
+          <h1 class="type-display-lg">Lab</h1>
+        </div>
+        <p class="type-body-sm max-w-420 text-text-tertiary">
+          Tokens and components as they exist in code. Generated from <code>design/tokens.json</code>. Resize the window to see the
+          Layout modes change.
+        </p>
+      </div>
+    </Section>
+
+    <!-- Accent -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-24 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Accent</h2>
+          <div class="relative h-100"><ColorTab class="absolute top-0 right-16" /></div>
+          <div class="flex flex-wrap gap-16">
+            {
+              Object.entries(tokens.accentModes).map(([mode, v]) => (
+                <div data-accent={mode} class="flex items-center gap-12 rounded-inner bg-bg-surface-raised p-16">
+                  <span class="size-40 rounded-pill bg-accent" />
+                  <span class="size-40 rounded-pill bg-accent-tint" />
+                  <span class="type-eyebrow text-text-tertiary">
+                    {mode}
+                    <br />
+                    {v.accent} · {v['accent-tint']}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </Container1920>
+      </Box>
+    </Section>
+
+    <!-- Colours -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-24 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Portfolio · Tokens — colour</h2>
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(--spacing(200),1fr))] gap-12">
+            {
+              tokens.semanticColors.map((name) => (
+                <div class="flex items-center gap-12 rounded-inner bg-bg-surface-raised p-12">
+                  <span class="size-32 shrink-0 rounded-[--spacing(8)] ring-1 ring-shadow-ring" style={`background:var(--color-${tokenClass(name)})`} />
+                  <span class="type-eyebrow text-text-secondary">{name}</span>
+                </div>
+              ))
+            }
+          </div>
+        </Container1920>
+      </Box>
+    </Section>
+
+    <!-- Type -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-24 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Text styles</h2>
+          {
+            Object.entries(tokens.typeStyles).map(([name, s]) => (
+              <div class="flex flex-wrap items-baseline gap-x-24 gap-y-4 border-b border-border-divider pb-12">
+                <span class="type-eyebrow w-120 shrink-0 text-text-tertiary">{name}</span>
+                <span class:list={['headline', `type-${tokenClass(name)}`]}>
+                  Built <em>the foundations.</em>
+                </span>
+                <span class="type-eyebrow text-text-subtle">
+                  {['Desktop', 'Tablet L', 'Tablet', 'Mobile'].map((m) => `${m} ${s.size[m as keyof typeof s.size]}/${s.lineHeight[m as keyof typeof s.lineHeight]}`).join(' · ')} · ls {s.letterSpacing}
+                </span>
+              </div>
+            ))
+          }
+        </Container1920>
+      </Box>
+    </Section>
+
+    <!-- Layout -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-24 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Layout (by mode)</h2>
+          <div class="overflow-x-auto">
+            <table class="type-body-sm w-full text-left">
+              <thead class="type-eyebrow text-text-tertiary">
+                <tr>
+                  <th class="py-8 pr-16">Token</th>
+                  {modes.map((m) => <th class="py-8 pr-16">{m} ≥{tokens.layout.breakpoints[m]}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  Object.entries(tokens.layout.tokens).map(([name, values]) => (
+                    <tr class="border-t border-border-divider">
+                      <td class="py-8 pr-16 font-mono">{name}</td>
+                      {modes.map((m) => <td class="py-8 pr-16">{(values as Record<string, number>)[m]}</td>)}
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </Container1920>
+      </Box>
+    </Section>
+
+    <!-- Components -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-32 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Buttons</h2>
+          <div class="flex flex-wrap items-center gap-16">
+            <Button label="View case study" href="#" />
+            <Button label="Email me" href="#" variant="secondary" icon="arrow-up-right" />
+            <Button label="View case study" disabled />
+            <Button label="View case study" href="#" compactBelowMd />
+          </div>
+
+          <h2 class="type-eyebrow text-text-accent">Pills</h2>
+          <div class="flex flex-wrap items-center gap-24">
+            <InfoPill icon="pen-tool" eyebrow="Product designer" value="Matías Pitters" />
+            <InfoPill icon="chat" eyebrow="Contact" value="Let's talk" />
+            <InfoPill icon="linkedin" eyebrow="Find me on" value="Linkedin" href="#" external />
+            <RemotePill value="10 countries" flags={['us', 'nl', 'es', 'nz']} more={6} />
+          </div>
+          <div class="flex flex-wrap gap-12">{countries.map((c) => <Chip flag={c.code} label={c.name} />)}</div>
+
+          <h2 class="type-eyebrow text-text-accent">Cards</h2>
+          <div class="flex flex-wrap gap-gap">
+            <MetricCard label="Countries" value="10" />
+            <MetricCard label=""><TimeZone /></MetricCard>
+            <FactCard label="Duration" value="Nov 2023 – Aug 2025" before="1 yr 10 mo" />
+          </div>
+          <div class="flex flex-wrap gap-12">
+            <Tag label="Library" swatch="#141414" />
+            <Tag label="In progress" swatch="#4a4ff2" />
+          </div>
+        </Container1920>
+      </Box>
+    </Section>
+
+    <!-- Block labels (inside a gray box like the other blocks; the tabs take the box colour, `surface`) -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-32 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Block labels</h2>
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(--spacing(320),1fr))] gap-gap">
+            {
+              tabCases.map(({ edge, align }) => (
+                <Box flat={flat(edge, align)} class="h-160 bg-bg-surface-raised!">
+                  <BlockLabel edge={edge} align={align} surface="surface" label={`${edge} · ${align}`} class={position(edge, align)} />
+                </Box>
+              ))
+            }
+            <Box surface="outline" flat={['tl']} class="h-160">
+              <BlockLabel edge="top" align="start" surface="surface" outline tone="warning" dot label="Releasing dec 2026" class="absolute top-0 left-0" />
+            </Box>
+          </div>
+        </Container1920>
+      </Box>
+    </Section>
+
+    <Section>
+      <Box>
+        <Container1920>
+          <SectionHeader eyebrow="Section header" headline="A *design system* built from scratch" description="Eyebrow, headline and description; they sit side by side above 2×584px." />
+        </Container1920>
+      </Box>
+    </Section>
+
+    <Section>
+      <Box>
+        <Container1920 class="p-header-padding">
+          <Headline style="heading-xl">Headline: one style, <em>sized per Layout mode.</em></Headline>
+        </Container1920>
+      </Box>
+    </Section>
+  </main>
+</BaseLayout>

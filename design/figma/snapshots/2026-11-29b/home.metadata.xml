@@ -1,0 +1,849 @@
+Currently selected nodes:
+- 352:7249: Work card · Centiment
+
+
+<canvas id="371:14397" name="Home" x="0" y="0" width="0" height="0">
+  <frame id="352:7243" name="Home · 1440 — Desktop (≥ 1440)" x="0" y="0" width="1440" height="3660">
+    <instance id="352:7244" name="Nav" x="0" y="0" width="1440" height="53" />
+    <frame id="352:7245" name="Frame 7" x="0" y="53" width="1440" height="3495">
+      <frame id="352:7246" name="Hero" x="0" y="0" width="1440" height="466">
+        <instance id="352:7247" name="Hero" x="56" y="0" width="1328" height="466" />
+      </frame>
+      <frame id="352:7248" name="Selected work" x="0" y="486" width="1440" height="1688">
+        <frame id="352:7249" name="Work card · Centiment" x="56" y="0" width="1328" height="648">
+          <frame id="352:7250" name="Container 1920" x="0" y="0" width="1328" height="648">
+            <frame id="352:7251" name="Text column" x="20" y="28" width="684" height="600">
+              <frame id="352:7252" name="Content" x="40" y="40" width="604" height="221">
+                <text id="352:7253" name="Hired for a facelift. Built the foundati" x="0" y="0" width="604" height="109" />
+                <text id="352:7254" name="Subtext" x="0" y="137" width="604" height="84" />
+              </frame>
+              <frame id="352:7255" name="Frame 1" x="40" y="509" width="604" height="51">
+                <instance id="352:7256" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="352:7257" name="Stack" x="454" y="9.5" width="150" height="32">
+                  <frame id="352:7258" name="Figma" x="4" y="0" width="32" height="32">
+                    <frame id="352:7259" name="logo" x="10.285714149475098" y="8" width="11.428571701049805" height="17.14285659790039" />
+                  </frame>
+                  <frame id="352:7265" name="Linear" x="42" y="0" width="32" height="32">
+                    <frame id="352:7266" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="352:7268" name="Loom" x="80" y="0" width="32" height="32">
+                    <frame id="352:7269" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <instance id="352:7271" name="More" x="118" y="9.5367431640625e-7" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="352:7272" name="Art · Figma file structure" x="704" y="28" width="604" height="600">
+              <frame id="352:7273" name="File structure diagram" x="-6" y="52" width="1160" height="448">
+                <frame id="352:7274" name="Frame" x="9" y="0" width="1084" height="448">
+                  <frame id="352:7275" name="Frame" x="184" y="16" width="876" height="128" />
+                  <frame id="352:7276" name="Frame" x="184" y="168" width="876" height="128" />
+                  <frame id="352:7277" name="Frame" x="184" y="320" width="876" height="88" />
+                  <frame id="352:7278" name="icon" x="0" y="0" width="1296" height="448">
+                    <vector id="352:7279" name="Vector" x="236" y="128" width="636" height="208" />
+                  </frame>
+                  <frame id="352:7280" name="icon" x="0" y="0" width="1296" height="448">
+                    <vector id="352:7281" name="Vector" x="236" y="280" width="728" height="148" />
+                  </frame>
+                  <text id="352:7282" name="Foundations" x="86" y="73.5" width="82" height="11" />
+                  <text id="352:7283" name="Libraries" x="101" y="225.5" width="67" height="11" />
+                  <text id="352:7284" name="Features" x="109" y="357.5" width="59" height="11" />
+                  <instance id="352:7285" name="Frame" x="200" y="32" width="160" height="96" />
+                  <instance id="352:7286" name="Frame" x="200" y="184" width="160" height="96" />
+                  <instance id="352:7287" name="Frame" x="660" y="184" width="160" height="96" />
+                  <instance id="352:7288" name="Frame" x="884" y="184" width="160" height="96" />
+                  <instance id="352:7289" name="Frame" x="200" y="336" width="72" height="56" />
+                  <instance id="352:7290" name="Frame" x="288" y="336" width="72" height="56" />
+                  <instance id="352:7291" name="Frame" x="376" y="336" width="72" height="56" />
+                  <instance id="352:7292" name="Frame" x="464" y="336" width="72" height="56" />
+                  <instance id="352:7293" name="Frame" x="552" y="336" width="72" height="56" />
+                  <instance id="352:7294" name="Frame" x="660" y="336" width="72" height="56" />
+                  <instance id="352:7295" name="Frame" x="748" y="336" width="72" height="56" />
+                  <instance id="352:7296" name="Frame" x="836" y="336" width="72" height="56" />
+                </frame>
+              </frame>
+              <instance id="352:7297" name="Tab label" x="377" y="552" width="227" height="48" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="352:7298" name="Grid" x="56" y="668" width="1328" height="1020">
+          <frame id="352:7299" name="Work card · Social Radar" x="0" y="0" width="654" height="1020">
+            <frame id="352:7300" name="Container 1920 · half" x="0" y="0" width="654" height="1020">
+              <instance id="352:7301" name="Image placeholder · Social Radar" x="20" y="20" width="614" height="600" />
+              <frame id="352:7302" name="Content" x="20" y="648" width="614" height="352">
+                <frame id="352:7303" name="Header" x="40" y="20" width="534" height="221">
+                  <text id="352:7304" name="Started as a note. Became a product." x="0" y="0" width="534" height="109" />
+                  <text id="352:7305" name="Subtext" x="0" y="137" width="534" height="84" />
+                </frame>
+                <frame id="352:7306" name="Footer" x="40" y="281" width="534" height="51">
+                  <instance id="352:7307" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                  <frame id="352:7308" name="Stack" x="334" y="9.5" width="200" height="32">
+                    <frame id="352:7309" name="GitHub" x="4" y="0" width="32" height="32">
+                      <frame id="352:7310" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                    </frame>
+                    <frame id="352:7312" name="Vercel" x="42" y="0" width="32" height="32">
+                      <frame id="352:7313" name="logo" x="8.571428298950195" y="8" width="14.857142448425293" height="14.857142448425293" />
+                    </frame>
+                    <frame id="352:7315" name="Convex" x="80" y="0" width="32" height="32">
+                      <frame id="352:7316" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                    </frame>
+                    <frame id="352:7318" name="Cloudflare" x="118" y="0" width="32" height="32">
+                      <frame id="352:7319" name="logo" x="5.142857551574707" y="12" width="21.714284896850586" height="10.285714149475098" />
+                    </frame>
+                    <instance id="352:7322" name="More" x="156" y="0" width="31.999998092651367" height="31.999998092651367" />
+                  </frame>
+                </frame>
+              </frame>
+              <instance id="352:7323" name="Tab label" x="20" y="1028" width="242" height="48" />
+            </frame>
+          </frame>
+          <frame id="352:7324" name="Work card · Appical" x="674" y="0" width="654" height="1020">
+            <frame id="352:7325" name="Container 1920 · half" x="0" y="0" width="654" height="1020">
+              <instance id="352:7326" name="Image placeholder · Appical" x="20" y="20" width="614" height="600" />
+              <frame id="352:7327" name="Content" x="20" y="648" width="614" height="352">
+                <frame id="352:7328" name="Header" x="40" y="20" width="534" height="221">
+                  <text id="352:7329" name="A marketing site, built like a product." x="0" y="0" width="534" height="109" />
+                  <text id="352:7330" name="Subtext" x="0" y="137" width="534" height="84" />
+                </frame>
+                <frame id="352:7331" name="Footer" x="40" y="281" width="534" height="51">
+                  <instance id="352:7332" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                  <frame id="352:7333" name="Stack" x="384" y="9.5" width="150" height="32">
+                    <frame id="352:7334" name="Webflow" x="4" y="0" width="32" height="32">
+                      <frame id="352:7335" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                    </frame>
+                    <frame id="352:7337" name="HubSpot" x="42" y="0" width="32" height="32">
+                      <frame id="352:7338" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                    </frame>
+                    <frame id="352:7340" name="Airtable" x="80" y="0" width="32" height="32">
+                      <frame id="352:7341" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                    </frame>
+                    <instance id="352:7343" name="More" x="118" y="0" width="31.999998092651367" height="31.999998092651367" />
+                  </frame>
+                </frame>
+              </frame>
+            </frame>
+            <instance id="352:7344" name="Tab label" x="0" y="1048" width="226" height="48" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="352:7345" name="How I work · Map" x="0" y="2194" width="1440" height="894">
+        <frame id="352:7346" name="Map card" x="56" y="0" width="1328" height="894">
+          <frame id="352:7347" name="Container 1920" x="0" y="0" width="1328" height="894">
+            <frame id="352:7348" name="Header" x="0" y="56" width="1328" height="88">
+              <frame id="352:7349" name="Title" x="60" y="0" width="837" height="88">
+                <text id="352:7350" name="Remote since 2014" x="0" y="0" width="151" height="13" />
+                <text id="352:7351" name="Remote long before it was normal." x="0" y="33" width="837" height="55" />
+              </frame>
+            </frame>
+            <frame id="352:7353" name="Map" x="0" y="184" width="1328" height="518">
+              <frame id="358:5870" name="Map canvas" x="16" y="0" width="1296" height="518">
+                <frame id="352:7354" name="World map" x="0" y="0" width="1296" height="518.3900146484375">
+                  <frame id="352:7355" name="Dots" x="0" y="0" width="1296" height="518.3900146484375">
+                    <vector id="352:7356" name="Vector" x="1.524462103843689" y="12.309725761413574" width="1292.9510498046875" height="482.9667053222656" />
+                  </frame>
+                  <frame id="352:7357" name="Highlighted dots" x="0" y="0" width="1296" height="518.3900146484375">
+                    <vector id="352:7358" name="Existing countries" x="46.88359069824219" y="44.71113586425781" width="1241.112060546875" height="418.1679382324219" />
+                    <vector id="352:7359" name="Canada" x="144.08172607421875" y="12.309725761413574" width="308.01007080078125" height="133.05343627929688" />
+                    <vector id="352:7360" name="Australia" x="1057.744140625" y="342.7833557128906" width="139.53326416015625" height="113.61382293701172" />
+                    <frame id="352:7361" name="Netherlands" x="656.169921875" y="103.070068359375" width="9.960000038146973" height="9.960000038146973" />
+                  </frame>
+                </frame>
+                <frame id="352:7365" name="Country pills" x="0" y="0" width="1296" height="518.3900146484375">
+                  <instance id="352:7366" name="Pill · Canada" x="335" y="77" width="118" height="44" />
+                  <instance id="352:7367" name="Pill · United States" x="335" y="125" width="161" height="44" />
+                  <instance id="352:7368" name="Pill · Australia" x="925" y="395" width="127" height="44" />
+                  <instance id="352:7369" name="Pill · New Zealand" x="925" y="447" width="157" height="44" />
+                  <instance id="352:7370" name="Pill · United Kingdom" x="708" y="-15.4200439453125" width="84" height="44" />
+                  <instance id="352:7371" name="Pill · Ireland" x="708" y="31.5799560546875" width="112" height="44" />
+                  <instance id="352:7372" name="Pill · Netherlands" x="708" y="80.8121337890625" width="152" height="44" />
+                  <instance id="352:7373" name="Pill · Germany" x="708" y="129.7401123046875" width="128" height="44" />
+                  <instance id="352:7374" name="Pill · Switzerland" x="708" y="181.5799560546875" width="149" height="44" />
+                  <instance id="352:7375" name="Pill · Spain" x="708" y="233.4200439453125" width="103" height="44" />
+                </frame>
+              </frame>
+            </frame>
+            <frame id="352:7376" name="Stats" x="0" y="742" width="1328" height="132">
+              <frame id="360:6646" name="Pair 1" x="20" y="0" width="634" height="132">
+                <frame id="358:5871" name="Metric card · Time zone" x="0" y="0" width="307" height="132">
+                  <instance id="352:7352" name="Time zone" x="28" y="24" width="251" height="76" />
+                </frame>
+                <instance id="352:7377" name="Metric card" x="327" y="0" width="307" height="132" />
+              </frame>
+              <frame id="360:6647" name="Pair 2" x="674" y="0" width="634" height="132">
+                <instance id="352:7378" name="Metric card" x="0" y="0" width="307" height="132" />
+                <instance id="352:7379" name="Metric card" x="327" y="0" width="307" height="132" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="352:7380" name="Contact" x="0" y="3108" width="1440" height="387">
+        <instance id="352:7381" name="Let&#39;s talk" x="56" y="0" width="1328" height="387" />
+      </frame>
+    </frame>
+    <instance id="352:7382" name="Footer" x="0" y="3548" width="1440" height="112" />
+  </frame>
+  <frame id="359:5881" name="Home · 1024 — Tablet L (1024–1279)" x="3120" y="0" width="1024" height="5276">
+    <instance id="359:5882" name="Nav" x="0" y="0" width="1024" height="53" />
+    <frame id="359:5883" name="Hero" x="0" y="73" width="1024" height="466">
+      <instance id="359:5884" name="Hero" x="32" y="0" width="960" height="466" />
+    </frame>
+    <frame id="359:5885" name="Selected work" x="0" y="559" width="1024" height="2944">
+      <frame id="359:5886" name="Work card · Centiment" x="32" y="0" width="960" height="1014">
+        <frame id="359:5887" name="Container 1920" x="0" y="0" width="960" height="1014">
+          <frame id="359:5888" name="Art · Figma file structure" x="20" y="28" width="920" height="600">
+            <frame id="359:5889" name="File structure diagram" x="-6" y="76" width="1160" height="448">
+              <frame id="359:5890" name="Frame" x="9" y="0" width="1084" height="448">
+                <frame id="359:5891" name="Frame" x="184" y="16" width="876" height="128" />
+                <frame id="359:5892" name="Frame" x="184" y="168" width="876" height="128" />
+                <frame id="359:5893" name="Frame" x="184" y="320" width="876" height="88" />
+                <frame id="359:5894" name="icon" x="0" y="0" width="1296" height="448">
+                  <vector id="359:5895" name="Vector" x="236" y="128" width="636" height="208" />
+                </frame>
+                <frame id="359:5896" name="icon" x="0" y="0" width="1296" height="448">
+                  <vector id="359:5897" name="Vector" x="236" y="280" width="728" height="148" />
+                </frame>
+                <text id="359:5898" name="Foundations" x="86" y="73.5" width="82" height="11" />
+                <text id="359:5899" name="Libraries" x="101" y="225.5" width="67" height="11" />
+                <text id="359:5900" name="Features" x="109" y="357.5" width="59" height="11" />
+                <instance id="359:5901" name="Frame" x="200" y="32" width="160" height="96" />
+                <instance id="359:5902" name="Frame" x="200" y="184" width="160" height="96" />
+                <instance id="359:5903" name="Frame" x="660" y="184" width="160" height="96" />
+                <instance id="359:5904" name="Frame" x="884" y="184" width="160" height="96" />
+                <instance id="359:5905" name="Frame" x="200" y="336" width="72" height="56" />
+                <instance id="359:5906" name="Frame" x="288" y="336" width="72" height="56" />
+                <instance id="359:5907" name="Frame" x="376" y="336" width="72" height="56" />
+                <instance id="359:5908" name="Frame" x="464" y="336" width="72" height="56" />
+                <instance id="359:5909" name="Frame" x="552" y="336" width="72" height="56" />
+                <instance id="359:5910" name="Frame" x="660" y="336" width="72" height="56" />
+                <instance id="359:5911" name="Frame" x="748" y="336" width="72" height="56" />
+                <instance id="359:5912" name="Frame" x="836" y="336" width="72" height="56" />
+              </frame>
+            </frame>
+            <instance id="359:5913" name="Tab label" x="693" y="552" width="227" height="48" />
+          </frame>
+          <frame id="359:5914" name="Text column" x="20" y="656" width="920" height="338">
+            <frame id="359:5915" name="Content" x="32" y="40" width="856" height="167">
+              <text id="359:5916" name="Hired for a facelift. Built the foundati" x="0" y="0" width="856" height="55" />
+              <text id="359:5917" name="Subtext" x="0" y="83" width="856" height="84" />
+            </frame>
+            <frame id="359:5918" name="Frame 1" x="32" y="247" width="856" height="51">
+              <instance id="359:5919" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+              <frame id="359:5920" name="Stack" x="706" y="9.5" width="150" height="32">
+                <frame id="359:5921" name="Figma" x="4" y="0" width="32" height="32">
+                  <frame id="359:5922" name="logo" x="10.285714149475098" y="8" width="11.428571701049805" height="17.14285659790039" />
+                </frame>
+                <frame id="359:5928" name="Linear" x="42" y="0" width="32" height="32">
+                  <frame id="359:5929" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                </frame>
+                <frame id="359:5931" name="Loom" x="80" y="0" width="32" height="32">
+                  <frame id="359:5932" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                </frame>
+                <instance id="359:5934" name="More" x="118" y="9.5367431640625e-7" width="31.999998092651367" height="31.999998092651367" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="359:5935" name="Grid" x="32" y="1034" width="960" height="1910">
+        <frame id="359:5936" name="Work card · Social Radar" x="0" y="0" width="960" height="966">
+          <frame id="359:5937" name="Container 1920" x="0" y="0" width="960" height="966">
+            <instance id="359:5938" name="Image placeholder · Social Radar" x="20" y="20" width="920" height="600" />
+            <frame id="359:5939" name="Content" x="20" y="648" width="920" height="298">
+              <frame id="359:5940" name="Header" x="32" y="20" width="856" height="167">
+                <text id="359:5941" name="Started as a note. Became a product." x="0" y="0" width="856" height="55" />
+                <text id="359:5942" name="Subtext" x="0" y="83" width="856" height="84" />
+              </frame>
+              <frame id="359:5943" name="Footer" x="32" y="227" width="856" height="51">
+                <instance id="359:5944" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="359:5945" name="Stack" x="656" y="9.5" width="200" height="32">
+                  <frame id="359:5946" name="GitHub" x="4" y="0" width="32" height="32">
+                    <frame id="359:5947" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="359:5949" name="Vercel" x="42" y="0" width="32" height="32">
+                    <frame id="359:5950" name="logo" x="8.571428298950195" y="8" width="14.857142448425293" height="14.857142448425293" />
+                  </frame>
+                  <frame id="359:5952" name="Convex" x="80" y="0" width="32" height="32">
+                    <frame id="359:5953" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="359:5955" name="Cloudflare" x="118" y="0" width="32" height="32">
+                    <frame id="359:5956" name="logo" x="5.142857551574707" y="12" width="21.714284896850586" height="10.285714149475098" />
+                  </frame>
+                  <instance id="359:5959" name="More" x="156" y="0" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+            <instance id="359:5960" name="Tab label" x="20" y="974" width="242" height="48" />
+          </frame>
+        </frame>
+        <frame id="359:5961" name="Work card · Appical" x="0" y="986" width="960" height="924">
+          <frame id="359:5962" name="Container 1920" x="0" y="0" width="960" height="924">
+            <instance id="359:5963" name="Image placeholder · Appical" x="20" y="20" width="920" height="600" />
+            <frame id="359:5964" name="Content" x="20" y="648" width="920" height="256">
+              <frame id="359:5965" name="Header" x="32" y="20" width="856" height="125">
+                <text id="359:5966" name="A marketing site, built like a product." x="0" y="0" width="856" height="55" />
+                <text id="359:5967" name="Subtext" x="0" y="83" width="856" height="42" />
+              </frame>
+              <frame id="359:5968" name="Footer" x="32" y="185" width="856" height="51">
+                <instance id="359:5969" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="359:5970" name="Stack" x="706" y="9.5" width="150" height="32">
+                  <frame id="359:5971" name="Webflow" x="4" y="0" width="32" height="32">
+                    <frame id="359:5972" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="359:5974" name="HubSpot" x="42" y="0" width="32" height="32">
+                    <frame id="359:5975" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="359:5977" name="Airtable" x="80" y="0" width="32" height="32">
+                    <frame id="359:5978" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <instance id="359:5980" name="More" x="118" y="0" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <instance id="359:5981" name="Tab label" x="0" y="952" width="226" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="359:5982" name="How I work · Map" x="0" y="3523" width="1024" height="1100">
+      <frame id="359:5983" name="Map card" x="32" y="0" width="960" height="1100">
+        <frame id="359:5984" name="Container 1920" x="0" y="0" width="960" height="1100">
+          <frame id="359:5985" name="Header" x="0" y="56" width="960" height="142">
+            <frame id="359:5986" name="Title" x="52" y="0" width="570" height="142">
+              <text id="359:5987" name="Remote since 2014" x="0" y="0" width="151" height="13" />
+              <text id="359:5988" name="Remote long before it was normal." x="0" y="33" width="568" height="109" />
+            </frame>
+          </frame>
+          <frame id="359:5989" name="Map" x="0" y="238" width="960" height="518">
+            <frame id="359:5990" name="Map canvas" x="-168" y="0" width="1296" height="518">
+              <frame id="359:5991" name="World map" x="0" y="0" width="1296" height="518.3900146484375">
+                <frame id="359:5992" name="Dots" x="0" y="0" width="1296" height="518.3900146484375">
+                  <vector id="359:5993" name="Vector" x="1.524462103843689" y="12.309725761413574" width="1292.9510498046875" height="482.9667053222656" />
+                </frame>
+                <frame id="359:5994" name="Highlighted dots" x="0" y="0" width="1296" height="518.3900146484375">
+                  <vector id="359:5995" name="Existing countries" x="46.88359069824219" y="44.71113586425781" width="1241.112060546875" height="418.1679382324219" />
+                  <vector id="359:5996" name="Canada" x="144.08172607421875" y="12.309725761413574" width="308.01007080078125" height="133.05343627929688" />
+                  <vector id="359:5997" name="Australia" x="1057.744140625" y="342.7833557128906" width="139.53326416015625" height="113.61382293701172" />
+                  <frame id="359:5998" name="Netherlands" x="656.169921875" y="103.070068359375" width="9.960000038146973" height="9.960000038146973" />
+                </frame>
+              </frame>
+              <frame id="359:6002" name="Country pills" x="0" y="0" width="1296" height="518.3900146484375">
+                <instance id="359:6003" name="Pill · Canada" x="335" y="77" width="118" height="44" />
+                <instance id="359:6004" name="Pill · United States" x="335" y="125" width="161" height="44" />
+                <instance id="359:6005" name="Pill · Australia" x="925" y="395" width="127" height="44" />
+                <instance id="359:6006" name="Pill · New Zealand" x="925" y="447" width="157" height="44" />
+                <instance id="359:6007" name="Pill · United Kingdom" x="708" y="-15.4200439453125" width="84" height="44" />
+                <instance id="359:6008" name="Pill · Ireland" x="708" y="31.5799560546875" width="112" height="44" />
+                <instance id="359:6009" name="Pill · Netherlands" x="708" y="80.8121337890625" width="152" height="44" />
+                <instance id="359:6010" name="Pill · Germany" x="708" y="129.7401123046875" width="128" height="44" />
+                <instance id="359:6011" name="Pill · Switzerland" x="708" y="181.5799560546875" width="149" height="44" />
+                <instance id="359:6012" name="Pill · Spain" x="708" y="233.4200439453125" width="103" height="44" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="359:6013" name="Stats" x="0" y="796" width="960" height="284">
+            <frame id="359:6014" name="Metric card · Time zone" x="20" y="0" width="450" height="132">
+              <instance id="359:6015" name="Time zone" x="28" y="24" width="394" height="76" />
+            </frame>
+            <instance id="359:6016" name="Metric card" x="490" y="0" width="450" height="132" />
+            <instance id="359:6017" name="Metric card" x="20" y="152" width="450" height="132" />
+            <instance id="359:6018" name="Metric card" x="490" y="152" width="450" height="132" />
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="359:6019" name="Contact" x="0" y="4643" width="1024" height="501">
+      <instance id="359:6020" name="Let&#39;s talk" x="32" y="0" width="960" height="501" />
+    </frame>
+    <instance id="359:6021" name="Footer" x="0" y="5164" width="1024" height="112" />
+  </frame>
+  <frame id="352:7512" name="Home · 768 — Tablet (768–1023)" x="4344" y="0" width="768" height="5316">
+    <instance id="352:7514" name="Nav" x="0" y="0" width="768" height="53" />
+    <frame id="352:7515" name="Hero" x="0" y="73" width="768" height="466">
+      <instance id="352:7516" name="Hero" x="32" y="0" width="704" height="466" />
+    </frame>
+    <frame id="352:7517" name="Selected work" x="0" y="559" width="768" height="3148">
+      <frame id="352:7518" name="Work card · Centiment" x="32" y="0" width="704" height="1068">
+        <frame id="352:7519" name="Container 1920" x="0" y="0" width="704" height="1068">
+          <frame id="352:7520" name="Art · Figma file structure" x="20" y="28" width="664" height="600">
+            <frame id="352:7521" name="File structure diagram" x="-6" y="76" width="1160" height="448">
+              <frame id="352:7522" name="Frame" x="9" y="0" width="1084" height="448">
+                <frame id="352:7523" name="Frame" x="184" y="16" width="876" height="128" />
+                <frame id="352:7524" name="Frame" x="184" y="168" width="876" height="128" />
+                <frame id="352:7525" name="Frame" x="184" y="320" width="876" height="88" />
+                <frame id="352:7526" name="icon" x="0" y="0" width="1296" height="448">
+                  <vector id="352:7527" name="Vector" x="236" y="128" width="636" height="208" />
+                </frame>
+                <frame id="352:7528" name="icon" x="0" y="0" width="1296" height="448">
+                  <vector id="352:7529" name="Vector" x="236" y="280" width="728" height="148" />
+                </frame>
+                <text id="352:7530" name="Foundations" x="86" y="73.5" width="82" height="11" />
+                <text id="352:7531" name="Libraries" x="101" y="225.5" width="67" height="11" />
+                <text id="352:7532" name="Features" x="109" y="357.5" width="59" height="11" />
+                <instance id="352:7533" name="Frame" x="200" y="32" width="160" height="96" />
+                <instance id="352:7534" name="Frame" x="200" y="184" width="160" height="96" />
+                <instance id="352:7535" name="Frame" x="660" y="184" width="160" height="96" />
+                <instance id="352:7536" name="Frame" x="884" y="184" width="160" height="96" />
+                <instance id="352:7537" name="Frame" x="200" y="336" width="72" height="56" />
+                <instance id="352:7538" name="Frame" x="288" y="336" width="72" height="56" />
+                <instance id="352:7539" name="Frame" x="376" y="336" width="72" height="56" />
+                <instance id="352:7540" name="Frame" x="464" y="336" width="72" height="56" />
+                <instance id="352:7541" name="Frame" x="552" y="336" width="72" height="56" />
+                <instance id="352:7542" name="Frame" x="660" y="336" width="72" height="56" />
+                <instance id="352:7543" name="Frame" x="748" y="336" width="72" height="56" />
+                <instance id="352:7544" name="Frame" x="836" y="336" width="72" height="56" />
+              </frame>
+            </frame>
+            <instance id="352:7545" name="Tab label" x="437" y="552" width="227" height="48" />
+          </frame>
+          <frame id="352:7546" name="Text column" x="20" y="656" width="664" height="392">
+            <frame id="352:7547" name="Content" x="32" y="40" width="600" height="221">
+              <text id="352:7548" name="Hired for a facelift. Built the foundati" x="0" y="0" width="600" height="109" />
+              <text id="352:7549" name="Subtext" x="0" y="137" width="600" height="84" />
+            </frame>
+            <frame id="352:7550" name="Frame 1" x="32" y="301" width="600" height="51">
+              <instance id="352:7551" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+              <frame id="352:7552" name="Stack" x="450" y="9.5" width="150" height="32">
+                <frame id="352:7553" name="Figma" x="4" y="0" width="32" height="32">
+                  <frame id="352:7554" name="logo" x="10.285714149475098" y="8" width="11.428571701049805" height="17.14285659790039" />
+                </frame>
+                <frame id="352:7560" name="Linear" x="42" y="0" width="32" height="32">
+                  <frame id="352:7561" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                </frame>
+                <frame id="352:7563" name="Loom" x="80" y="0" width="32" height="32">
+                  <frame id="352:7564" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                </frame>
+                <instance id="352:7566" name="More" x="118" y="9.5367431640625e-7" width="31.999998092651367" height="31.999998092651367" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="352:7567" name="Grid" x="32" y="1088" width="704" height="2060">
+        <frame id="352:7568" name="Work card · Social Radar" x="0" y="0" width="704" height="1020">
+          <frame id="352:7569" name="Container 1920" x="0" y="0" width="704" height="1020">
+            <instance id="352:7570" name="Image placeholder · Social Radar" x="20" y="20" width="664" height="600" />
+            <frame id="352:7571" name="Content" x="20" y="648" width="664" height="352">
+              <frame id="352:7572" name="Header" x="32" y="20" width="600" height="221">
+                <text id="352:7573" name="Started as a note. Became a product." x="0" y="0" width="600" height="109" />
+                <text id="352:7574" name="Subtext" x="0" y="137" width="600" height="84" />
+              </frame>
+              <frame id="352:7575" name="Footer" x="32" y="281" width="600" height="51">
+                <instance id="352:7576" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="352:7577" name="Stack" x="400" y="9.5" width="200" height="32">
+                  <frame id="352:7578" name="GitHub" x="4" y="0" width="32" height="32">
+                    <frame id="352:7579" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="352:7581" name="Vercel" x="42" y="0" width="32" height="32">
+                    <frame id="352:7582" name="logo" x="8.571428298950195" y="8" width="14.857142448425293" height="14.857142448425293" />
+                  </frame>
+                  <frame id="352:7584" name="Convex" x="80" y="0" width="32" height="32">
+                    <frame id="352:7585" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="352:7587" name="Cloudflare" x="118" y="0" width="32" height="32">
+                    <frame id="352:7588" name="logo" x="5.142857551574707" y="12" width="21.714284896850586" height="10.285714149475098" />
+                  </frame>
+                  <instance id="352:7591" name="More" x="156" y="0" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+            <instance id="352:7592" name="Tab label" x="20" y="1028" width="242" height="48" />
+          </frame>
+        </frame>
+        <frame id="352:7593" name="Work card · Appical" x="0" y="1040" width="704" height="1020">
+          <frame id="352:7594" name="Container 1920" x="0" y="0" width="704" height="1020">
+            <instance id="352:7595" name="Image placeholder · Appical" x="20" y="20" width="664" height="600" />
+            <frame id="352:7596" name="Content" x="20" y="648" width="664" height="352">
+              <frame id="352:7597" name="Header" x="32" y="20" width="600" height="221">
+                <text id="352:7598" name="A marketing site, built like a product." x="0" y="0" width="600" height="109" />
+                <text id="352:7599" name="Subtext" x="0" y="137" width="600" height="84" />
+              </frame>
+              <frame id="352:7600" name="Footer" x="32" y="281" width="600" height="51">
+                <instance id="352:7601" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="352:7602" name="Stack" x="450" y="9.5" width="150" height="32">
+                  <frame id="352:7603" name="Webflow" x="4" y="0" width="32" height="32">
+                    <frame id="352:7604" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="352:7606" name="HubSpot" x="42" y="0" width="32" height="32">
+                    <frame id="352:7607" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="352:7609" name="Airtable" x="80" y="0" width="32" height="32">
+                    <frame id="352:7610" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <instance id="352:7612" name="More" x="118" y="0" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <instance id="352:7613" name="Tab label" x="0" y="1048" width="226" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="352:7614" name="How I work · Map" x="0" y="3727" width="768" height="746">
+      <frame id="352:7615" name="Map card" x="32" y="0" width="704" height="746">
+        <frame id="352:7616" name="Container 1920" x="0" y="0" width="704" height="746">
+          <frame id="352:7617" name="Header" x="0" y="56" width="704" height="142">
+            <frame id="352:7618" name="Title" x="52" y="0" width="570" height="142">
+              <text id="352:7619" name="Remote since 2014" x="0" y="0" width="151" height="13" />
+              <text id="352:7620" name="Remote long before it was normal." x="0" y="33" width="568" height="109" />
+            </frame>
+          </frame>
+          <frame id="359:5870" name="Countries" x="0" y="238" width="704" height="164">
+            <instance id="359:5871" name="Pill · United States" x="52" y="0" width="161" height="44" />
+            <instance id="359:5872" name="Pill · Canada" x="225" y="0" width="118" height="44" />
+            <instance id="359:5873" name="Pill · Ireland" x="355" y="0" width="112" height="44" />
+            <instance id="359:5874" name="Pill · United Kingdom" x="479" y="0" width="84" height="44" />
+            <instance id="359:5875" name="Pill · Spain" x="52" y="60" width="103" height="44" />
+            <instance id="359:5876" name="Pill · Netherlands" x="167" y="60" width="152" height="44" />
+            <instance id="359:5877" name="Pill · Germany" x="331" y="60" width="128" height="44" />
+            <instance id="359:5878" name="Pill · Switzerland" x="471" y="60" width="149" height="44" />
+            <instance id="359:5879" name="Pill · Australia" x="52" y="120" width="127" height="44" />
+            <instance id="359:5880" name="Pill · New Zealand" x="191" y="120" width="157" height="44" />
+          </frame>
+          <frame id="352:7634" name="Stats" x="0" y="442" width="704" height="284">
+            <frame id="360:6654" name="Pair 1" x="20" y="0" width="664" height="132">
+              <frame id="358:5897" name="Metric card · Time zone" x="0" y="0" width="322" height="132">
+                <instance id="352:7633" name="Time zone" x="28" y="24" width="266" height="76" />
+              </frame>
+              <instance id="352:7635" name="Metric card" x="342" y="0" width="322" height="132" />
+            </frame>
+            <frame id="360:6655" name="Pair 2" x="20" y="152" width="664" height="132">
+              <instance id="352:7636" name="Metric card" x="0" y="0" width="322" height="132" />
+              <instance id="352:7637" name="Metric card" x="342" y="0" width="322" height="132" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="352:7638" name="Contact" x="0" y="4493" width="768" height="615">
+      <instance id="352:7639" name="Let&#39;s talk" x="32" y="0" width="704" height="615" />
+    </frame>
+    <instance id="352:7640" name="Footer" x="0" y="5128" width="768" height="188" />
+  </frame>
+  <frame id="361:7690" name="Home · 390 — Mobile (&lt; 768)" x="5312" y="0" width="390" height="5238">
+    <instance id="361:7691" name="Nav" x="0" y="0" width="390" height="61" />
+    <frame id="361:7692" name="Hero" x="0" y="77" width="390" height="548">
+      <instance id="361:7693" name="Hero" x="16" y="0" width="358" height="548" />
+    </frame>
+    <frame id="361:7694" name="Selected work" x="0" y="641" width="390" height="2487">
+      <frame id="361:7695" name="Work card · Centiment" x="16" y="0" width="358" height="884">
+        <frame id="361:7696" name="Art · Figma file structure" x="16" y="16" width="326" height="524">
+          <frame id="361:7697" name="File structure diagram" x="-70" y="24" width="1108.21435546875" height="428">
+            <frame id="361:7698" name="Frame" x="8.598389625549316" y="0" width="1035.607177734375" height="428">
+              <frame id="361:7699" name="Frame" x="175.7850341796875" y="15.285659790039062" width="836.8928833007812" height="122.28572082519531" />
+              <frame id="361:7700" name="Frame" x="175.7850341796875" y="160.5000762939453" width="836.8928833007812" height="122.28572082519531" />
+              <frame id="361:7701" name="Frame" x="175.7850341796875" y="305.7142639160156" width="836.8928833007812" height="84.0714340209961" />
+              <frame id="361:7702" name="icon" x="0" y="0" width="1238.142822265625" height="428">
+                <vector id="361:7703" name="Vector" x="225.4638671875" y="122.28573608398438" width="607.6071166992188" height="198.7143096923828" />
+              </frame>
+              <frame id="361:7704" name="icon" x="0" y="0" width="1238.142822265625" height="428">
+                <vector id="361:7705" name="Vector" x="225.4638671875" y="267.5" width="695.5" height="141.3928680419922" />
+              </frame>
+              <text id="361:7706" name="Foundations" x="82.1600341796875" y="70.21875" width="78" height="11" />
+              <text id="361:7707" name="Libraries" x="96.490478515625" y="215.43309020996094" width="64" height="11" />
+              <text id="361:7708" name="Features" x="104.1334228515625" y="341.54022216796875" width="57" height="11" />
+              <instance id="361:7709" name="Frame" x="191.071533203125" y="30.571548461914062" width="152.85714721679688" height="91.71428680419922" />
+              <instance id="361:7710" name="Frame" x="191.071533203125" y="175.78573608398438" width="152.85714721679688" height="91.71428680419922" />
+              <instance id="361:7711" name="Frame" x="630.53564453125" y="175.78573608398438" width="152.85714721679688" height="91.71428680419922" />
+              <instance id="361:7712" name="Frame" x="844.5350341796875" y="175.78573608398438" width="152.85714721679688" height="91.71428680419922" />
+              <instance id="361:7713" name="Frame" x="191.071533203125" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7714" name="Frame" x="275.1427001953125" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7715" name="Frame" x="359.2138671875" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7716" name="Frame" x="443.2850341796875" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7717" name="Frame" x="527.356201171875" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7718" name="Frame" x="630.53564453125" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7719" name="Frame" x="714.6068115234375" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+              <instance id="361:7720" name="Frame" x="798.677978515625" y="321.0001525878906" width="68.78571319580078" height="53.5" />
+            </frame>
+          </frame>
+          <instance id="361:7721" name="Tab label" x="0" y="476" width="227" height="48" />
+        </frame>
+        <frame id="361:7722" name="Text" x="16" y="560" width="326" height="308">
+          <frame id="361:7723" name="Header" x="16" y="16" width="294" height="178">
+            <text id="361:7724" name="Hired for a facelift. Built the foundati" x="0" y="0" width="294" height="75" />
+            <text id="361:7725" name="Subtext" x="0" y="91" width="294" height="87" />
+          </frame>
+          <frame id="361:7726" name="Tools &amp; CTA" x="16" y="242" width="294" height="50">
+            <instance id="361:7727" name="CTA · View case study" x="0" y="0" width="50" height="50" />
+            <frame id="361:7728" name="Stack" x="144" y="9" width="150" height="32">
+              <frame id="361:7729" name="Figma" x="4" y="0" width="32" height="32">
+                <frame id="361:7730" name="logo" x="10.285714149475098" y="8" width="11.428571701049805" height="17.14285659790039" />
+              </frame>
+              <frame id="361:7736" name="Linear" x="42" y="0" width="32" height="32">
+                <frame id="361:7737" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <frame id="361:7739" name="Loom" x="80" y="0" width="32" height="32">
+                <frame id="361:7740" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <instance id="361:7742" name="More" x="118" y="9.5367431640625e-7" width="31.999998092651367" height="31.999998092651367" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="361:7743" name="Work card · Social Radar" x="16" y="900" width="358" height="800">
+        <instance id="361:7744" name="Image placeholder · Social Radar" x="16" y="16" width="326" height="440" />
+        <frame id="361:7745" name="Text" x="16" y="476" width="326" height="308">
+          <frame id="361:7746" name="Header" x="16" y="16" width="294" height="178">
+            <text id="361:7747" name="Started as a note. Became a product." x="0" y="0" width="294" height="75" />
+            <text id="361:7748" name="Subtext" x="0" y="91" width="294" height="87" />
+          </frame>
+          <frame id="361:7749" name="Tools &amp; CTA" x="16" y="242" width="294" height="50">
+            <instance id="361:7750" name="CTA · View case study" x="0" y="0" width="50" height="50" />
+            <frame id="361:7751" name="Stack" x="106" y="9" width="188" height="32">
+              <frame id="361:7752" name="GitHub" x="4" y="0" width="32" height="32">
+                <frame id="361:7753" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <frame id="361:7755" name="Vercel" x="42" y="0" width="32" height="32">
+                <frame id="361:7756" name="logo" x="8.571428298950195" y="8" width="14.857142448425293" height="14.857142448425293" />
+              </frame>
+              <frame id="361:7758" name="Convex" x="80" y="0" width="32" height="32">
+                <frame id="361:7759" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <frame id="361:7761" name="Cloudflare" x="118" y="0" width="32" height="32">
+                <frame id="361:7762" name="logo" x="5.142857551574707" y="12" width="21.714284896850586" height="10.285714149475098" />
+              </frame>
+              <instance id="361:7765" name="More" x="156" y="0" width="31.999998092651367" height="31.999998092651367" />
+            </frame>
+          </frame>
+        </frame>
+        <instance id="361:7766" name="Tab label" x="16" y="804" width="226" height="48" />
+      </frame>
+      <frame id="361:7767" name="Work card · Appical" x="16" y="1716" width="358" height="771">
+        <instance id="361:7768" name="Image placeholder · Appical" x="16" y="16" width="326" height="440" />
+        <frame id="361:7769" name="Text" x="16" y="476" width="326" height="279">
+          <frame id="361:7770" name="Header" x="16" y="16" width="294" height="149">
+            <text id="361:7771" name="A marketing site, built like a product." x="0" y="0" width="294" height="75" />
+            <text id="361:7772" name="Subtext" x="0" y="91" width="294" height="58" />
+          </frame>
+          <frame id="361:7773" name="Tools &amp; CTA" x="16" y="213" width="294" height="50">
+            <instance id="361:7774" name="CTA · View case study" x="0" y="0" width="50" height="50" />
+            <frame id="361:7775" name="Stack" x="148" y="9" width="146" height="32">
+              <frame id="361:7776" name="Webflow" x="0" y="0" width="32" height="32">
+                <frame id="361:7777" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <frame id="361:7779" name="HubSpot" x="38" y="0" width="32" height="32">
+                <frame id="361:7780" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <frame id="361:7782" name="Airtable" x="76" y="0" width="32" height="32">
+                <frame id="361:7783" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+              </frame>
+              <instance id="361:7785" name="More" x="114" y="0" width="31.999998092651367" height="31.999998092651367" />
+            </frame>
+          </frame>
+        </frame>
+        <instance id="361:7786" name="Tab label" x="16" y="775" width="226" height="48" />
+      </frame>
+    </frame>
+    <frame id="361:7787" name="How I work · Map" x="0" y="3144" width="390" height="1120">
+      <frame id="361:7788" name="Map card" x="16" y="0" width="358" height="1120">
+        <frame id="361:7789" name="Title" x="16" y="28" width="326" height="136">
+          <text id="361:7790" name="Remote since 2014" x="16" y="16" width="151" height="13" />
+          <text id="361:7791" name="Remote long before it was normal." x="16" y="45" width="294" height="75" />
+        </frame>
+        <frame id="361:7792" name="Countries" x="16" y="204" width="326" height="284">
+          <instance id="361:7793" name="Pill · United States" x="4" y="0" width="161" height="44" />
+          <instance id="361:7794" name="Pill · Canada" x="177" y="0" width="118" height="44" />
+          <instance id="361:7795" name="Pill · Ireland" x="4" y="60" width="112" height="44" />
+          <instance id="361:7796" name="Pill · United Kingdom" x="128" y="60" width="84" height="44" />
+          <instance id="361:7797" name="Pill · Spain" x="4" y="120" width="103" height="44" />
+          <instance id="361:7798" name="Pill · Netherlands" x="119" y="120" width="152" height="44" />
+          <instance id="361:7799" name="Pill · Germany" x="4" y="180" width="128" height="44" />
+          <instance id="361:7800" name="Pill · Switzerland" x="144" y="180" width="149" height="44" />
+          <instance id="361:7801" name="Pill · Australia" x="4" y="240" width="127" height="44" />
+          <instance id="361:7802" name="Pill · New Zealand" x="143" y="240" width="157" height="44" />
+        </frame>
+        <frame id="361:7803" name="Stats" x="16" y="528" width="326" height="576">
+          <frame id="361:7805" name="Metric card · Time zone" x="0" y="0" width="326" height="132">
+            <instance id="361:7806" name="Time zone" x="28" y="24" width="270" height="68" />
+          </frame>
+          <instance id="361:7807" name="Metric card" x="0" y="148" width="326" height="132" />
+          <instance id="361:7809" name="Metric card" x="0" y="296" width="326" height="132" />
+          <instance id="361:7810" name="Metric card" x="0" y="444" width="326" height="132" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="361:7811" name="Contact" x="0" y="4280" width="390" height="754">
+      <instance id="361:7812" name="Let&#39;s talk" x="16" y="0" width="358" height="754" />
+    </frame>
+    <instance id="361:7813" name="Footer" x="0" y="5050" width="390" height="188" />
+  </frame>
+  <frame id="374:4001" name="Home · 1280 — Laptop (1280–1439)" x="1640" y="0" width="1280" height="4078">
+    <instance id="374:4002" name="Nav" x="0" y="0" width="1280" height="53" />
+    <frame id="374:4003" name="Hero" x="0" y="73" width="1280" height="466">
+      <instance id="374:4004" name="Hero" x="32" y="0" width="1216" height="466" />
+    </frame>
+    <frame id="374:4005" name="Selected work" x="0" y="559" width="1280" height="2012">
+      <frame id="374:4006" name="Work card · Centiment" x="32" y="0" width="1216" height="972">
+        <frame id="374:4007" name="Container 1920" x="0" y="0" width="1216" height="972">
+          <frame id="374:4008" name="Art · Figma file structure" x="20" y="28" width="1176" height="600">
+            <frame id="374:4009" name="File structure diagram" x="-6" y="76" width="1160" height="448">
+              <frame id="374:4010" name="Frame" x="9" y="0" width="1084" height="448">
+                <frame id="374:4011" name="Frame" x="184" y="16" width="876" height="128" />
+                <frame id="374:4012" name="Frame" x="184" y="168" width="876" height="128" />
+                <frame id="374:4013" name="Frame" x="184" y="320" width="876" height="88" />
+                <frame id="374:4014" name="icon" x="0" y="0" width="1296" height="448">
+                  <vector id="374:4015" name="Vector" x="236" y="128" width="636" height="208" />
+                </frame>
+                <frame id="374:4016" name="icon" x="0" y="0" width="1296" height="448">
+                  <vector id="374:4017" name="Vector" x="236" y="280" width="728" height="148" />
+                </frame>
+                <text id="374:4018" name="Foundations" x="86" y="73.5" width="82" height="11" />
+                <text id="374:4019" name="Libraries" x="101" y="225.5" width="67" height="11" />
+                <text id="374:4020" name="Features" x="109" y="357.5" width="59" height="11" />
+                <instance id="374:4021" name="Frame" x="200" y="32" width="160" height="96" />
+                <instance id="374:4022" name="Frame" x="200" y="184" width="160" height="96" />
+                <instance id="374:4023" name="Frame" x="660" y="184" width="160" height="96" />
+                <instance id="374:4024" name="Frame" x="884" y="184" width="160" height="96" />
+                <instance id="374:4025" name="Frame" x="200" y="336" width="72" height="56" />
+                <instance id="374:4026" name="Frame" x="288" y="336" width="72" height="56" />
+                <instance id="374:4027" name="Frame" x="376" y="336" width="72" height="56" />
+                <instance id="374:4028" name="Frame" x="464" y="336" width="72" height="56" />
+                <instance id="374:4029" name="Frame" x="552" y="336" width="72" height="56" />
+                <instance id="374:4030" name="Frame" x="660" y="336" width="72" height="56" />
+                <instance id="374:4031" name="Frame" x="748" y="336" width="72" height="56" />
+                <instance id="374:4032" name="Frame" x="836" y="336" width="72" height="56" />
+              </frame>
+            </frame>
+            <instance id="374:4033" name="Tab label" x="949" y="552" width="227" height="48" />
+          </frame>
+          <frame id="374:4034" name="Text column" x="20" y="656" width="1176" height="296">
+            <frame id="374:4035" name="Content" x="32" y="40" width="1112" height="125">
+              <text id="374:4036" name="Hired for a facelift. Built the foundati" x="0" y="0" width="1112" height="55" />
+              <text id="374:4037" name="Subtext" x="0" y="83" width="1112" height="42" />
+            </frame>
+            <frame id="374:4038" name="Frame 1" x="32" y="205" width="1112" height="51">
+              <instance id="374:4039" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+              <frame id="374:4040" name="Stack" x="962" y="9.5" width="150" height="32">
+                <frame id="374:4041" name="Figma" x="4" y="0" width="32" height="32">
+                  <frame id="374:4042" name="logo" x="10.285714149475098" y="8" width="11.428571701049805" height="17.14285659790039" />
+                </frame>
+                <frame id="374:4048" name="Linear" x="42" y="0" width="32" height="32">
+                  <frame id="374:4049" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                </frame>
+                <frame id="374:4051" name="Loom" x="80" y="0" width="32" height="32">
+                  <frame id="374:4052" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                </frame>
+                <instance id="374:4054" name="More" x="118" y="9.5367431640625e-7" width="31.999998092651367" height="31.999998092651367" />
+              </frame>
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="374:4055" name="Grid" x="32" y="992" width="1216" height="1020">
+        <frame id="374:4056" name="Work card · Social Radar" x="0" y="0" width="598" height="1020">
+          <frame id="374:4057" name="Container 1920" x="0" y="0" width="598" height="1020">
+            <instance id="374:4058" name="Image placeholder · Social Radar" x="20" y="20" width="558" height="600" />
+            <frame id="374:4059" name="Content" x="20" y="648" width="558" height="352">
+              <frame id="374:4060" name="Header" x="32" y="20" width="494" height="221">
+                <text id="374:4061" name="Started as a note. Became a product." x="0" y="0" width="494" height="109" />
+                <text id="374:4062" name="Subtext" x="0" y="137" width="494" height="84" />
+              </frame>
+              <frame id="374:4063" name="Footer" x="32" y="281" width="494" height="51">
+                <instance id="374:4064" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="374:4065" name="Stack" x="294" y="9.5" width="200" height="32">
+                  <frame id="374:4066" name="GitHub" x="4" y="0" width="32" height="32">
+                    <frame id="374:4067" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="374:4069" name="Vercel" x="42" y="0" width="32" height="32">
+                    <frame id="374:4070" name="logo" x="8.571428298950195" y="8" width="14.857142448425293" height="14.857142448425293" />
+                  </frame>
+                  <frame id="374:4072" name="Convex" x="80" y="0" width="32" height="32">
+                    <frame id="374:4073" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="374:4075" name="Cloudflare" x="118" y="0" width="32" height="32">
+                    <frame id="374:4076" name="logo" x="5.142857551574707" y="12" width="21.714284896850586" height="10.285714149475098" />
+                  </frame>
+                  <instance id="374:4079" name="More" x="156" y="0" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+            <instance id="374:4080" name="Tab label" x="20" y="1028" width="242" height="48" />
+          </frame>
+        </frame>
+        <frame id="374:4081" name="Work card · Appical" x="618" y="0" width="598" height="1020">
+          <frame id="374:4082" name="Container 1920" x="0" y="0" width="598" height="1020">
+            <instance id="374:4083" name="Image placeholder · Appical" x="20" y="20" width="558" height="600" />
+            <frame id="374:4084" name="Content" x="20" y="648" width="558" height="352">
+              <frame id="374:4085" name="Header" x="32" y="20" width="494" height="221">
+                <text id="374:4086" name="A marketing site, built like a product." x="0" y="0" width="494" height="109" />
+                <text id="374:4087" name="Subtext" x="0" y="137" width="494" height="84" />
+              </frame>
+              <frame id="374:4088" name="Footer" x="32" y="281" width="494" height="51">
+                <instance id="374:4089" name="CTA · View case study" x="0" y="0" width="204" height="51" />
+                <frame id="374:4090" name="Stack" x="344" y="9.5" width="150" height="32">
+                  <frame id="374:4091" name="Webflow" x="4" y="0" width="32" height="32">
+                    <frame id="374:4092" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="374:4094" name="HubSpot" x="42" y="0" width="32" height="32">
+                    <frame id="374:4095" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <frame id="374:4097" name="Airtable" x="80" y="0" width="32" height="32">
+                    <frame id="374:4098" name="logo" x="7.428571701049805" y="8" width="17.14285659790039" height="17.14285659790039" />
+                  </frame>
+                  <instance id="374:4100" name="More" x="118" y="0" width="31.999998092651367" height="31.999998092651367" />
+                </frame>
+              </frame>
+            </frame>
+          </frame>
+          <instance id="374:4101" name="Tab label" x="0" y="1048" width="226" height="48" />
+        </frame>
+      </frame>
+    </frame>
+    <frame id="374:4102" name="How I work · Map" x="0" y="2591" width="1280" height="948">
+      <frame id="374:4103" name="Map card" x="32" y="0" width="1216" height="948">
+        <frame id="374:4104" name="Container 1920" x="0" y="0" width="1216" height="948">
+          <frame id="374:4105" name="Header" x="0" y="56" width="1216" height="142">
+            <frame id="374:4106" name="Title" x="52" y="0" width="570" height="142">
+              <text id="374:4107" name="Remote since 2014" x="0" y="0" width="151" height="13" />
+              <text id="374:4108" name="Remote long before it was normal." x="0" y="33" width="568" height="109" />
+            </frame>
+          </frame>
+          <frame id="374:4109" name="Map" x="0" y="238" width="1216" height="518">
+            <frame id="374:4110" name="Map canvas" x="-40" y="0" width="1296" height="518">
+              <frame id="374:4111" name="World map" x="0" y="0" width="1296" height="518.3900146484375">
+                <frame id="374:4112" name="Dots" x="0" y="0" width="1296" height="518.3900146484375">
+                  <vector id="374:4113" name="Vector" x="1.524462103843689" y="12.309725761413574" width="1292.9510498046875" height="482.9667053222656" />
+                </frame>
+                <frame id="374:4114" name="Highlighted dots" x="0" y="0" width="1296" height="518.3900146484375">
+                  <vector id="374:4115" name="Existing countries" x="46.88359069824219" y="44.71113586425781" width="1241.112060546875" height="418.1679382324219" />
+                  <vector id="374:4116" name="Canada" x="144.08172607421875" y="12.309725761413574" width="308.01007080078125" height="133.05343627929688" />
+                  <vector id="374:4117" name="Australia" x="1057.744140625" y="342.7833557128906" width="139.53326416015625" height="113.61382293701172" />
+                  <frame id="374:4118" name="Netherlands" x="656.169921875" y="103.070068359375" width="9.960000038146973" height="9.960000038146973" />
+                </frame>
+              </frame>
+              <frame id="374:4122" name="Country pills" x="0" y="0" width="1296" height="518.3900146484375">
+                <instance id="374:4123" name="Pill · Canada" x="335" y="77" width="118" height="44" />
+                <instance id="374:4124" name="Pill · United States" x="335" y="125" width="161" height="44" />
+                <instance id="374:4125" name="Pill · Australia" x="925" y="395" width="127" height="44" />
+                <instance id="374:4126" name="Pill · New Zealand" x="925" y="447" width="157" height="44" />
+                <instance id="374:4127" name="Pill · United Kingdom" x="708" y="-15.4200439453125" width="84" height="44" />
+                <instance id="374:4128" name="Pill · Ireland" x="708" y="31.5799560546875" width="112" height="44" />
+                <instance id="374:4129" name="Pill · Netherlands" x="708" y="80.8121337890625" width="152" height="44" />
+                <instance id="374:4130" name="Pill · Germany" x="708" y="129.7401123046875" width="128" height="44" />
+                <instance id="374:4131" name="Pill · Switzerland" x="708" y="181.5799560546875" width="149" height="44" />
+                <instance id="374:4132" name="Pill · Spain" x="708" y="233.4200439453125" width="103" height="44" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="374:4133" name="Stats" x="0" y="796" width="1216" height="132">
+            <frame id="374:4134" name="Pair 1" x="20" y="0" width="578" height="132">
+              <frame id="374:4135" name="Metric card · Time zone" x="0" y="0" width="279" height="132">
+                <instance id="374:4136" name="Time zone" x="28" y="24" width="223" height="76" />
+              </frame>
+              <instance id="374:4137" name="Metric card" x="299" y="0" width="279" height="132" />
+            </frame>
+            <frame id="374:4138" name="Pair 2" x="618" y="0" width="578" height="132">
+              <instance id="374:4139" name="Metric card" x="0" y="0" width="279" height="132" />
+              <instance id="374:4140" name="Metric card" x="299" y="0" width="279" height="132" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+    </frame>
+    <frame id="374:4141" name="Contact" x="0" y="3559" width="1280" height="387">
+      <instance id="374:4142" name="Let&#39;s talk" x="32" y="0" width="1216" height="387" />
+    </frame>
+    <instance id="374:4143" name="Footer" x="0" y="3966" width="1280" height="112" />
+  </frame>
+</canvas>
+IMPORTANT: After you call this tool, you MUST call get_design_context if trying to implement the design, since this tool only returns metadata. If you do not call get_design_context, the agent will not be able to implement the design.

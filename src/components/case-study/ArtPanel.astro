@@ -1,0 +1,77 @@
+---
+/**
+ * Panel that holds an illustration built in code (src/components/art), centred horizontally and vertically
+ * (brief §10.4.5), cropped if it does not fit. Optional bottom-left Block label.
+ * Three independent layers per artwork (art README rule 10): box = `height` (+ `class`), inset = `artClass`
+ * (alignment, offsets; never scaled), art = `scale` per breakpoint, relative to the art's native size (ArtScale).
+ * align: horizontal anchor of the art, one value or one per breakpoint (mobile-first, like `scale`):
+ * "center" (default), "start" (left edge, cropped on the right only) or "end" (right edge, cropped on the left only).
+ * Always centred vertically. Insets go in `artClass` or inside the art (e.g. FileStructure).
+ *   align={{ mobile: 'start', desktop: 'center' }}
+ *
+ * surface="raised" → white inner card (inside a grey box); surface="gray" → grey card on the page.
+ * Bottom fade (Colour tokens): 38 tall on Mobile, 45 from Tablet up (Figma Centiment v3).
+ */
+import BlockLabel from '../ui/BlockLabel.astro';
+import ArtScale, { type ArtScaleValue } from '../art/ArtScale.astro';
+
+type Align = 'start' | 'center' | 'end';
+
+interface Props {
+  /** Accessible description of the illustration (the art itself is aria-hidden). */
+  alt: string;
+  label?: string;
+  surface?: 'raised' | 'gray';
+  /** Panel height classes. */
+  height?: string;
+  /** Extra classes for the art wrapper (alignment, offsets). */
+  artClass?: string;
+  /** Horizontal anchor of the art, one value or one per breakpoint (mobile-first). */
+  align?: Align | { mobile?: Align; tablet?: Align; tabletL?: Align; desktop?: Align };
+  /** Bottom fade into the panel colour (Colour tokens). */
+  fade?: boolean;
+  /** Scale of the art per breakpoint, relative to its native size (see ArtScale). */
+  scale?: ArtScaleValue;
+  class?: string;
+}
+
+const { alt, label, surface = 'raised', height = 'h-201 desktop:h-268', artClass, align = 'center', fade = false, scale, class: className } = Astro.props;
+
+/* Full class strings so Tailwind sees them. A breakpoint left out keeps the value below it. */
+const justify = {
+  mobile: { start: 'justify-start', center: 'justify-center', end: 'justify-end' },
+  tablet: { start: 'tablet:justify-start', center: 'tablet:justify-center', end: 'tablet:justify-end' },
+  tabletL: { start: 'tablet-l:justify-start', center: 'tablet-l:justify-center', end: 'tablet-l:justify-end' },
+  desktop: { start: 'desktop:justify-start', center: 'desktop:justify-center', end: 'desktop:justify-end' },
+} as const;
+const a = typeof align === 'string' ? { mobile: align } : align;
+const alignClasses = [
+  justify.mobile[a.mobile ?? 'center'],
+  a.tablet && justify.tablet[a.tablet],
+  a.tabletL && justify.tabletL[a.tabletL],
+  a.desktop && justify.desktop[a.desktop],
+];
+---
+
+<div
+  class:list={[
+    'relative flex min-w-0 items-center overflow-hidden',
+    alignClasses,
+    surface === 'raised' ? 'rounded-inner bg-bg-surface-raised' : 'rounded-box bg-bg-surface',
+    label && 'rounded-bl-none',
+    height,
+    className,
+  ]}
+>
+  <div role="img" aria-label={alt} class:list={['max-w-none shrink-0', artClass]}><ArtScale scale={scale}><slot /></ArtScale></div>
+  {
+    fade && (
+      <div
+        class="absolute inset-x-0 bottom-0 h-38 tablet:h-45"
+        style={`background:linear-gradient(to bottom, transparent, var(--color-${surface === 'raised' ? 'bg-surface-raised' : 'bg-surface'}))`}
+        aria-hidden="true"
+      />
+    )
+  }
+  {label && <BlockLabel edge="bottom" align="start" surface={surface === 'raised' ? 'surface' : 'page'} label={label} class="absolute bottom-0 left-0" />}
+</div>

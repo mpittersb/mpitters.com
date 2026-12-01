@@ -1,0 +1,38 @@
+---
+/**
+ * Artwork · Ways of working "From Jira to Linear" (Figma 368:15178; identical on Tablet and Mobile). 158 × 75.
+ * Logo marks are the exact Figma vectors (white on the brand tile).
+ * Raw hex (not Figma variables): Jira tile #0052cc at 55% opacity, Linear tile #5e6ad2.
+ */
+const tile = 'relative size-59 overflow-hidden rounded-[--spacing(16)] shadow-[0_calc(var(--u)*8)_calc(var(--u)*16)_calc(var(--u)*-9)_var(--color-shadow-drop)]';
+---
+
+<div aria-hidden="true" class="flex w-158 items-start gap-12">
+  <div class="flex w-59 flex-col items-center gap-8">
+    <div class:list={[tile, 'bg-[#0052cc] opacity-55' /* Figma: raw hex (Jira blue) */]}>
+      <svg class="absolute top-15 left-15 size-28" viewBox="0 0 42 42" fill="white">
+        <path
+          d="M20.2493 20.1477H0C0.00068605 21.3485 0.238198 22.5374 0.698939 23.6463C1.15968 24.7552 1.8346 25.7623 2.68507 26.61C3.53553 27.4577 4.54484 28.1293 5.65522 28.5865C6.76559 29.0436 7.95522 29.2772 9.156 29.274H12.8835V32.8737C12.8835 35.2936 13.8445 37.6143 15.5553 39.3257C17.266 41.0372 19.5864 41.9991 22.0063 42V21.9065C22.0063 21.4401 21.821 20.9927 21.4911 20.6629C21.1613 20.333 20.714 20.1477 20.2475 20.1477H20.2493ZM30.2645 10.0747H10.038C10.0385 12.4949 11.0002 14.8157 12.7116 16.5269C14.4231 18.238 16.7441 19.1992 19.1643 19.1992H22.89V22.8008C22.8919 25.2205 23.854 27.5405 25.5652 29.2513C27.2763 30.9621 29.5965 31.9239 32.0163 31.9253V11.8265C32.0163 11.3619 31.8317 10.9163 31.5032 10.5878C31.1747 10.2593 30.7291 10.0747 30.2645 10.0747ZM40.2728 0H20.0463C20.0463 2.42043 21.0078 4.74173 22.7193 6.45323C24.4308 8.16474 26.7521 9.12625 29.1725 9.12625H32.8983V12.726C32.9001 15.141 33.8591 17.4568 35.5651 19.1661C37.2711 20.8754 39.585 21.8388 42 21.8452V1.75875C42.0019 1.29716 41.8215 0.853479 41.4981 0.524148C41.1746 0.194816 40.7343 0.00645199 40.2728 0Z"
+        />
+      </svg>
+    </div>
+    <p class="whitespace-nowrap text-text-tertiary type-eyebrow">Jira</p>
+  </div>
+
+  <div class="relative h-59 w-16 shrink-0">
+    <svg class="absolute top-21 left-0 size-16 text-(--art-icon-subtle)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  </div>
+
+  <div class="flex w-59 flex-col items-center gap-8">
+    <div class:list={[tile, 'bg-[#5e6ad2]' /* Figma: raw hex (Linear indigo) */]}>
+      <svg class="absolute top-15 left-15 size-29" viewBox="0 0 44 44" fill="white">
+        <path
+          d="M5.291 7.66334C7.3553 5.25725 9.91593 3.32649 12.797 2.00367C15.6781 0.680845 18.8114 -0.00269097 21.9817 7.96141e-06C34.144 7.96141e-06 44 9.85601 44 22.0165C44 28.6898 41.03 34.672 36.3367 38.709L5.29283 7.66334H5.291ZM3.33117 10.3143L33.6838 40.667C32.7232 41.272 31.713 41.8037 30.6588 42.2547L1.7435 13.3412C2.19633 12.287 2.728 11.275 3.33117 10.3143ZM0.590333 16.7988L27.2012 43.4097C25.8995 43.725 24.5557 43.9267 23.177 44L0 20.823C0.0720954 19.4663 0.269717 18.1191 0.590333 16.7988ZM0.278667 25.7125L18.2875 43.7232C13.7903 42.9548 9.64252 40.8096 6.41647 37.5835C3.19041 34.3575 1.04518 30.2097 0.276833 25.7125H0.278667Z"
+        />
+      </svg>
+    </div>
+    <p class="whitespace-nowrap text-text-tertiary type-eyebrow">Linear</p>
+  </div>
+</div>

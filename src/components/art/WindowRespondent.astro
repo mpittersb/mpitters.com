@@ -1,0 +1,128 @@
+---
+/**
+ * Artwork · UI window card — Respondent view (Figma 368:15254, Centiment 1440 artboard).
+ * Respondent side of a survey question: NPS 0–10 scale with its labels, follow-up textarea, Next button, progress bar.
+ * The product screen is drawn at 0.85 of the real app (1088 / 1280): every size, text included, is the real
+ * Centiment size × 0.85 (2026-11-30, from app screenshots). The "01:02" timer is hidden in Figma, so not drawn.
+ * 1104 × 697.15 window: shared BrowserFrame chrome + 656.65-tall embed (Figma 657.65 incl. the title-bar border overlap). Rendered inside WindowCard (accessible name).
+ *
+ * Colours that are Centiment product variables (not in Artwork · Tokens) are raw hex / rgb — Figma: raw hex:
+ *   #f6f6f6 background · #4e5af9 accent/main · #4651e0 accent/accent-text · #e9eaf6 accent/lightest over #f6f6f6
+ *   rgb(32 31 36 / .64 · .16 · .08) text/light · lighter · lightest · rgb(78 90 249 / .32 · .16) accent/light · lighter
+ */
+import BrowserFrame from './BrowserFrame.astro';
+
+const choices = Array.from({ length: 11 }, (_, i) => i);
+const selected = 7;
+---
+
+<BrowserFrame title="Grocery habits 2025">
+  <!-- Content: survey embed -->
+  <div class="relative flex h-[--spacing(656.65)] flex-col items-center justify-center overflow-hidden bg-[#f6f6f6] px-[--spacing(54.4)]">
+    <!-- Body -->
+    <div class="flex w-full max-w-816 shrink-0 flex-col items-start gap-[--spacing(40.8)] pt-[--spacing(108.8)] pb-136">
+      <div class="flex w-full flex-col gap-[--spacing(27.2)]">
+        <!-- Question header -->
+        <div class="flex w-full flex-col items-start gap-[--spacing(13.6)]">
+          <div class="flex min-h-[--spacing(20.4)] items-center gap-[--spacing(3.4)] px-[--spacing(5.1)] text-[rgb(32_31_36/0.64)]">
+            <svg class="size-[--spacing(13.6)]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" /></svg>
+            <span class="font-sans text-[length:--spacing(11.05)] leading-[--spacing(17)] font-[500]">Prev</span>
+          </div>
+          <div class="flex w-full flex-col">
+            <p class="text-(--art-showcase-neutral-900) font-sans text-[length:--spacing(15.5)] leading-[--spacing(20.5)]">How likely are you to recommend us to a friend?</p>
+            <p class="text-[rgb(32_31_36/0.64)] font-sans text-[length:--spacing(11)] leading-[--spacing(15.5)]">0 = Not at all likely · 10 = Extremely likely</p>
+          </div>
+        </div>
+
+        <!-- Opinion scale -->
+        <div class="flex w-full flex-col gap-[--spacing(23.8)]">
+          <!-- Scale + labels (Figma "Scale - Main", gap 10.2) -->
+          <div class="flex w-full flex-col gap-[--spacing(10.2)]">
+          <div class="flex w-full">
+            {
+              choices.map((n) => (
+                <div
+                  class:list={[
+                    'relative -mr-[--spacing(1.7)] flex h-[--spacing(54.4)] min-w-0 flex-1 items-center justify-center last:mr-0',
+                    'font-sans text-[length:--spacing(19.55)] leading-[--spacing(23.8)]',
+                    n === 0 && 'rounded-l-[--spacing(5.1)]',
+                    n === 10 && 'rounded-r-[--spacing(5.1)]',
+                    n === selected
+                      ? 'z-1 bg-[#e9eaf6] text-[#4e5af9] shadow-[inset_0_0_0_calc(var(--u)*1.7)_rgb(78_90_249/0.32)]'
+                      : 'bg-[#f6f6f6] text-(--art-showcase-neutral-900) shadow-[inset_0_0_0_calc(var(--u)*1.7)_rgb(32_31_36/0.08)]',
+                  ]}
+                >
+                  {n}
+                </div>
+              ))
+            }
+          </div>
+          <div class:list={['flex w-full justify-between gap-[--spacing(8.5)] text-[rgb(32_31_36/0.64)]', 'font-sans text-[length:--spacing(11)] leading-[--spacing(15.5)]']}>
+            <span>Not at all likely</span>
+            <span>Neutral</span>
+            <span>Extremely likely</span>
+          </div>
+          </div>
+
+          <!-- Follow-up question -->
+          <div class="flex w-full flex-col items-start gap-[--spacing(13.6)]">
+            <p class="w-full text-[#4651e0] font-sans text-[length:--spacing(13.5)] leading-[--spacing(20.5)]">What is the primary reason for the score you gave?</p>
+            <div class="h-[--spacing(163.2)] w-full max-w-544 rounded-[--spacing(5.1)] bg-[#e9eaf6] shadow-[inset_0_0_0_calc(var(--u)*1.7)_rgb(78_90_249/0.32)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex min-h-34 items-center rounded-[--spacing(3.4)] bg-[#4e5af9] px-[--spacing(13.6)] py-[--spacing(3.4)] font-sans text-[length:--spacing(13.6)] leading-[--spacing(20.4)] font-[500] text-text-on-accent">
+        Next
+      </div>
+    </div>
+
+    <!-- Embed header -->
+    <div class="absolute inset-x-0 top-0 flex flex-col items-end">
+      <div class="flex h-[--spacing(40.8)] w-full items-start gap-17 border-b-[length:--spacing(0.85)] border-[rgb(78_90_249/0.16)] bg-[#f6f6f6] py-[--spacing(6.8)] pr-[--spacing(6.8)] pl-[--spacing(10.2)]">
+        <div class="flex h-full min-w-0 flex-1 items-center gap-[--spacing(27.2)]">
+          <div class="flex min-w-0 flex-1 items-center p-[--spacing(1.7)]">
+            <!-- Centiment logo -->
+            <svg class="h-17 w-[--spacing(82.571)]" viewBox="0 0 82.5713 17" fill="none">
+              <path fill="var(--art-showcase-neutral-900)" d="M24.3799 12.1463C24.3105 12.1463 24.2412 12.1463 24.1723 12.141C23.831 12.1182 23.4975 12.0284 23.1909 11.8767C22.8842 11.7249 22.6105 11.5142 22.3852 11.2565C22.1599 10.9989 21.9876 10.6993 21.8781 10.375C21.7685 10.0506 21.7239 9.70787 21.7467 9.36626C21.7467 7.54256 23.0088 6.56399 24.3981 6.56399C25.3083 6.56488 26.1691 6.97588 26.7429 7.68312V6.1263C26.0622 5.64737 25.2483 5.39468 24.4163 5.40394H24.2714C23.5794 5.41634 22.9029 5.61088 22.3098 5.968C21.7167 6.32512 21.2281 6.83223 20.8929 7.43833C20.5578 8.04443 20.388 8.72816 20.4007 9.42077C20.4133 10.1134 20.6079 10.7904 20.9649 11.3839C21.3221 11.9773 21.8292 12.4661 22.435 12.8012C23.0409 13.1362 23.7242 13.3057 24.4163 13.2926C25.2725 13.2955 26.107 13.0234 26.7971 12.5164V10.9595C26.5036 11.3193 26.1354 11.6106 25.7179 11.8133C25.3004 12.0159 24.8438 12.125 24.3799 12.1329V12.1463ZM31.2169 5.41328C28.9628 5.41328 27.5917 7.14802 27.5917 9.3845C27.5917 12.1645 29.485 13.3019 31.2893 13.3019C32.2051 13.3193 33.0938 12.9905 33.7781 12.3811C34.1511 12.0333 34.4621 11.6243 34.6976 11.1717L33.615 10.5757C33.4341 10.976 33.1697 11.323 32.8395 11.605C32.4124 11.9682 31.8665 12.161 31.3062 12.1463C30.0076 12.1463 28.9437 11.1544 28.9254 9.60112H34.7572C34.8039 8.61366 34.5593 7.63427 34.0536 6.78506C33.7299 6.3418 33.3024 5.98487 32.8086 5.74562C32.3149 5.50636 31.77 5.39208 31.2218 5.41283L31.2169 5.41328ZM29.0139 8.51579C29.0917 7.98297 29.3557 7.495 29.7589 7.13849C30.1621 6.78199 30.6785 6.58002 31.2164 6.56844C31.7563 6.57348 32.2762 6.77352 32.6804 7.13174C33.0846 7.48996 33.346 7.98226 33.4163 8.51802L29.0139 8.51579ZM39.4578 5.41239C39.043 5.40589 38.6326 5.4973 38.2597 5.67922C37.8869 5.86114 37.5621 6.12844 37.3117 6.45946V5.59565H36.0131V13.0875H37.3117V9.1701C37.257 8.45433 37.4476 7.74128 37.8521 7.14846C38.1788 6.76281 38.6645 6.54931 39.1694 6.57021C39.4021 6.55643 39.6348 6.59838 39.8482 6.6926C40.0615 6.78682 40.2493 6.93059 40.396 7.11199C40.658 7.51915 40.7783 8.00156 40.7382 8.48421V13.0853H42.0368V8.4424C42.1052 7.7463 41.9538 7.04628 41.6039 6.44078C41.3571 6.10716 41.0324 5.83908 40.6582 5.6599C40.2841 5.48072 39.8722 5.39545 39.4578 5.41239ZM46.5028 12.2419C45.3846 12.2419 45.0998 11.2545 45.0998 10.1491V9.94451H45.1024V6.78328H46.4001V5.59209H45.1024V2.88456H43.802V5.59253H43.0087V6.78372H43.802V10.1064C43.802 11.1206 44.0278 12.0471 44.6389 12.6293C45.1162 13.0733 45.7469 13.3145 46.3984 13.3023C46.7806 13.3041 47.1605 13.2329 47.5165 13.0933L47.3388 12.0765C47.076 12.1937 46.7904 12.25 46.5028 12.2419ZM49.0965 2.66883C48.9145 2.66883 48.7366 2.72283 48.5854 2.824C48.4341 2.92518 48.3162 3.06898 48.2465 3.23722C48.1769 3.40547 48.1587 3.5906 48.1942 3.76921C48.2297 3.94781 48.3173 4.11187 48.4459 4.24064C48.5746 4.36941 48.7385 4.4571 48.917 4.49263C49.0954 4.52816 49.2804 4.50992 49.4485 4.44024C49.6166 4.37055 49.7603 4.25253 49.8614 4.10112C49.9625 3.9497 50.0164 3.77168 50.0164 3.58958C50.0152 3.34574 49.9179 3.11222 49.7457 2.9398C49.5734 2.76738 49.3401 2.67 49.0965 2.66883ZM48.4476 5.59298H49.7462V13.0844H48.4476V5.59298ZM58.9284 5.41239C58.4785 5.3919 58.0315 5.49352 57.6346 5.7065C57.2377 5.91948 56.9058 6.2359 56.6739 6.62226C56.4807 6.25037 56.1875 5.93997 55.8273 5.72616C55.4672 5.51236 55.0544 5.40367 54.6357 5.41239C54.269 5.40481 53.9064 5.49024 53.5816 5.66072C53.2568 5.8312 52.9803 6.08119 52.778 6.3874V5.59565H51.4794V13.0862H52.7798V9.0073C52.7798 8.10435 52.942 6.56977 54.4211 6.56977C55.7917 6.56977 55.7739 8.12659 55.7739 8.64567V13.0866H57.0725V8.91656C57.0725 8.01361 57.2347 6.56977 58.7315 6.56977C59.9564 6.56977 60.0648 7.6889 60.0648 8.53759V13.0862H61.3634V8.33698C61.3634 7.27212 61.1474 5.41239 58.9284 5.41239ZM66.2694 5.41328C64.0148 5.41328 62.6442 7.14802 62.6442 9.3845C62.6442 12.1645 64.5375 13.3019 66.3418 13.3019C67.2576 13.3193 68.1463 12.9905 68.8306 12.3811C69.2039 12.0333 69.515 11.6241 69.7506 11.1713L68.6662 10.577C68.4858 10.9726 68.2211 11.3239 67.8906 11.6063C67.4636 11.9696 66.9176 12.1623 66.3574 12.1476C65.0588 12.1476 63.9948 11.1557 63.9762 9.60245H69.8039C69.8507 8.615 69.606 7.6356 69.1004 6.78639C68.7769 6.34315 68.3498 5.98612 67.8563 5.74663C67.3629 5.50715 66.8183 5.39253 66.2703 5.41283L66.2694 5.41328ZM64.0682 8.51802C64.1455 7.98516 64.4089 7.49695 64.8117 7.14005C65.2145 6.78314 65.7307 6.58062 66.2685 6.56844C66.8085 6.57326 67.3286 6.77321 67.733 7.13145C68.1374 7.48969 68.3989 7.98211 68.4693 8.51802H64.0682ZM74.509 5.41239C74.0942 5.40589 73.6838 5.4973 73.3109 5.67922C72.938 5.86114 72.6133 6.12844 72.3629 6.45946V5.59565H71.0643V13.0875H72.3629V9.1701C72.3085 8.45423 72.4994 7.74117 72.9042 7.14846C73.0651 6.95803 73.2675 6.80693 73.4957 6.70672C73.7239 6.6065 73.972 6.55981 74.221 6.57021C74.4538 6.55643 74.6865 6.59838 74.8998 6.6926C75.1131 6.78682 75.3009 6.93059 75.4476 7.11199C75.7097 7.51915 75.83 8.00156 75.7898 8.48421V13.0853H77.0884V8.4424C77.1568 7.7463 77.0054 7.04628 76.6556 6.44078C76.4087 6.1071 76.0839 5.83897 75.7097 5.65979C75.3354 5.48061 74.9235 5.39538 74.509 5.41239ZM82.393 12.0765C82.1287 12.1902 81.843 12.246 81.5553 12.2401C80.438 12.2401 80.1554 11.2549 80.1554 10.1496V6.78506H81.4522V5.59565H80.1554V2.88234H78.8563V5.59565H78.0617V6.78772H78.8563V10.106C78.8563 11.1223 79.0785 12.0498 79.691 12.6325C80.1689 13.0761 80.8005 13.3163 81.4522 13.3023C81.8349 13.3035 82.2145 13.2328 82.5713 13.0942L82.393 12.0765Z" />
+              <path fill="#4e5af9" d="M7.50889 3.65178C6.39479 3.86937 5.39125 4.46833 4.67076 5.34572C3.95027 6.22311 3.55781 7.32412 3.56086 8.45953C3.56191 9.68716 4.01981 10.8704 4.84534 11.7789C5.67087 12.6873 6.80493 13.2558 8.0266 13.3737C9.24826 13.4916 10.4701 13.1504 11.454 12.4165C12.4379 11.6827 13.1135 10.6088 13.3491 9.40396H17C16.8246 11 16.2024 12.5141 15.2048 13.772C14.2072 15.0299 12.8748 15.9806 11.3609 16.5146C9.84706 17.0486 8.21326 17.1442 6.64745 16.7905C5.08164 16.4368 3.64746 15.6481 2.50996 14.5152C1.37246 13.3823 0.57785 11.9512 0.217542 10.3865C-0.142765 8.82185 -0.0541337 7.18724 0.473263 5.67075C1.00066 4.15426 1.94541 2.8175 3.19875 1.8143C4.45209 0.8111 5.96312 0.182216 7.55799 0L7.50889 3.65178Z" />
+              <path fill="var(--art-showcase-blue-300)" d="M9.35521 0.00172528C10.9716 0.165529 12.5065 0.79155 13.7766 1.80494L11.2008 4.38198C10.6481 3.99461 10.0184 3.7309 9.3546 3.60881L9.35521 0.00172528Z" />
+              <path fill="var(--art-showcase-blue-200)" d="M15.0651 3.09388C16.0912 4.36094 16.7318 5.89618 16.9107 7.51694H13.2598C13.1379 6.85306 12.8745 6.22321 12.4874 5.67026L15.0651 3.09388Z" />
+            </svg>
+          </div>
+          <p class="font-sans text-[length:--spacing(11.05)] leading-[--spacing(17)] whitespace-nowrap text-[rgb(32_31_36/0.64)]">Grocery habits 2025</p>
+        </div>
+        <!-- Language switcher -->
+        <div class="relative flex w-[--spacing(42.5)] items-center py-[--spacing(5.1)] pr-[--spacing(20.4)] pl-[--spacing(6.8)] text-[#4651e0]">
+          <span class="font-sans text-[length:--spacing(11.05)] leading-[--spacing(17)]">EN</span>
+          <svg class="absolute top-[--spacing(8.5)] right-[--spacing(6.15)] size-[--spacing(10.2)]" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" /></svg>
+        </div>
+      </div>
+      <!-- Question arrows -->
+      <div class="pt-[--spacing(6.8)] pr-[--spacing(6.8)]">
+        <div class="flex flex-col rounded-full border-[length:--spacing(0.85)] border-[rgb(78_90_249/0.16)] bg-[#f6f6f6] p-[--spacing(1.7)] text-[#4e5af9]">
+          <span class="p-[--spacing(3.4)]"><svg class="block size-[--spacing(20.4)]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" /></svg></span>
+          <span class="p-[--spacing(3.4)]"><svg class="block size-[--spacing(20.4)]" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" /></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="absolute inset-x-0 top-0 h-[--spacing(1.7)] bg-[rgb(78_90_249/0.16)]">
+      <div class="h-full w-[--spacing(255.85)] bg-[#4e5af9]"></div>
+    </div>
+
+    <!-- Brand link -->
+    <div class="absolute bottom-[--spacing(6.45)] left-[--spacing(6.8)] flex items-center gap-[--spacing(3.4)] rounded-[--spacing(3.4)] border-[length:--spacing(0.85)] border-[rgb(32_31_36/0.16)] bg-[#f6f6f6] py-[--spacing(3.4)] pr-[--spacing(5.1)] pl-[--spacing(3.4)]">
+      <span class="p-[--spacing(1.7)]">
+        <svg class="block size-17" viewBox="0 0 17 17" fill="var(--art-showcase-neutral-900)">
+          <path d="M7.50889 3.65178C6.39479 3.86937 5.39125 4.46833 4.67076 5.34572C3.95027 6.22311 3.55781 7.32412 3.56086 8.45953C3.56191 9.68716 4.01981 10.8704 4.84534 11.7789C5.67087 12.6873 6.80493 13.2558 8.0266 13.3737C9.24826 13.4916 10.4701 13.1504 11.454 12.4165C12.4379 11.6827 13.1135 10.6088 13.3491 9.40396H17C16.8246 11 16.2024 12.5141 15.2048 13.772C14.2072 15.0299 12.8748 15.9806 11.3609 16.5146C9.84706 17.0486 8.21326 17.1442 6.64745 16.7905C5.08164 16.4368 3.64746 15.6481 2.50996 14.5152C1.37246 13.3823 0.57785 11.9512 0.217542 10.3865C-0.142765 8.82185 -0.0541337 7.18724 0.473263 5.67075C1.00066 4.15426 1.94541 2.8175 3.19875 1.8143C4.45209 0.8111 5.96312 0.182216 7.55799 0L7.50889 3.65178Z" />
+          <path d="M9.35521 0.00172528C10.9716 0.165529 12.5065 0.79155 13.7766 1.80494L11.2008 4.38198C10.6481 3.99461 10.0184 3.7309 9.3546 3.60881L9.35521 0.00172528Z" />
+          <path d="M15.0651 3.09388C16.0912 4.36094 16.7318 5.89618 16.9107 7.51694H13.2598C13.1379 6.85306 12.8745 6.22321 12.4874 5.67026L15.0651 3.09388Z" />
+        </svg>
+      </span>
+      <span class="font-sans text-[length:--spacing(9.35)] leading-[--spacing(13.6)] whitespace-nowrap text-(--art-showcase-neutral-900)">Powered by Centiment</span>
+    </div>
+  </div>
+</BrowserFrame>

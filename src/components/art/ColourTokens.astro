@@ -1,0 +1,68 @@
+---
+/**
+ * Artwork · Colour tokens in three tiers (Figma 368:14462 · Desktop / Tablet; Mobile 368:20123).
+ * Three columns (Primitive → Semantic → Component) of swatch cards. 222 × 508; the panel crops the bottom
+ * (ArtPanel `fade`). Mobile artboard draws it at 0.7835 (174 × 398); the site uses 1 on Mobile and 1.4 from Tablet (Matías 2026-12-01): `scale` on its ArtPanel.
+ * Column titles (Primitive / Semantic / Component): 7 at native size on every breakpoint (Matías 2026-12-01), Eyebrow
+ * look (mono, caps, 7.4 line, 0.59 tracking) as raw sizes, so they follow `scale` (7 rendered on Mobile, 9.8 from Tablet at 1.4).
+ */
+const tiers: { title: string; tokens: [bgClass: string, name: string][] }[] = [
+  {
+    title: 'Primitive',
+    tokens: [
+      ['bg-(--art-showcase-blue-700)', 'blue/600'],
+      ['bg-(--art-showcase-blue-500)', 'blue/400'],
+      ['bg-(--art-showcase-blue-200)', 'blue/200'],
+      ['bg-(--art-showcase-blue-100)', 'blue/100'],
+      ['bg-(--art-showcase-sky-500)', 'sky/400'],
+      ['bg-(--art-showcase-sky-200)', 'sky/200'],
+      ['bg-(--art-showcase-neutral-900)', 'neutral/900'],
+      ['bg-(--art-showcase-neutral-300)', 'neutral/400'],
+      ['bg-bg-surface-raised', 'neutral/0'],
+    ],
+  },
+  {
+    title: 'Semantic',
+    tokens: [
+      ['bg-(--art-showcase-blue-300)', 'surface/brand-light'],
+      ['bg-(--art-showcase-sky-600)', 'surface/accent-dark'],
+      ['bg-(--art-showcase-sky-400)', 'surface/accent-lighter'],
+      ['bg-(--art-showcase-neutral-600)', 'text/neutral-darker'],
+      ['bg-(--art-showcase-neutral-400)', 'border/neutral-dark'],
+      ['bg-bg-surface', 'surface/neutral-lighter'],
+    ],
+  },
+  {
+    title: 'Component',
+    tokens: [
+      ['bg-(--art-showcase-blue-500)', 'button/primary/bg'],
+      ['bg-(--art-showcase-button-primary-opacity)', 'button/primary/opacity'],
+      ['bg-(--art-showcase-blue-200)', 'button/primary/disabled'],
+      ['bg-(--art-showcase-red-500)', 'button/danger/bg'],
+      ['bg-(--art-showcase-red-300)', 'button/danger/hover'],
+      ['bg-(--art-showcase-neutral-100)', 'button/tertiary/bg'],
+    ],
+  },
+];
+
+/** Figma breaks the names after the tier prefix ("surface/brand-" / "light"); allow a break after each slash or hyphen. */
+const breakable = (name: string) => name.replace(/([/-])/g, '$1​');
+---
+
+<div aria-hidden="true" class="flex h-508 w-222 gap-[--spacing(10.5)]">
+  {
+    tiers.map((tier) => (
+      <div class="flex w-67 flex-col gap-6">
+        <p class="font-mono text-[length:--spacing(7)] leading-[--spacing(7.4)] tracking-[--spacing(0.59)] uppercase whitespace-nowrap text-center text-text-tertiary">{tier.title}</p>
+        <div class="flex flex-col gap-[--spacing(6.625)]">
+          {tier.tokens.map(([color, name]) => (
+            <div class="flex h-49 w-67 flex-col gap-3 rounded-(--art-radius-swatch-card) bg-bg-surface-raised p-3 shadow-[0_--spacing(1)_--spacing(1)_0_var(--color-shadow-ring),0_--spacing(4)_--spacing(11)_--spacing(-5)_var(--art-shadow-soft)]">
+              <div class:list={['h-23 w-62 shrink-0 rounded-(--art-radius-swatch)', color]} />
+              <p class="ml-2 w-58 art-type-mono-code text-text-primary">{breakable(name)}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

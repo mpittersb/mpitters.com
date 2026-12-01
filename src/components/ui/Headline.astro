@@ -1,0 +1,25 @@
+---
+/**
+ * Serif headline with the italic accent fragment (brief §11.1.2).
+ * Wrap the twist of the sentence in <em>: it gets the italic, its own tracking and text/accent-display.
+ *
+ *   <Headline as="h2" style="heading-xl">Hired for a facelift. Built <em>the foundations.</em></Headline>
+ *
+ * One text style per use: never switch styles per breakpoint (Matías 2026-12-01). Each style already
+ * changes size per Layout mode (tokens); if a role needs other sizes in a mode, change the style's
+ * per-mode values in design/tokens.json.
+ */
+type TextStyle = 'display-xl' | 'display-lg' | 'display-md' | 'heading-xl' | 'heading-lg' | 'heading-md' | 'heading-sm';
+
+interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p';
+  style: TextStyle;
+  class?: string;
+}
+
+const { as: Tag = 'h2', style, class: className } = Astro.props;
+---
+
+<Tag class:list={['headline', `type-${style}`, className]}>
+  <slot />
+</Tag>

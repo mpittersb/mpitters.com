@@ -1,0 +1,32 @@
+---
+/**
+ * "Hero header": eyebrow + H1 + subtitle at the top of a page (Home Hero 352:6334, Centiment intro 368:14398).
+ * The headline goes in the default slot, so it can use <em> or <AccentText>.
+ *
+ * Spacing is component anatomy (D15): scale steps per breakpoint, defined only here.
+ *   Eyebrow → H1:   Desktop 20 · Tablet L 16 · Tablet 16 · Mobile 12
+ *   H1 → subtitle:  Desktop 16 · Tablet L 16 · Tablet 16 · Mobile 12
+ *
+ * `size`: display style of the H1 (Home = lg, case studies = xl).
+ * `tone`: subtitle colour. Home uses subtle, Centiment tertiary (PENDIENTE: unify in Figma).
+ */
+import Headline from './Headline.astro';
+
+interface Props {
+  eyebrow: string;
+  subtitle?: string;
+  size?: 'lg' | 'xl';
+  tone?: 'subtle' | 'tertiary';
+  class?: string;
+}
+
+const { eyebrow, subtitle, size = 'lg', tone = 'subtle', class: className } = Astro.props;
+---
+
+<div class:list={['flex flex-col items-start gap-12 tablet:gap-16', className]}>
+  <div class="flex flex-col items-start gap-12 tablet:gap-16 desktop:gap-20">
+    <p class="type-eyebrow text-text-accent">{eyebrow}</p>
+    <Headline as="h1" style={`display-${size}`}><slot /></Headline>
+  </div>
+  {subtitle && <p class:list={['type-heading-md', tone === 'subtle' ? 'text-text-subtle' : 'text-text-tertiary']}>{subtitle}</p>}
+</div>

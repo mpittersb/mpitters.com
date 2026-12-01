@@ -1,0 +1,13 @@
+{
+  "order": 3,
+  "status": "upcoming",
+  "releaseLabel": "Releasing dec 2026",
+  "headline": "A marketing site, *built like a product.*",
+  "summary": "HubSpot to Webflow migration for an employee journey platform.",
+  "tools": [
+    { "name": "Webflow", "logo": "webflow", "bg": "#6e6e6a" },
+    { "name": "HubSpot", "logo": "hubspot", "bg": "#6e6e6a" },
+    { "name": "Airtable", "logo": "airtable", "bg": "#6e6e6a" }
+  ],
+  "moreTools": 3
+}

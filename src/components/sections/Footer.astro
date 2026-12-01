@@ -1,0 +1,31 @@
+---
+/** "Footer" (brief §4): brand, last update and "Built with" logos. */
+import Section from '../layout/Section.astro';
+import ToolStack from '../ui/ToolStack.astro';
+import { site } from '../../lib/site';
+
+const builtWith = [
+  { name: 'Vercel', logo: 'vercel', bg: '#000000' },
+  { name: 'Astro', logo: 'astro', bg: '#17191e' },
+  { name: 'Claude', logo: 'claude', bg: '#d97757' },
+  { name: 'Figma', logo: 'figma-16', bg: '#1e1e1e' },
+  { name: 'Weavy', logo: 'weavy', bg: '#000000' },
+];
+---
+
+<!-- Figma 251:3965. Row from Tablet L (pt 32, pb 20); stacked and centred on Tablet (py 20) & Mobile (pt 40, pb 20; Matías 2026-12-01), gap 16.
+     No top margin (Matías, 2026-12-01): the padding alone separates it from the last section. -->
+<Section as="footer" class="flex justify-center pt-40 pb-20 tablet:pt-20 tablet-l:pt-32">
+  <div
+    class="flex w-full max-w-(--layout-size-container-max) flex-col items-center gap-16 px-content-inset text-center tablet-l:flex-row tablet-l:justify-between tablet-l:text-left"
+  >
+    <p class="type-meta flex flex-col items-center gap-16 tablet-l:flex-row tablet-l:gap-12">
+      <span class="text-text-primary">{site.domain}</span>
+      <span class="text-text-subtle">{site.footerDates}</span>
+    </p>
+    <div class="flex flex-col items-center gap-4 tablet-l:flex-row tablet-l:gap-8">
+      <span class="type-meta text-text-subtle">Built with</span>
+      <ToolStack tools={builtWith} />
+    </div>
+  </div>
+</Section>

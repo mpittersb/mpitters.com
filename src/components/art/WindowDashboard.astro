@@ -1,0 +1,184 @@
+---
+/**
+ * Artwork · UI window — Collaborative dashboard (Figma 368:15039 "Browser frame", Centiment 1440 artboard).
+ * Surveys grouped by workspace: navbar, workspace sidebar (Internal / External / Private) and the survey list.
+ * 1104 wide, rendered inside WindowCard (which gives the accessible name).
+ *
+ * The product screen is a Centiment screenshot scaled to 0.754 in Figma, so its sizes are fractional Figma px
+ * (rounded to 0.25). Centiment product colours that are not Artwork tokens — Figma: raw hex:
+ *   #ededed border/neutral-light · #f6f6f6 surface/neutral-lighter · #4e5af9 text/brand
+ * The avatar photo is replaced by an initials avatar (no images in art).
+ */
+import BrowserFrame from './BrowserFrame.astro';
+
+/** Inline icons (24-unit viewBox, stroked unless noted). */
+const icons = {
+  chevronDown: '<path d="M7 10l5 5 5-5"/>',
+  chevronUp: '<path d="M7 14l5-5 5 5"/>',
+  expandAll: '<path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/>',
+  star: '<path fill="currentColor" stroke="none" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>',
+  category: '<path d="M12 3.5l4 6.5H8z"/><rect x="4" y="13.5" width="6.5" height="6.5"/><circle cx="17" cy="16.75" r="3.25"/>',
+  accountBox: '<rect x="4" y="4" width="16" height="16" rx="1.5"/><circle cx="12" cy="10" r="2.75"/><path d="M7 18c1-2.2 2.8-3.25 5-3.25s4 1.05 5 3.25"/>',
+  delete: '<path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 13.5h9l1-13.5M10 10v7M14 10v7"/>',
+  add: '<path d="M12 5v14M5 12h14"/>',
+  audience:
+    '<path d="M4 8.5V5a1 1 0 011-1h3.5M15.5 4H19a1 1 0 011 1v3.5M20 15.5V19a1 1 0 01-1 1h-3.5M8.5 20H5a1 1 0 01-1-1v-3.5"/><circle cx="12" cy="10" r="2.5"/><path d="M7.5 17c.9-1.9 2.5-2.9 4.5-2.9s3.6 1 4.5 2.9"/>',
+  more: '<g fill="currentColor" stroke="none"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g>',
+};
+
+const workspaces = [
+  { group: 'Internal', items: ['Product research', 'Brand tracking', 'Customer experience', 'Employee pulse'] },
+  { group: 'External', items: ['Halden Foods · client', 'Agency panel'] },
+  { group: 'Private', items: ['Pricing study (draft)', 'Personal sandbox'] },
+];
+const otherLinks = [
+  { icon: icons.category, label: 'Themes' },
+  { icon: icons.accountBox, label: 'Contacts' },
+  { icon: icons.delete, label: 'Trash' },
+];
+const columns = ['Completes', 'All responses', 'Last response', 'Modified'];
+const surveys = [
+  ['Onboarding experience · Q1', '412', '538', '3 min ago', '12 Mar 2025'],
+  ['Feature prioritisation 2025', '1,206', '1,480', '1 h ago', '10 Mar 2025'],
+  ['Pricing sensitivity test', '87', '142', '15 h ago', '07 Mar 2025'],
+  ['NPS · Enterprise accounts', '2,341', '2,905', '2 days ago', '28 Feb 2025'],
+  ['Churn exit survey', '63', '97', '1 week ago', '19 Feb 2025'],
+  ['Concept test · mobile app', '318', '402', 'Just now', '14 Feb 2025'],
+];
+
+const icon = 'shrink-0 fill-none stroke-current stroke-[1.5]';
+const body = 'font-sans text-[length:--spacing(9.8)] leading-15';
+---
+
+<BrowserFrame>
+  <div class="flex h-655 flex-col bg-bg-surface-raised text-(--art-showcase-neutral-900)">
+    <!-- Navbar -->
+    <div class="flex h-36.25 shrink-0 items-center justify-between border-b-[length:--spacing(0.75)] border-[#ededed] px-11.25">
+      <div class="flex items-center gap-9">
+        <!-- Centiment logo -->
+        <div class="p-1.5">
+          <svg class="size-15" viewBox="0 0 16 16">
+            <path d="M13.2 6.1A5.6 5.6 0 1 1 8.6 2.43" fill="none" stroke="var(--art-showcase-blue-500)" stroke-width="3" />
+            <path d="M10.4 1.2l2.9 1.25-2.55 1.85z" fill="var(--art-showcase-blue-300)" />
+            <circle cx="13.6" cy="5" r="1.1" fill="var(--art-showcase-blue-200)" />
+          </svg>
+        </div>
+        <span class="h-18 w-[--spacing(0.75)] bg-[#ededed]"></span>
+        <!-- Organization select -->
+        <div class="flex items-center gap-4.5 px-6 py-4.5">
+          <div class="flex items-center gap-3">
+            <span class="flex size-12 items-center justify-center rounded-full bg-[#ededed] font-sans text-[length:--spacing(6.8)] leading-9 text-(--art-text-muted)">N</span>
+            <span class={body}>Northwind Insights</span>
+          </div>
+          <svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.chevronDown} />
+        </div>
+      </div>
+      <div class="flex items-center gap-9">
+        <div class="flex w-64 items-center gap-3 text-[#4e5af9]">
+          <svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.audience} />
+          <span class={body}>Audiences</span>
+        </div>
+        <span class="h-18 w-[--spacing(0.75)] bg-[#ededed]"></span>
+        <span class="flex size-24 items-center justify-center rounded-full bg-(--art-showcase-blue-100) font-sans text-[length:--spacing(9)] leading-none font-[500] text-(--art-showcase-blue-700)">MS</span>
+      </div>
+    </div>
+
+    <div class="flex min-h-0 flex-1">
+      <!-- Sidebar -->
+      <div class="relative flex w-[--spacing(181.75)] shrink-0 flex-col border-r-[length:--spacing(0.75)] border-[#ededed]">
+        <div class="flex flex-col gap-9 p-6">
+          {
+            workspaces.map(({ group, items }) => (
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between py-1.5 pr-1.5 pl-3">
+                  <span class="font-sans text-[length:--spacing(6.8)] leading-9 font-[700] uppercase">{group}</span>
+                  <svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.chevronUp} />
+                </div>
+                {items.map((item, i) => (
+                  <div class="flex h-24 items-center justify-between py-4.5 pr-1.5 pl-6">
+                    <span class={body}>{item}</span>
+                    {group === 'Internal' && i === 0 && (
+                      <span class="p-1.5 text-(--art-showcase-neutral-400)">
+                        <svg class="block size-9" viewBox="0 0 24 24" set:html={icons.star} />
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+        <div class="flex flex-col gap-6 border-t-[length:--spacing(0.75)] border-[#ededed] p-6 text-(--art-text-muted)">
+          {
+            otherLinks.map(({ icon: path, label }) => (
+              <div class="flex items-center gap-3">
+                <svg class:list={['size-12 text-(--art-showcase-neutral-400)', icon]} viewBox="0 0 24 24" set:html={path} />
+                <span class={body}>{label}</span>
+              </div>
+            ))
+          }
+        </div>
+        <!-- Sidebar footer -->
+        <div class="absolute inset-x-0 bottom-0 border-t-[length:--spacing(0.75)] border-[#ededed] p-3">
+          <div class="flex min-h-24 items-center justify-center gap-3 px-9">
+            <svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.add} />
+            <span class:list={[body, 'font-[500]']}>New workspace</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard view -->
+      <div class="flex min-w-0 flex-1 flex-col bg-[#f6f6f6] px-48.25 py-36.25">
+        <div class="flex flex-col gap-18 pb-24">
+          <div class="flex items-start justify-between">
+            <p class="font-sans text-[length:--spacing(14.33)] leading-18">Product research</p>
+            <div class="flex min-h-24 items-center gap-3 rounded-[--spacing(1.5)] bg-(--art-showcase-neutral-900) px-9 text-bg-surface-raised">
+              <svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.add} />
+              <span class:list={[body, 'font-[500]']}>New survey</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col">
+            <!-- List header -->
+            <div class:list={['flex h-36.25 items-center pr-[--spacing(63.25)] font-[500] text-(--art-showcase-neutral-400)', body]}>
+              <div class="flex max-w-344 flex-1 items-center gap-3 px-12">
+                Title<svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.expandAll} />
+              </div>
+              <div class="flex flex-1">
+                {
+                  columns.map((col) => (
+                    <div class="flex flex-1 items-center gap-3 px-12 whitespace-nowrap">
+                      {col}
+                      <svg class:list={['size-12', icon]} viewBox="0 0 24 24" set:html={icons.expandAll} />
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <!-- Rows -->
+            {
+              surveys.map(([title, ...cells]) => (
+                <div class="flex h-36.25 items-center border-b-[length:--spacing(0.75)] border-[#ededed] bg-bg-surface-raised px-12">
+                  <div class:list={['max-w-332 flex-1 whitespace-nowrap', body]}>{title}</div>
+                  <div class="flex flex-1 items-center">
+                    {cells.map((cell) => (
+                      <div class:list={['flex-1 px-12 whitespace-nowrap', body]}>{cell}</div>
+                    ))}
+                    <div class="flex items-center gap-3">
+                      <span class="p-3">
+                        <svg class:list={['block size-18', icon]} viewBox="0 0 24 24" set:html={icons.audience} />
+                      </span>
+                      <span class="p-3">
+                        <svg class:list={['block size-18', icon]} viewBox="0 0 24 24" set:html={icons.more} />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BrowserFrame>

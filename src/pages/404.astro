@@ -1,0 +1,27 @@
+---
+/** 404 — PENDIENTE (tech-brief §11): not designed yet. Uses the system so it does not look broken. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/sections/Nav.astro';
+import Footer from '../components/sections/Footer.astro';
+import Section from '../components/layout/Section.astro';
+import Box from '../components/layout/Box.astro';
+import Container1920 from '../components/layout/Container1920.astro';
+import Headline from '../components/ui/Headline.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout title="Not found · Matías Pitters" noindex>
+  <Nav />
+  <main class="pt-gap">
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col items-start gap-32 p-header-padding py-64">
+          <p class="type-eyebrow text-text-accent">404</p>
+          <Headline as="h1" style="display-lg">This page is <em>remote.</em></Headline>
+          <Button label="Back home" href="/" />
+        </Container1920>
+      </Box>
+    </Section>
+  </main>
+  <Footer />
+</BaseLayout>

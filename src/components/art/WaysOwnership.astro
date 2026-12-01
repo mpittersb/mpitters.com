@@ -1,0 +1,64 @@
+---
+/**
+ * Artwork · Ways of working "Every decision has an owner" (Figma 368:15226; same drawing on Tablet and Mobile 368:20874).
+ * Product / Design / Dev owners linked to a component. Frame 240 × 235; the dashed "Component" box overflows the
+ * frame to the right (to 304), as in Figma — the panel crops it.
+ *
+ * Avatars: the three Figma avatar photos (src/assets/photos/avatar-*.png, 512 × 512), 29 round, object-cover. Filip's
+ * photo is cropped in Figma (131.05 % size, offset −21.29 % / −5.88 %). Colleagues' photos approved by Matías (2026-12-01).
+ * Colours: connectors #D6D6D1 = border/divider.
+ */
+import { Image } from 'astro:assets';
+import kurt from '../../assets/photos/avatar-kurt.png';
+import matias from '../../assets/photos/avatar-matias.png';
+import filip from '../../assets/photos/avatar-filip.png';
+
+/* `crop`: Figma image crop inside the 29 circle (size / left / top, % of the avatar). */
+const owners = [
+  { role: 'Product', name: 'Kurt', photo: kurt, crop: null },
+  { role: 'Design', name: 'Matias', photo: matias, crop: null },
+  { role: 'Dev', name: 'Filip', photo: filip, crop: { size: 131.05, left: -21.29, top: -5.88 } },
+];
+---
+
+<div aria-hidden="true" class="relative h-235 w-240">
+  <svg class="absolute inset-0 size-full overflow-visible" viewBox="0 0 240 235" fill="none">
+    <path
+      d="M73 15H181.09C184.67 15 186.45 16.78 186.45 20.35V129.57M82 56H181.38C184.96 56 186.74 57.78 186.74 61.35V129.03M76 98H181.41C184.99 98 186.77 99.78 186.77 103.35V129.48"
+      class="stroke-border-divider"
+    />
+    <path d="M185 129H188.86L186.93 132.34Z" class="fill-border-divider" />
+  </svg>
+
+  <div class="absolute top-0 left-0 flex flex-col items-start gap-12">
+    {
+      owners.map(({ role, name, photo, crop }) => (
+        <div class="flex items-center gap-8">
+          <div class="relative size-29 shrink-0 overflow-hidden rounded-full bg-bg-surface">
+            <Image
+              src={photo}
+              alt=""
+              widths={[58, 87]}
+              sizes="calc(var(--u) * 29)"
+              class:list={['absolute max-w-none', crop ? '' : 'inset-0 size-full object-cover']}
+              style={crop ? `width:${crop.size}%;height:${crop.size}%;left:${crop.left}%;top:${crop.top}%` : undefined}
+            />
+          </div>
+          <div class="flex flex-col items-start gap-4 whitespace-nowrap">
+            <p class="text-text-tertiary art-type-ui-11">{role}</p>
+            <p class="text-text-primary art-type-mono-name">{name}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="absolute top-134 left-136 h-101 w-168 rounded-[--spacing(5)] border border-dashed border-(--art-border-annotation)">
+    <div class="absolute top-8 left-8 flex items-center gap-4">
+      <svg class="size-11 text-(--art-text-annotation)" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 1l2.333 2.333L8 5.667 5.667 3.333 8 1ZM3.333 5.667 5.667 8l-2.334 2.333L1 8l2.333-2.333Zm9.334 0L15 8l-2.333 2.333L10.333 8l2.334-2.333ZM8 10.333l2.333 2.334L8 15l-2.333-2.333L8 10.333Z" />
+      </svg>
+      <p class="whitespace-nowrap text-(--art-text-annotation) type-eyebrow">Component</p>
+    </div>
+  </div>
+</div>

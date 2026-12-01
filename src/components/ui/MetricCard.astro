@@ -1,0 +1,25 @@
+---
+/**
+ * "Metric card" (Figma 30:2419): label + big value. Home map stats and Centiment design-system stats.
+ * Laid out by MetricGrid. Keeps the Figma minimum width (161, 181 from Tablet) for the Mobile wrap.
+ */
+interface Props {
+  label: string;
+  value?: string;
+  class?: string;
+}
+
+const { label, value, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flex min-h-88 flex-1 flex-col items-start gap-gap overflow-hidden rounded-inner bg-bg-surface-raised px-20 py-16',
+    'min-w-161 tablet:min-w-181',
+    className,
+  ]}
+>
+  {label && <p class="type-eyebrow w-full text-text-accent">{label}</p>}
+  {value && <p class="type-display-md w-full text-text-primary">{value}</p>}
+  <slot />
+</div>

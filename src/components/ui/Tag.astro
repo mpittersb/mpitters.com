@@ -1,0 +1,23 @@
+---
+/** "Tag" (Figma 269:4267): pill with a leading icon or colour swatch (9×9). Question types and the Figma file legend.
+ *  Icon 14 on Mobile, 16 from Tablet (Matías, 2026-12-01: grows with the Eyebrow, 9 / 11). */
+interface Props {
+  label: string;
+  /** Square colour swatch (legend). Artwork colour, passed as data. */
+  swatch?: string;
+  class?: string;
+}
+
+const { label, swatch, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'type-eyebrow flex items-center gap-8 overflow-hidden rounded-card bg-bg-surface-raised px-16 py-12 whitespace-nowrap text-text-primary',
+    className,
+  ]}
+>
+  {swatch && <span class="size-8 shrink-0 rounded-[--spacing(3)]" style={`background-color:${swatch}`} aria-hidden="true" />}
+  {Astro.slots.has('icon') && <span class="flex size-16 shrink-0 [&>svg]:size-full"><slot name="icon" /></span>}
+  {label}
+</div>

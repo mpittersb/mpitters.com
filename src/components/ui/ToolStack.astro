@@ -1,0 +1,51 @@
+---
+/**
+ * Row of round tool logos + "+N" (Figma: "Stack"). Brand colours are logo assets, not design tokens.
+ * Each logo is 32 (Matías, 2026-11-30; Figma still shows 21) with the logo at 16. Logos overlap by 8 with a 2px
+ * ring in border/on-surface, same pattern as the RemotePill flags (Matías, 2026-12-01).
+ * muted → grey logos (bg icon/default) for upcoming case studies.
+ * Shows at most MAX_TOOLS logos (Matías, 2026-12-01); the rest are added to "+N".
+ */
+import { logos } from '../../lib/assets';
+
+export interface Tool {
+  name: string;
+  logo: string;
+  /** Brand background (ignored when muted). */
+  bg: string;
+}
+
+interface Props {
+  tools: Tool[];
+  more?: number;
+  muted?: boolean;
+  class?: string;
+}
+
+const MAX_TOOLS = 3;
+
+const { tools, more = 0, muted = false, class: className } = Astro.props;
+const visible = tools.slice(0, MAX_TOOLS);
+const extra = more + tools.length - visible.length;
+---
+
+<ul class:list={['flex items-center -space-x-8 pl-4', className]} aria-label="Tools">
+  {
+    visible.map((tool) => (
+      <li
+        class:list={['flex size-32 items-center justify-center rounded-pill outline-[length:--spacing(2)] outline-solid outline-border-on-surface', muted && 'bg-icon-default']}
+        style={muted ? undefined : `background-color:${tool.bg}`}
+        title={tool.name}
+      >
+        <img src={logos[tool.logo]?.src} alt={tool.name} class="max-h-16 max-w-16" />
+      </li>
+    ))
+  }
+  {
+    extra > 0 ? (
+      <li class="flex size-32 items-center justify-center rounded-pill outline-[length:--spacing(2)] outline-solid outline-border-on-surface bg-bg-surface-raised type-label text-text-secondary">
+        +{extra}
+      </li>
+    ) : null
+  }
+</ul>

@@ -1,0 +1,217 @@
+---
+/**
+ * Block label with negative radius (Figma "Block label", brief §6.5 and §10.2).
+ *
+ * It is cut into the edge of its parent box: the tab has the parent's *outer* colour
+ * (`surface`), so it looks like a notch. Concave corners are drawn with CSS (radial-gradient), never SVG.
+ *
+ *   edge  = which edge of the parent it hangs from: 'top' | 'bottom'
+ *   align = 'start' (left corner) | 'end' (right corner) | 'inset' (on the edge, away from corners)
+ *   alignTablet = alignment from Tablet up, when it differs from Mobile (e.g. hero availability tab)
+ *   insetSide = which box edge an inset label is measured from: 'left' | 'right' (required when inset is used)
+ *
+ * Inset offset: the component places itself `--label-inset` = radius/box + radius/card in from that
+ * edge, so the concave curve starts exactly where the box's rounded corner ends (no overlap).
+ *
+ * The parent positions it (`class="absolute top-0 left-0"`) and squares the corner under it
+ * when align is 'start'/'end' (Box `flat`, brief §10.2 "Esquinas bajo un label").
+ */
+import ArrowRight from '../../assets/icons/arrow-right.svg';
+
+type Align = 'start' | 'end' | 'inset';
+type Surface = 'surface' | 'page' | 'raised';
+
+interface Props {
+  /** Eyebrow text. For custom content (ColorTab) leave it empty and use the default slot. */
+  label?: string;
+  edge: 'top' | 'bottom';
+  align: Align;
+  alignTablet?: Align;
+  /** Edge an inset label is measured from (it positions itself `--label-inset` in from it). */
+  insetSide?: 'left' | 'right';
+  surface?: Surface;
+  /** Dashed outline variant (Surface=Outline, "Releasing Dec 2026"). */
+  outline?: boolean;
+  tone?: 'neutral' | 'success' | 'warning';
+  dot?: boolean;
+  arrow?: boolean;
+  href?: string;
+  class?: string;
+  /** Extra classes for the tab body (padding/content overrides, e.g. ColorTab). */
+  bodyClass?: string;
+}
+
+const {
+  label,
+  edge,
+  align,
+  alignTablet,
+  insetSide = 'right',
+  surface = 'surface',
+  outline = false,
+  tone = 'neutral',
+  dot = false,
+  arrow = false,
+  href,
+  class: className,
+  bodyClass,
+} = Astro.props;
+
+const bg: Record<Surface, string> = {
+  surface: 'var(--color-bg-surface)',
+  page: 'var(--color-bg-page)',
+  raised: 'var(--color-bg-surface-raised)',
+};
+
+// Which tab corners are rounded, per alignment.
+const rounded: Record<'top' | 'bottom', Record<Align, ('tl' | 'tr' | 'bl' | 'br')[]>> = {
+  top: { start: ['br'], end: ['bl'], inset: ['bl', 'br'] },
+  bottom: { start: ['tr'], end: ['tl'], inset: ['tl', 'tr'] },
+};
+// Literal class names: Tailwind only generates classes it can read verbatim in the source
+// (building them with `rounded-${c}-…` left every tab with radius 0).
+const cornerClasses = {
+  '': {
+    tl: ['rounded-tl-none', 'rounded-tl-card'],
+    tr: ['rounded-tr-none', 'rounded-tr-card'],
+    bl: ['rounded-bl-none', 'rounded-bl-card'],
+    br: ['rounded-br-none', 'rounded-br-card'],
+  },
+  'tablet:': {
+    tl: ['tablet:rounded-tl-none', 'tablet:rounded-tl-card'],
+    tr: ['tablet:rounded-tr-none', 'tablet:rounded-tr-card'],
+    bl: ['tablet:rounded-bl-none', 'tablet:rounded-bl-card'],
+    br: ['tablet:rounded-br-none', 'tablet:rounded-br-card'],
+  },
+} as const;
+const cornerClass = (prefix: '' | 'tablet:', a: Align) =>
+  (['tl', 'tr', 'bl', 'br'] as const).map((c) => cornerClasses[prefix][c][rounded[edge][a].includes(c) ? 1 : 0]);
+
+// Concave pieces. `at` = centre of the transparent quarter circle inside the 16×16 piece.
+type Piece = { pos: string; at: string; showFor: Align[] };
+const pieces: Piece[] =
+  edge === 'top'
+    ? [
+        { pos: 'top-0 right-full', at: '0% 100%', showFor: ['end', 'inset'] },
+        { pos: 'top-0 left-full', at: '100% 100%', showFor: ['start', 'inset'] },
+        { pos: 'top-full left-0', at: '100% 100%', showFor: ['start'] },
+        { pos: 'top-full right-0', at: '0% 100%', showFor: ['end'] },
+      ]
+    : [
+        { pos: 'bottom-0 right-full', at: '0% 0%', showFor: ['end', 'inset'] },
+        { pos: 'bottom-0 left-full', at: '100% 0%', showFor: ['start', 'inset'] },
+        { pos: 'bottom-full left-0', at: '100% 0%', showFor: ['start'] },
+        { pos: 'bottom-full right-0', at: '0% 0%', showFor: ['end'] },
+      ];
+const visibility = (p: Piece) => {
+  const base = p.showFor.includes(align);
+  if (!alignTablet) return base ? '' : 'hidden';
+  const md = p.showFor.includes(alignTablet);
+  return [base ? '' : 'hidden', md ? 'tablet:block' : 'tablet:hidden'].join(' ');
+};
+
+// Inset offset from the box edge. Literal class names (see cornerClasses).
+const insetClasses = {
+  '': { left: 'left-(--label-inset)', right: 'right-(--label-inset)' },
+  'tablet:': { left: 'tablet:left-(--label-inset)', right: 'tablet:right-(--label-inset)' },
+} as const;
+const insetClass = [
+  align === 'inset' && insetClasses[''][insetSide],
+  alignTablet === 'inset' && insetClasses['tablet:'][insetSide],
+];
+
+const toneClass = { neutral: 'text-text-tertiary', success: 'text-text-success', warning: 'text-text-warning' }[tone];
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  class:list={[
+    'block-label z-10 flex h-32 items-center gap-4 px-16',
+    edge === 'top' ? 'pt-12 pb-16' : 'pt-16 pb-12',
+    cornerClass('', align),
+    insetClass,
+    alignTablet && cornerClass('tablet:', alignTablet),
+    outline && 'block-label--outline',
+    toneClass,
+    className,
+    bodyClass,
+  ]}
+  style={`--tab-bg:${bg[surface]};--label-inset:calc(var(--radius-box) + var(--radius-card));background-color:var(--tab-bg)`}
+  data-edge={edge}
+  data-align={align}
+>
+  {dot && <span class="size-6 shrink-0 rounded-pill bg-current" aria-hidden="true" />}
+  {label ? <span class="type-eyebrow whitespace-nowrap">{label}</span> : <slot />}
+  {arrow && <ArrowRight aria-hidden="true" class="size-12 shrink-0" />}
+  {
+    pieces.map((p) => {
+      // Outline ring: circle of the concave radius centred on the piece's transparent corner.
+      const [x, y] = p.at.split(' ');
+      const ring = `--ring-x:${x === '0%' ? -1 : 0};--ring-y:${y === '0%' ? -1 : 0}`;
+      return <span class:list={['concave', p.pos, visibility(p)]} style={`--concave-at:${p.at};${ring}`} aria-hidden="true" />;
+    })
+  }
+</Tag>
+
+<style>
+  /* Outline variant: dashed line where the tab meets the box it is cut into (brief §10.3.4).
+     The line lies on the box side of the edge, like the box's own outline (inset 1px), so it runs on from it:
+     drawn 1px outside the tab on the inner sides (::before) and continued round the concave corners
+     by a dashed ring inside each concave piece. */
+  .block-label--outline::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0 dashed var(--color-border-divider);
+    pointer-events: none;
+  }
+  .block-label--outline[data-edge='top']::before {
+    bottom: calc(var(--u) * -1);
+    border-bottom-width: calc(var(--u) * 1);
+  }
+  .block-label--outline[data-edge='bottom']::before {
+    top: calc(var(--u) * -1);
+    border-top-width: calc(var(--u) * 1);
+  }
+  .block-label--outline[data-align='start']::before {
+    right: calc(var(--u) * -1);
+    border-right-width: calc(var(--u) * 1);
+  }
+  .block-label--outline[data-align='end']::before {
+    left: calc(var(--u) * -1);
+    border-left-width: calc(var(--u) * 1);
+  }
+  .block-label--outline[data-align='inset']::before {
+    left: calc(var(--u) * -1);
+    right: calc(var(--u) * -1);
+    border-left-width: calc(var(--u) * 1);
+    border-right-width: calc(var(--u) * 1);
+  }
+  /* Rounded tab corners: same centre as the tab's radius, 1px further out. */
+  .block-label--outline[data-edge='top']:is([data-align='end'], [data-align='inset'])::before {
+    border-bottom-left-radius: calc(var(--radius-card) + var(--u) * 2);
+  }
+  .block-label--outline[data-edge='top']:is([data-align='start'], [data-align='inset'])::before {
+    border-bottom-right-radius: calc(var(--radius-card) + var(--u) * 2);
+  }
+  .block-label--outline[data-edge='bottom']:is([data-align='end'], [data-align='inset'])::before {
+    border-top-left-radius: calc(var(--radius-card) + var(--u) * 2);
+  }
+  .block-label--outline[data-edge='bottom']:is([data-align='start'], [data-align='inset'])::before {
+    border-top-right-radius: calc(var(--radius-card) + var(--u) * 2);
+  }
+  .block-label--outline .concave {
+    overflow: hidden;
+  }
+  .block-label--outline .concave::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--ring-x) * var(--radius-card));
+    top: calc(var(--ring-y) * var(--radius-card));
+    width: calc(var(--radius-card) * 2);
+    height: calc(var(--radius-card) * 2);
+    border: calc(var(--u) * 1) dashed var(--color-border-divider);
+    border-radius: 50%;
+  }
+</style>

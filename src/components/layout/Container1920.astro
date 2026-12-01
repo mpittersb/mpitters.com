@@ -1,0 +1,27 @@
+---
+/**
+ * "Container 1920" (brief §10.1): fills the box up to size/container-max (1211),
+ * centred, padding space/gap on all sides. This is what makes boxes grow while content stays fixed (§13.5).
+ *
+ * half="end"   → left box of a 2-up row: content hugs the centre (right side), max container-max-half
+ * half="start" → right box of a 2-up row: content hugs the centre (left side)
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'> & { half?: 'start' | 'end' };
+
+const { half, class: className, ...rest } = Astro.props;
+---
+
+<div
+  class:list={[
+    'w-full p-gap',
+    half ? 'max-w-(--layout-size-container-max-half)' : 'mx-auto max-w-(--layout-size-container-max)',
+    half === 'end' && 'ms-auto',
+    half === 'start' && 'me-auto',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</div>

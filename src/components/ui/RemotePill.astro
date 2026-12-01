@@ -1,0 +1,39 @@
+---
+/**
+ * Hero "Pill · Remote" = Figma "Info pill" 414:636, Type=Flags: eyebrow + count, then overlapping flags + "+N".
+ * Same pill tokens as InfoPill, mirrored: pill-inset-end on the left, pill-inset on the right.
+ */
+import Flag from './Flag.astro';
+import type { FlagCode } from '../../lib/assets';
+
+interface Props {
+  value: string;
+  flags: FlagCode[];
+  more: number;
+  class?: string;
+  style?: string;
+}
+
+const { value, flags, more, class: className, style } = Astro.props;
+---
+
+<div
+  style={style}
+  class:list={[
+    'flex items-center gap-pill-gap rounded-pill bg-bg-surface-raised py-pill-inset pr-pill-inset pl-pill-inset-end whitespace-nowrap shadow-float',
+    className,
+  ]}
+>
+  <div class="flex flex-col gap-4">
+    <span class="type-eyebrow text-text-accent">Remote</span>
+    <span class="type-title text-text-primary">{value}</span>
+  </div>
+  <div class="flex h-36 items-center">
+    {flags.map((code) => <Flag code={code} size={28} ring class="-mr-8" />)}
+    <span
+      class="type-label flex size-28 items-center justify-center rounded-pill bg-bg-surface text-text-subtle outline-[length:--spacing(2)] outline-solid outline-border-on-surface"
+    >
+      +{more}
+    </span>
+  </div>
+</div>

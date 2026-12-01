@@ -1,0 +1,76 @@
+---
+/**
+ * "Diagram (Process · OOUX)" — Figma 368:14430 (Centiment Desktop; same drawing on Tablet L and Tablet 368:17289,
+ * centred and cropped). Mobile (368:20103): the steps stack vertically and the outcome sticker sits below, no lines.
+ *
+ * Tablet up: fixed 863 wide, height hugs the text (≈ 337) — the parent centres it and crops the overflow.
+ * Mobile: fluid width (fills the Process card's Container 1920), padding 12.
+ * Text is real HTML, but the root is aria-hidden: the parent gives the accessible name.
+ */
+const steps = [
+  { step: 'Step 01', title: 'Question.', text: 'Absorbing what the team knew, problem by problem.' },
+  {
+    step: 'Step 02',
+    title: 'Discover.',
+    text: 'Cleaning, questioning and simplifying the information until it became something intuitive everyone could align on.',
+  },
+  { step: 'Step 03', title: 'Propose.', text: 'A first proposal, brought to the team to start the conversation.' },
+  {
+    step: 'Step 04',
+    title: 'Refine.',
+    text: "Each conversation surfaced what we hadn't seen and challenged assumptions, until we agreed.",
+  },
+];
+---
+
+<div
+  aria-hidden="true"
+  class="relative flex w-full flex-col gap-20 p-12 tablet:w-863 tablet:shrink-0 tablet:flex-row tablet:items-start tablet:gap-40 tablet:p-40"
+>
+  <!-- Lines: timeline + arrow to the outcome, and the "Iterate" loop from Refine back to Propose -->
+  <svg class="absolute top-43 left-43 hidden h-228 w-777 tablet:block" viewBox="0 0 777 228" fill="none">
+    <path class="stroke-border-divider" d="M5 85H386.8" />
+    <path class="stroke-border-divider" d="M391 85H535" />
+    <path class="stroke-border-divider" d="M531 82L535.69 85.35L531 88.7" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      class="stroke-border-accent"
+      d="M386.27 80.71C386.27 63.81 379.56 47.61 367.63 35.66C355.7 23.71 339.51 17 322.63 17C305.76 17 289.57 23.71 277.64 35.66C265.7 47.61 259 63.81 259 80.71"
+    />
+    <path class="stroke-border-accent" d="M256 74L259.35 79.36L263.37 74.67" />
+  </svg>
+  <p class="absolute top-47 left-348 hidden type-eyebrow whitespace-nowrap text-text-accent tablet:block">Iterate</p>
+
+  <!-- Steps -->
+  <ol class="relative flex flex-col gap-20 tablet:shrink-0 tablet:flex-row tablet:gap-16 tablet:pt-80">
+    {
+      steps.map((s) => (
+        <li class="flex flex-col tablet:w-111">
+          <span class="size-[--spacing(9.38)] shrink-0 rounded-pill border border-border-accent bg-bg-surface" />
+          <div class="flex flex-col gap-12 pt-16">
+            <p class="type-eyebrow whitespace-nowrap text-text-accent">{s.step}</p>
+            <div class="flex flex-col gap-8">
+              <p class="type-heading-md text-text-primary">{s.title}</p>
+              <p class="type-body-sm text-text-tertiary">{s.text}</p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+
+  <!-- Outcome -->
+  <div class="relative tablet:shrink-0 tablet:pt-28">
+    <!-- Mobile radius is a raw 3px in Figma; radius/card from Tablet up -->
+    <div
+      class="flex flex-col justify-between rounded-[--spacing(3)] bg-bg-accent-subtle p-16 tablet:h-174 tablet:w-241 tablet:rounded-card"
+    >
+      <p class="type-eyebrow whitespace-nowrap text-text-accent">Outcome · object-oriented UX</p>
+      <div class="flex flex-col gap-8">
+        <p class="type-heading-md text-text-primary">
+          Objects.<br />Relationships.<br /><em class="type-heading-md-italic text-text-accent-display">Attributes.</em>
+        </p>
+        <p class="type-body-sm text-text-secondary">The common ground every feature was designed on.</p>
+      </div>
+    </div>
+  </div>
+</div>

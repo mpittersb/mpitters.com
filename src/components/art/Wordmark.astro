@@ -1,0 +1,25 @@
+---
+/**
+ * Artwork · Closing wordmark "Matías Pitters" (reference: daytwo.app, Matías 2026-12-01). No Figma node yet: PENDIENTE.
+ * Full-width name at the very end of every page, under the Footer. It fills the space the BottomBlur band needs to
+ * let the Footer scroll clear of it, so it is the part that sits under the blur: decorative, never read.
+ * Fluid: the name spans the content width and never more. Content width = the MapCard stat row (the 4 metric cards):
+ * Section px-page-margin → Container1920 (max size/container-max, padding gap). The wrapper repeats that chain and the
+ * text size follows it (container query units).
+ * One line on every breakpoint (Matías 2026-12-01).
+ * Cropped at the bottom (overflow hidden) so only the top of the letters shows. Never shorter than the blur band
+ * (96 below Desktop, 128 from Desktop), so the Footer always clears it.
+ * Outside the design system (art README rule 12): size, tracking and crop are artwork values, not tokens.
+ */
+import { site } from '../../lib/site';
+---
+
+<div aria-hidden="true" class="w-full overflow-hidden px-page-margin select-none">
+  <div class="@container mx-auto w-full max-w-(--layout-size-container-max) px-gap">
+  <p
+    class="h-[max(--spacing(96),12cqw)] font-sans text-[length:17.1cqw] leading-[0.9] font-[600] tracking-[-0.055em] whitespace-nowrap text-bg-surface desktop:h-[max(--spacing(128),12cqw)]"
+  >
+    {site.name}
+  </p>
+  </div>
+</div>

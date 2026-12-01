@@ -1,0 +1,27 @@
+---
+/**
+ * Artwork · Combobox organism (Figma 368:14797 · Desktop; Tablet 367:27774; Mobile 368:20450 — identical).
+ * Search input typing "Spa" with caret + filtered dropdown showing Spain (hover). 145 × 60.
+ */
+import FlagRect from './FlagRect.astro';
+---
+
+<div aria-hidden="true" class="flex h-60 w-145 flex-col gap-2">
+  <div class="flex h-27 w-143 items-center rounded-(--art-radius-input) border border-(--art-border-strong) bg-bg-surface-raised pr-8 pl-8">
+    <svg class="size-11 shrink-0 text-(--art-icon-subtle)" viewBox="0 0 16.5 16.5" fill="none">
+      <path d="M12.375 7.5625C12.375 10.2204 10.2204 12.375 7.5625 12.375C4.90463 12.375 2.75 10.2204 2.75 7.5625C2.75 4.90463 4.90463 2.75 7.5625 2.75C10.2204 2.75 12.375 4.90463 12.375 7.5625Z" stroke="currentColor" stroke-width="1.375" stroke-linecap="round" />
+      <path d="M13.75 13.75L11 11" stroke="currentColor" stroke-width="1.375" stroke-linecap="round" />
+    </svg>
+    <span class="ml-5 art-type-ui-14 whitespace-nowrap text-text-primary">Spa</span>
+    <span class="ml-1 h-10 w-1 shrink-0 bg-bg-inverse" />
+    <svg class="ml-auto size-9 shrink-0 text-icon-default" viewBox="0 0 14 14" fill="none">
+      <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.16667" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <div class="h-30 w-145 rounded-(--art-radius-input) border border-(--art-border-subtle) bg-bg-surface-raised px-1 pt-3 shadow-[0_--spacing(1)_--spacing(1)_0_var(--color-shadow-ring),0_--spacing(4)_--spacing(10)_--spacing(-5)_var(--art-shadow-soft)]">
+    <div class="flex h-24 items-center gap-5 bg-bg-surface pl-8 art-type-ui-13 whitespace-nowrap text-text-primary">
+      <FlagRect code="es" />
+      Spain
+    </div>
+  </div>
+</div>

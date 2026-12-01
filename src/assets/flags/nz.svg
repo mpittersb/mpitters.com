@@ -1,0 +1,28 @@
+<svg overflow="visible" width="66" height="44" viewBox="0 0 66 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="flag" clip-path="url(#clip0_0_322)">
+<path id="Vector" d="M66 0H0V44H66V0Z" fill="#012169"/>
+<g id="Vector_2">
+<path d="M0 0L33 22ZM33 0L0 22Z" fill="black"/>
+<path d="M0 0L33 22M33 0L0 22" stroke-width="3" stroke="white"/>
+</g>
+<g id="Vector_3">
+<path d="M16.5 0V22ZM0 11H33Z" fill="black"/>
+<path d="M16.5 0V22M0 11H33" stroke-width="4.5" stroke="white"/>
+</g>
+<g id="Vector_4">
+<path d="M16.5 0V22ZM0 11H33Z" fill="black"/>
+<path d="M16.5 0V22M0 11H33" stroke-width="2.7" stroke="#C8102E"/>
+</g>
+<g id="Group">
+<path id="Vector_5" d="M49.5 11C50.715 11 51.7 10.015 51.7 8.8C51.7 7.58497 50.715 6.6 49.5 6.6C48.285 6.6 47.3 7.58497 47.3 8.8C47.3 10.015 48.285 11 49.5 11Z" fill="#C8102E" stroke-width="0.6" stroke="white"/>
+<path id="Vector_6" d="M56.1 19.8C57.315 19.8 58.3 18.815 58.3 17.6C58.3 16.385 57.315 15.4 56.1 15.4C54.885 15.4 53.9 16.385 53.9 17.6C53.9 18.815 54.885 19.8 56.1 19.8Z" fill="#C8102E" stroke-width="0.6" stroke="white"/>
+<path id="Vector_7" d="M42.9 22C44.115 22 45.1 21.015 45.1 19.8C45.1 18.585 44.115 17.6 42.9 17.6C41.685 17.6 40.7 18.585 40.7 19.8C40.7 21.015 41.685 22 42.9 22Z" fill="#C8102E" stroke-width="0.6" stroke="white"/>
+<path id="Vector_8" d="M49.4998 35.4198C50.8363 35.4198 51.9198 34.3363 51.9198 32.9998C51.9198 31.6633 50.8363 30.5798 49.4998 30.5798C48.1633 30.5798 47.0798 31.6633 47.0798 32.9998C47.0798 34.3363 48.1633 35.4198 49.4998 35.4198Z" fill="#C8102E" stroke-width="0.6" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_322">
+<rect width="66" height="44" fill="white"/>
+</clipPath>
+</defs>
+</svg>

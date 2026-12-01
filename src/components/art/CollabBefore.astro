@@ -1,0 +1,55 @@
+---
+/**
+ * Artwork · Collaboration "Before" diagram (Figma 368:14819, Centiment Desktop artboard; same on Tablet).
+ * Three people, each connected to individual surveys. 309 × 175.
+ *
+ * Mobile (Figma 368:20471) draws the same diagram at 0.72 (222 × 126); the site keeps it at 1 (no scale, Matías 2026-12-01).
+ * Colours: connectors #D6D6D1 = border/divider, icons #6E6E6A = icon/default.
+ */
+const people = [62, 143, 223];
+const surveys = [44, 94, 144, 194, 244];
+// Connectors (Figma vectors, viewBox = artwork size): person x → survey x.
+const links: [number, number][] = [
+  [74, 104.15],
+  [154.37, 54],
+  [155, 205.18],
+  [234.53, 104],
+  [235.34, 155],
+  [235, 255.03],
+];
+---
+
+<div aria-hidden="true" class="relative h-175 w-309">
+  <svg class="absolute inset-0 size-full" viewBox="0 0 309 175" fill="none">
+    {
+      links.map(([from, to]) => (
+        <>
+          <path d={`M${from} 46C${from} 87.81 ${to} 84.44 ${to} 126.25`} class="stroke-border-divider" />
+          <path d={`M${to - 1.93} 127H${to + 1.93}L${to} 130.34Z`} class="fill-border-divider" />
+        </>
+      ))
+    }
+  </svg>
+
+  {
+    people.map((x) => (
+      <div class="absolute top-23 flex size-23 items-center justify-center rounded-full bg-bg-surface-raised" style={`left:round(calc(var(--u) * ${x}), var(--u-round))`}>
+        <svg class="size-13 text-icon-default" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.833 17.5v-1.667A3.333 3.333 0 0 0 12.5 12.5h-5a3.333 3.333 0 0 0-3.333 3.333V17.5" />
+          <circle cx="10" cy="5.833" r="3.333" />
+        </svg>
+      </div>
+    ))
+  }
+
+  {
+    surveys.map((x) => (
+      <div class="absolute top-130 flex size-21 items-center justify-center rounded-[--spacing(5)] bg-bg-surface-raised" style={`left:round(calc(var(--u) * ${x}), var(--u-round))`}>
+        <svg class="size-13 text-icon-default" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6.667" y="1.667" width="6.667" height="3.333" rx="0.833" />
+          <path d="M13.333 3.333H15A1.667 1.667 0 0 1 16.667 5v11.667A1.667 1.667 0 0 1 15 18.333H5a1.667 1.667 0 0 1-1.667-1.666V5A1.667 1.667 0 0 1 5 3.333h1.667M10 9.167h3.333M10 13.333h3.333M6.667 9.167h.008M6.667 13.333h.008" />
+        </svg>
+      </div>
+    ))
+  }
+</div>

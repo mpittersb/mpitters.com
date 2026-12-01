@@ -1,0 +1,20 @@
+---
+/**
+ * Artwork · Ways of working "Ready for dev" (Figma 368:15196; identical on Tablet and Mobile). 172 × 40.
+ * Two rows of checked criteria pills; the text is a skeleton bar. Skeleton widths per pill, in reading order.
+ */
+const skeletons = [38, 21, 29, 27, 43, 19];
+---
+
+<div aria-hidden="true" class="flex w-172 flex-wrap gap-x-[--spacing(5.5)] gap-y-8">
+  {
+    skeletons.map((w) => (
+      <div class="flex items-center gap-4 rounded-pill bg-(--art-bg-success-subtle) py-4 pr-8 pl-4">
+        <svg class="size-8 text-icon-success" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 3 4.5 8.5 2 6" />
+        </svg>
+        <span class="block h-4 rounded-pill bg-(--art-bg-success-muted)" style={`width:round(calc(var(--u) * ${w}), var(--u-round))`} />
+      </div>
+    ))
+  }
+</div>

@@ -1,0 +1,29 @@
+---
+/**
+ * Card of a 3-up row (Atom / Molecules / Organisms, Ways of working). Figma Centiment v3 (real px):
+ * - Desktop (≥ 960): 3 cards per row (min size/card-min-3col), text on top, visual below (visual 268 tall, set by the page).
+ * - Tablet & Tablet L: one card per row, 3-column grid (gap 32): text in the first column, visual across the other two
+ *   (visual 201 tall).
+ * - Mobile: stacked, gap 12 (visual 201 tall).
+ * Text block: padding 12, gap 8. Title Heading/MD (20 / 20 / 20 / 24); body Body/LG (13 on every mode; body copy never under 13,
+ *   Matías 2026-12-01).
+ * PENDIENTE (Figma): the body text uses the Artwork colour text/secondary-alpha (#1a1a1aa3); here text/secondary.
+ * PENDIENTE (Figma): Ways of working cards on Desktop pad their text 28 on the sides (Atomic cards: 12); here 12 for both.
+ */
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<article
+  class="flex min-w-[min(var(--layout-size-card-min-3col),100%)] flex-1 flex-col gap-12 rounded-box bg-bg-surface p-gap tablet:grid tablet:grid-cols-3 tablet:gap-32 desktop:flex desktop:flex-col desktop:justify-between desktop:gap-16"
+>
+  <div class="flex flex-col gap-8 p-12">
+    <h3 class="type-heading-md text-text-primary">{title}</h3>
+    <p class="type-body-lg text-text-secondary">{text}</p>
+  </div>
+  <div class="min-w-0 tablet:col-span-2"><slot /></div>
+</article>

@@ -1,0 +1,51 @@
+---
+/**
+ * "Fact card" (Figma 251:4347, Media=None/Single/Pair): eyebrow + serif value, optional sub-line and media.
+ * Value always at the bottom (justify-between), so cards sharing a row align their values. Gap 16 = minimum label → value
+ * distance. 113 min height on every mode (Mobile included, Matías 2026-12-01).
+ * Value: Heading/SM (20 in every mode).
+ * Sub-lines above (`before`) and below (`after`) the value: Body/LG (body copy never under 13, Matías 2026-12-01).
+ * Width: fills its grid cell on every mode.
+ * Media (top right): logos and/or round flags at 20 (component anatomy, D15), gap 4.
+ */
+import Flag from './Flag.astro';
+import { logos, type FlagCode } from '../../lib/assets';
+
+type Media = { logo: string; alt?: string } | { flag: FlagCode; alt?: string };
+
+interface Props {
+  label?: string;
+  value: string;
+  /** Small line above (e.g. "1 yr 10 mo") or below (e.g. company description) the value. */
+  before?: string;
+  after?: string;
+  /** Logos (lib/assets key) or flags shown top right. */
+  media?: Media[];
+  class?: string;
+}
+
+const { label, value, before, after, media = [], class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-inner bg-bg-surface-raised p-gap gap-16 justify-between min-h-113',
+    className,
+  ]}
+>
+  <div class="flex items-center justify-between">
+    <p class="type-eyebrow text-text-accent">{label ?? '​'}</p>
+    {
+      media.length > 0 && (
+        <div class="absolute top-12 right-12 flex gap-4">
+          {media.map((m) => ('flag' in m ? <Flag code={m.flag} size={20} label={m.alt} /> : <img src={logos[m.logo]?.src} alt={m.alt ?? ''} class="size-20" />))}
+        </div>
+      )
+    }
+  </div>
+  <div class="flex flex-col gap-4">
+    {before && <p class="type-body-lg text-text-tertiary">{before}</p>}
+    <p class="type-heading-sm text-text-primary">{value}</p>
+    {after && <p class="type-body-lg text-text-tertiary">{after}</p>}
+  </div>
+</div>

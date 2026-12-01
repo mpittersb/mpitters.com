@@ -1,0 +1,78 @@
+---
+/**
+ * Artwork · Collaboration "After" diagram (Figma 368:14887, Centiment Desktop artboard; same on Tablet).
+ * Organisation (three members on a muted pill) sharing workspaces, plus a guest invited to one workspace. 289 × 207.
+ *
+ * Mobile (Figma 368:20539) draws the same diagram at 0.72 (208 × 149); the site uses 0.9 (Matías 2026-12-01): `scale` on its ArtPanel.
+ * Colours: grey connectors #D6D6D1 = border/divider, guest connector #0099FF = border/accent,
+ * organisation pill #EBEBE8 = Artwork bg/muted.
+ */
+const members = [31, 98, 165];
+const workspaces = [
+  { left: 0, surveys: 7, guest: false },
+  { left: 101, surveys: 3, guest: true },
+  { left: 202, surveys: 5, guest: false },
+];
+// Connectors in the Figma "Connectors" frame (484 × 314 at -43, -65): member x → workspace x.
+const links: [number, number][] = [
+  [86, 86.42],
+  [86, 186.67],
+  [152.93, 86.42],
+  [153, 186.73],
+  [153, 287.41],
+  [220, 287.46],
+];
+const arrow = (x: number) => `M${x - 2.42} 195H${x + 2.42}L${x} 199.19Z`;
+---
+
+<div aria-hidden="true" class="relative h-207 w-289">
+  <svg class="absolute top-[--spacing(-65)] left-[--spacing(-43)] h-314 w-484" viewBox="0 0 484 314" fill="none">
+    <rect x="69" y="75" width="169.21" height="34.89" rx="10.66" class="fill-(--art-bg-muted)" />
+    {
+      links.map(([from, to]) => (
+        <>
+          <path d={`M${from} 110C${from} 152.64 ${to} 152.36 ${to} 195`} class="stroke-border-divider" />
+          <path d={arrow(to)} class="fill-border-divider" />
+        </>
+      ))
+    }
+    <path d="M287.13 105C287.13 147.64 187 152.15 187 194.8" class="stroke-border-accent" />
+    <path d={arrow(186.42)} class="fill-border-accent" />
+  </svg>
+
+  <p class="absolute top-[--spacing(-1)] left-26 w-170 text-center text-text-tertiary art-type-mono-caps">Organisation</p>
+  <p class="absolute top-[--spacing(-1)] left-218 w-54 text-center text-text-accent art-type-mono-caps">Guest</p>
+
+  {
+    [...members.map((x) => ({ x, guest: false })), { x: 232, guest: true }].map(({ x, guest }) => (
+      <div class="absolute top-15 flex size-25 items-center justify-center rounded-full bg-bg-surface-raised" style={`left:round(calc(var(--u) * ${x}), var(--u-round))`}>
+        <svg class:list={['size-11', guest ? 'text-icon-accent' : 'text-icon-default']} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15.833 17.5v-1.667A3.333 3.333 0 0 0 12.5 12.5h-5a3.333 3.333 0 0 0-3.333 3.333V17.5" />
+          <circle cx="10" cy="5.833" r="3.333" />
+        </svg>
+      </div>
+    ))
+  }
+
+  {
+    workspaces.map(({ left, surveys, guest }) => (
+      <div
+        class:list={[
+          'absolute top-134 flex h-73 w-87 flex-col items-start gap-8 overflow-hidden rounded-[--spacing(12)] p-8',
+          guest ? 'bg-bg-accent-subtle' : 'bg-bg-surface-raised',
+        ]}
+        style={`left:round(calc(var(--u) * ${left}), var(--u-round))`}
+      >
+        <p class:list={['whitespace-nowrap art-type-mono-caps', guest ? 'text-text-accent' : 'text-text-tertiary']}>Workspace</p>
+        <div class="flex w-full flex-wrap gap-4">
+          {Array.from({ length: surveys }, () => (
+            <svg class:list={['size-11', guest ? 'text-icon-accent' : 'text-icon-default']} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6.667" y="1.667" width="6.667" height="3.333" rx="0.833" />
+              <path d="M13.333 3.333H15A1.667 1.667 0 0 1 16.667 5v11.667A1.667 1.667 0 0 1 15 18.333H5a1.667 1.667 0 0 1-1.667-1.666V5A1.667 1.667 0 0 1 5 3.333h1.667M10 9.167h3.333M10 13.333h3.333M6.667 9.167h.008M6.667 13.333h.008" />
+            </svg>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

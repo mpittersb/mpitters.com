@@ -1,0 +1,12 @@
+---
+/**
+ * Text block inside a Container1920 (brief §9.2.4): side padding space/header-padding
+ * (Figma 28 Desktop / 20 Tablet L & Tablet / 12 Mobile), so headlines align with Nav and Footer text (§9.2.5).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'div'>;
+const { class: className, ...rest } = Astro.props;
+---
+
+<div class:list={['px-header-padding', className]} {...rest}><slot /></div>

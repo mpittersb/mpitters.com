@@ -1,0 +1,44 @@
+---
+/**
+ * Scale layer of an artwork (art README rule 10). An artwork has three independent layers:
+ *   1. Box: the panel that holds it (size per breakpoint, plain Tailwind numbers).
+ *   2. Inset: where the art sits in the box (padding / offsets per breakpoint, plain Tailwind numbers).
+ *   3. Art: the drawing at its native Figma size (Desktop artboard), times a scale per breakpoint. ← this component.
+ *
+ * `scale` is always relative to the native size, never to the previous breakpoint:
+ * scale = width of the art in that Figma artboard / native width (e.g. window 828 on Mobile / 1104 = 0.75).
+ * Mobile-first like Tailwind: a breakpoint you leave out keeps the value of the one below it; Mobile defaults to 1.
+ *   scale={0.75}                          → 0.75 everywhere
+ *   scale={{ mobile: 0.5, tablet: 1 }}    → 0.5 below 512, 1 from 512 up
+ * Implemented with CSS `zoom`, so everything inside (text, borders, shadows, layout size) scales together,
+ * as when a frame is scaled in Figma. Insets live outside this layer, so they never scale.
+ */
+export type ArtScaleValue = number | { mobile?: number; tablet?: number; tabletL?: number; desktop?: number };
+
+interface Props {
+  scale?: ArtScaleValue;
+  class?: string;
+}
+
+const { scale = 1, class: className } = Astro.props;
+
+const s = typeof scale === 'number' ? { mobile: scale } : scale;
+const mobile = s.mobile ?? 1;
+const tablet = s.tablet ?? mobile;
+const tabletL = s.tabletL ?? tablet;
+const desktop = s.desktop ?? tabletL;
+const isOne = [mobile, tablet, tabletL, desktop].every((v) => v === 1);
+---
+
+{
+  isOne ? (
+    <slot />
+  ) : (
+    <div
+      class:list={['art-scale shrink-0', className]}
+      style={`--art-scale-mobile:${mobile};--art-scale-tablet:${tablet};--art-scale-tablet-l:${tabletL};--art-scale-desktop:${desktop}`}
+    >
+      <slot />
+    </div>
+  )
+}

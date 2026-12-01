@@ -1,0 +1,39 @@
+---
+/**
+ * Section box (brief §10.1): background + radius/box, NO padding (padding lives in Container1920).
+ *
+ * - surface="gray"    → bg/surface (default)
+ * - surface="outline" → no fill, 1px dashed border/divider that does not take layout space (brief §10.3.4)
+ * - flat              → corners that sit under a BlockLabel with Placement=Corner are square (brief §10.2)
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Corner = 'tl' | 'tr' | 'bl' | 'br';
+type Props = HTMLAttributes<'div'> & {
+  surface?: 'gray' | 'outline';
+  flat?: Corner[];
+  as?: 'div' | 'article' | 'section';
+};
+
+const { surface = 'gray', flat = [], as: Tag = 'div', class: className, ...rest } = Astro.props;
+
+const flatClass: Record<Corner, string> = {
+  tl: 'rounded-tl-none',
+  tr: 'rounded-tr-none',
+  bl: 'rounded-bl-none',
+  br: 'rounded-br-none',
+};
+---
+
+<Tag
+  class:list={[
+    'relative rounded-box',
+    surface === 'gray' && 'bg-bg-surface',
+    surface === 'outline' && 'outline-[length:--spacing(1)] -outline-offset-[--spacing(1)] outline-dashed outline-border-divider',
+    flat.map((c) => flatClass[c]),
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

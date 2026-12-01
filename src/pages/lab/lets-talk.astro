@@ -1,0 +1,125 @@
+---
+/**
+ * /lab/lets-talk — every state of the Let's talk form (brief §6.1), frozen with the `preview` prop.
+ * The viewport bar loads this same page in an iframe at each Layout mode width (the breakpoints are
+ * media queries, so they need a real viewport). `?bare` = no bar (iframe content).
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LetsTalk from '../../components/sections/LetsTalk.astro';
+
+type Preview = NonNullable<Parameters<typeof LetsTalk>[0]['preview']>;
+
+const name = 'Laura Gómez';
+const email = 'laura@studio.com';
+
+const states: { n: string; title: string; note: string; pending?: boolean; preview: Preview }[] = [
+  { n: '1', title: 'Empty', note: 'Two blank lines, "Your best email", Send disabled.', preview: { state: 'empty' } },
+  { n: '2', title: 'Focus name', note: 'The name blank has focus (accent line).', preview: { state: 'focus-name', focus: 'name' } },
+  { n: '3', title: 'Typing name', note: 'The text replaces the blank line.', preview: { state: 'typing-name', name, focus: 'name' } },
+  { n: '4', title: 'Focus email', note: '"Your best email" stays visible.', preview: { state: 'focus-email', name, focus: 'email' } },
+  { n: '5', title: 'Typing email', note: 'The helper hides while typing.', preview: { state: 'typing-email', name, email: 'laura@stu', focus: 'email' } },
+  { n: '6', title: 'Filled', note: 'Both fields valid: Send enabled.', preview: { state: 'filled', name, email } },
+  { n: '6b', title: 'Sending', note: 'While the request is in flight the button reads "Sending…". On success the send row disappears.', preview: { state: 'sending', name, email } },
+  { n: '7', title: 'Success · Mon–Thu', note: 'Sent on a Tuesday → "today or tomorrow, Wednesday". The send row hides.', preview: { state: 'success', name, email, day: 'Tuesday' } },
+  { n: '8', title: 'Success · Friday', note: '', preview: { state: 'success', name, email, day: 'Friday' } },
+  {
+    n: '8b',
+    title: 'Success · Sat–Sun',
+    note: 'Same message as Friday.',
+    preview: { state: 'success', name, email, day: 'Saturday' },
+  },
+  { n: 'M1', title: 'Missing · both', note: 'Click on disabled Send (or Enter) with nothing filled.', preview: { state: 'empty', error: 'Add your name and email.' } },
+  { n: 'M2', title: 'Missing · name', note: 'Click on disabled Send (or Enter) without a name.', preview: { state: 'typing-email', email, error: 'Add your name.' } },
+  {
+    n: 'M3',
+    title: 'Missing · valid email',
+    note: 'Click on disabled Send (or Enter) with an invalid email.',
+    preview: { state: 'typing-email', name, email: 'laura@studio', error: 'Add a valid email.' },
+  },
+  {
+    n: 'E1',
+    title: 'Error · send failed',
+    note: 'The request failed; Send enabled again to retry.',
+    preview: { state: 'filled', name, email, error: 'Something went wrong. Please try again in a moment.' },
+  },
+];
+
+const widths = [
+  { label: 'Window', w: 0 },
+  { label: 'Mobile 390', w: 390 },
+  { label: 'Tablet 512', w: 512 },
+  { label: 'Tablet L 768', w: 768 },
+  { label: 'Desktop 960', w: 960 },
+  { label: 'Desktop 1440', w: 1440 },
+];
+---
+
+<BaseLayout title="Let's talk states · Lab" noindex>
+  <div class="lt-bar sticky top-0 z-10 flex flex-wrap items-center gap-8 bg-bg-page px-page-margin py-12" data-bar>
+    <a href="/lab" class="type-meta mr-8 text-text-tertiary">← Lab</a>
+    <span class="type-eyebrow mr-8 text-text-accent">Let's talk · states</span>
+    {
+      widths.map(({ label, w }) => (
+        <button type="button" class="type-meta rounded-pill border border-border-divider px-12 py-6" data-w={w} aria-pressed={w === 0 ? 'true' : 'false'}>
+          {label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="lt-frame hidden justify-center px-page-margin pb-gap" data-frame>
+    <iframe title="Let's talk states at a fixed width" class="h-[85dvh] max-w-none border border-border-divider bg-bg-page" data-iframe></iframe>
+  </div>
+
+  <main class="flex flex-col gap-gap overflow-x-clip py-gap" data-inline>
+    {
+      states.map(({ n, title, note, pending, preview }) => (
+        <div class="flex flex-col gap-12 pt-40">
+          <p class="type-label flex flex-wrap items-baseline gap-8 px-content-inset text-text-tertiary">
+            <span class="type-eyebrow text-text-accent">
+              {n} · {title}
+            </span>
+            {pending && <span class="type-eyebrow text-text-warning">PENDIENTE</span>}
+            <span>{note}</span>
+          </p>
+          <LetsTalk id={`lt-${n.toLowerCase()}`} preview={preview} />
+        </div>
+      ))
+    }
+  </main>
+</BaseLayout>
+
+<style>
+  [aria-pressed='true'] {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-on-accent);
+    border-color: transparent;
+  }
+  :global(html.lt-bare) [data-bar] {
+    display: none;
+  }
+</style>
+
+<script>
+  const bare = new URLSearchParams(location.search).has('bare');
+  if (bare) document.documentElement.classList.add('lt-bare');
+  else {
+    const frame = document.querySelector<HTMLElement>('[data-frame]')!;
+    const iframe = document.querySelector<HTMLIFrameElement>('[data-iframe]')!;
+    const inline = document.querySelector<HTMLElement>('[data-inline]')!;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-w]');
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const w = Number(b.dataset.w);
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        inline.hidden = w > 0;
+        frame.classList.toggle('hidden', w === 0);
+        frame.classList.toggle('flex', w > 0);
+        if (w > 0) {
+          iframe.style.width = `${w}px`;
+          if (!iframe.src) iframe.src = `${location.pathname}?bare`;
+        }
+      }),
+    );
+  }
+</script>

@@ -1,0 +1,30 @@
+---
+/**
+ * "Section header" (Figma 264:4230 Desktop / 264:4240 Mobile): eyebrow + headline + description.
+ * Headline: Heading/XL (29 / 29 / 29 / 35).
+ * Description: Body/Summary (13 / 13 / 13 / 15). Body copy is never under 13 (Matías 2026-12-01).
+ * Headline and description sit side by side (each min 391) and wrap below that (brief §10.4).
+ */
+import Headline from './Headline.astro';
+import AccentText from './AccentText.astro';
+
+interface Props {
+  eyebrow: string;
+  headline: string;
+  description?: string;
+  as?: 'h1' | 'h2';
+  class?: string;
+}
+
+const { eyebrow, headline, description, as = 'h2', class: className } = Astro.props;
+---
+
+<header class:list={['flex flex-col gap-12 p-header-padding', className]}>
+  <p class="type-eyebrow text-text-accent">{eyebrow}</p>
+  <div class="flex flex-wrap gap-x-28 gap-y-12">
+    <Headline as={as} style="heading-xl" class="min-w-[min(--spacing(391),100%)] flex-1 text-text-primary">
+      <AccentText text={headline} />
+    </Headline>
+    {description && <p class="type-body-summary min-w-[min(--spacing(391),100%)] flex-1 text-text-secondary">{description}</p>}
+  </div>
+</header>

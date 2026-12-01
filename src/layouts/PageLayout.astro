@@ -1,0 +1,25 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Nav from '../components/sections/Nav.astro';
+import Footer from '../components/sections/Footer.astro';
+import LetsTalk from '../components/sections/LetsTalk.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!-- Fixed order on every page (brief §4): Nav → sections → Contact (Let's talk) → Footer. -->
+<BaseLayout title={title} description={description}>
+  <Nav />
+  <!-- overflow-x-clip: pills that stick out of the boxes (Figma) never create horizontal scroll.
+       No vertical padding: Nav and Footer make the space above and below the content with their own padding. -->
+  <main class="flex flex-col gap-gap overflow-x-clip">
+    <slot />
+    <LetsTalk />
+  </main>
+  <Footer />
+</BaseLayout>

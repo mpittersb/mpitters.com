@@ -1,0 +1,37 @@
+---
+/**
+ * Progressive blur band fixed to the bottom of the viewport (reference: daytwo.app, Matías 2026-12-01).
+ * Content scrolling under it goes from sharp to blurred towards the bottom edge. Decorative: aria-hidden,
+ * pointer-events none, on every page (BaseLayout).
+ *
+ * How: 6 stacked layers, each with a stronger `backdrop-filter: blur()` (1 → 32, doubling) and a gradient mask that
+ * shows it only in its own slice of the band, so the blur grows smoothly instead of starting with a hard edge.
+ * Component values per breakpoint (D15): band height 96 below Desktop, 128 from Desktop.
+ * The closing Wordmark (art) at the end of the page is at least as tall as the band: it lets the Footer scroll clear of
+ * the band, so the Footer is never blurred, and it is what sits under the blur instead of an empty space.
+ */
+import Wordmark from '../art/Wordmark.astro';
+const layers = [1, 2, 4, 8, 16, 32];
+const step = 100 / layers.length;
+const mask = (i: number) => {
+  const a = i * step;
+  const b = (i + 1) * step;
+  const c = Math.min(100, (i + 2) * step);
+  // Fades in over its slice, stays on for the next one, then hands over to the stronger layer (last ones stay on).
+  return i >= layers.length - 2
+    ? `linear-gradient(to bottom, transparent ${a}%, black ${b}%)`
+    : `linear-gradient(to bottom, transparent ${a}%, black ${b}%, black ${c}%, transparent ${Math.min(100, c + step)}%)`;
+};
+---
+
+<Wordmark />
+<div aria-hidden="true" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 h-96 desktop:h-128">
+  {
+    layers.map((blur, i) => (
+      <div
+        class="absolute inset-0"
+        style={`backdrop-filter:blur(calc(var(--u) * ${blur}));-webkit-backdrop-filter:blur(calc(var(--u) * ${blur}));mask-image:${mask(i)};-webkit-mask-image:${mask(i)}`}
+      />
+    ))
+  }
+</div>

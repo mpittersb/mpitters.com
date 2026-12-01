@@ -1,0 +1,189 @@
+---
+/**
+ * Case study · Centiment (brief §4). PENDIENTE (brief §3): final slug.
+ * Sections: Intro → Process · OOUX → Design system → Collaboration → Survey builder → (Let's talk, Footer from the layout).
+ */
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../../components/layout/Section.astro';
+import Box from '../../components/layout/Box.astro';
+import Container1920 from '../../components/layout/Container1920.astro';
+import Headline from '../../components/ui/Headline.astro';
+import HeroHeader from '../../components/ui/HeroHeader.astro';
+import AccentText from '../../components/ui/AccentText.astro';
+import SectionHeader from '../../components/ui/SectionHeader.astro';
+import MetricCard from '../../components/ui/MetricCard.astro';
+import FactCard from '../../components/ui/FactCard.astro';
+import Chip from '../../components/ui/Chip.astro';
+import MetricGrid from '../../components/ui/MetricGrid.astro';
+import Tag from '../../components/ui/Tag.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import WindowCard from '../../components/case-study/WindowCard.astro';
+import ThreeUpCard from '../../components/case-study/ThreeUpCard.astro';
+import { centiment as cs } from '../../data/centiment';
+
+import ProcessDiagram from '../../components/art/ProcessDiagram.astro';
+import ColourTokens from '../../components/art/ColourTokens.astro';
+import ChipComponent from '../../components/art/ChipComponent.astro';
+import FileStructure from '../../components/art/FileStructure.astro';
+import AtomicAtom from '../../components/art/AtomicAtom.astro';
+import AtomicMolecules from '../../components/art/AtomicMolecules.astro';
+import AtomicOrganisms from '../../components/art/AtomicOrganisms.astro';
+import CollabBefore from '../../components/art/CollabBefore.astro';
+import CollabAfter from '../../components/art/CollabAfter.astro';
+import WindowDashboard from '../../components/art/WindowDashboard.astro';
+import WindowBuilder from '../../components/art/WindowBuilder.astro';
+import WindowRespondent from '../../components/art/WindowRespondent.astro';
+import WaysTooling from '../../components/art/WaysTooling.astro';
+import WaysReadyForDev from '../../components/art/WaysReadyForDev.astro';
+import WaysOwnership from '../../components/art/WaysOwnership.astro';
+
+const questionIcons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>(
+  '../../assets/icons/question-types/*.svg',
+  { eager: true },
+);
+const qIcon = (slug: string) => questionIcons[`../../assets/icons/question-types/${slug}.svg`]?.default;
+
+const atomicArt = { atom: AtomicAtom, molecules: AtomicMolecules, organisms: AtomicOrganisms };
+const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysOwnership };
+---
+
+<PageLayout title="Centiment · Case study · Matías Pitters" description={cs.intro.subtitle}>
+  <!-- Intro (Figma Centiment v3: 368:14398 Desktop · 367:23120 Tablet L · 368:17257 Tablet · 368:20080 Mobile) -->
+  <Section aria-label="Intro">
+    <Box>
+      <Container1920 class="flex flex-col gap-20 tablet:gap-40 tablet-l:gap-80">
+        <!-- Top: stacked up to Tablet; from Tablet L a 3-column grid (text 2 columns, tools 1, chips aligned right). -->
+        <div class="flex flex-col gap-12 px-header-padding py-12 tablet:gap-28 tablet:pt-40 tablet:pb-0 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-x-28 tablet-l:gap-y-16">
+          <HeroHeader eyebrow={cs.intro.eyebrow} subtitle={cs.intro.subtitle} size="xl" tone="tertiary" class="tablet-l:col-span-2 tablet-l:max-w-563 tablet-l:min-w-268">
+            {cs.intro.headline.split('\n').map((line, i) => <>{i > 0 && <br />}<AccentText text={line} /></>)}
+          </HeroHeader>
+          <ul class="flex flex-wrap content-start gap-8 tablet-l:justify-end tablet-l:gap-12" aria-label="Tools">
+            {cs.intro.tools.map((t) => <li><Chip logo={t.logo} bg={t.bg} label={t.name} shadow={false} /></li>)}
+          </ul>
+        </div>
+
+        <!-- Company grid. Mobile: 2 columns (Company ×2 / Positioning, Based in / Industry, Model / Role, Duration; Matías 2026-12-01).
+             Tablet: 3 columns (Company ×2, Role / Positioning ×2, Duration / Based in, Industry, Model).
+             Tablet L & Desktop: 4 × 2 (Company, Based in, Positioning ×2 / Role, Duration, Industry, Model; Matías 2026-12-01).
+             `order` gives the order of each breakpoint. Gap 12 both ways. -->
+        <div class="grid grid-cols-2 gap-gap tablet:grid-cols-3 tablet-l:grid-cols-4">
+          <FactCard label="Company" value={cs.facts.company.value} after={cs.facts.company.note} media={[{ logo: 'centiment' }]} class="order-1 col-span-2 tablet-l:col-span-1" />
+          <FactCard label="Based in" value={cs.facts.basedIn.value} media={[{ flag: cs.facts.basedIn.flag }]} class="order-3 tablet:order-5 tablet-l:order-2" />
+          <FactCard value={cs.facts.positioning} media={[{ logo: 'qualtrics', alt: 'Qualtrics' }, { logo: 'typeform', alt: 'Typeform' }]} class="order-2 justify-end tablet:order-3 tablet:col-span-2" />
+          <FactCard label="Role" value={cs.facts.role} class="order-6 tablet:order-2 tablet-l:order-4" />
+          <FactCard label="Duration" value={cs.facts.duration.value} before={cs.facts.duration.length} class="order-7 tablet:order-4 tablet-l:order-5" />
+          <FactCard label="Industry" value={cs.facts.industry} class="order-4 tablet:order-6" />
+          <FactCard label="Model" value={cs.facts.model} class="order-5 tablet:order-7" />
+        </div>
+      </Container1920>
+    </Box>
+  </Section>
+
+  <!-- Process · OOUX -->
+  <Section aria-label="Process" class="flex flex-col gap-gap">
+    <Box><Container1920><SectionHeader {...cs.process.header} /></Container1920></Box>
+    <Box class="overflow-hidden">
+      <Container1920 class="flex justify-center overflow-hidden">
+        <div role="img" aria-label={cs.process.alt} class="flex w-full justify-center"><ProcessDiagram /></div>
+      </Container1920>
+    </Box>
+  </Section>
+
+  <!-- Design system -->
+  <Section aria-label="Design system" class="flex flex-col gap-gap">
+    <Box>
+      <Container1920 class="flex flex-col gap-gap">
+        <SectionHeader {...cs.designSystem.header} />
+        <!-- Stats: same layout as the Home stats (MetricGrid). -->
+        <MetricGrid>
+          {cs.designSystem.stats.map((s) => <MetricCard {...s} />)}
+        </MetricGrid>
+      </Container1920>
+    </Box>
+
+    <!-- Colour tokens + Label component: stacked up to Tablet, side by side from Tablet L. -->
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-2">
+      <ArtPanel alt="Colour tokens: primitive, semantic and component tiers." label="Color tokens" surface="gray" height="h-295 tablet:h-402" artClass="self-start mt-64" scale={{ mobile: 1, tablet: 1.4 }} fade><ColourTokens /></ArtPanel>
+      <ArtPanel alt="Label component: icon, text and icon + text variants in six tones." label="Label component" surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><ChipComponent /></ArtPanel>
+    </div>
+
+    <Box>
+      <Container1920 class="flex flex-col gap-12 desktop:gap-0">
+        <!-- Same inset and gap as SectionHeader (p-header-padding, gap 12), so the text lines up with every section title. -->
+        <div class="flex flex-col gap-12 p-header-padding">
+          <p class="type-eyebrow text-text-accent">Figma files</p>
+          <Headline style="heading-xl" class="tablet:max-w-373"><AccentText text={cs.designSystem.figmaFiles.headline} /></Headline>
+        </div>
+        <!-- Legend: same Tag rows as the question types: wrap (gap 8) on Mobile and Tablet, one row of 5 from Tablet L. -->
+        <div class="flex flex-wrap gap-8 tablet-l:grid tablet-l:grid-cols-5 tablet-l:gap-gap">
+          {cs.designSystem.figmaFiles.legend.map((l) => <Tag label={l.label} swatch={l.swatch} />)}
+        </div>
+      </Container1920>
+    </Box>
+
+    <!-- File structure: centred on Desktop; below it anchored left (FileStructure's own inset), cropped on the right. Mobile rows scaled 0.5625 (Figma 368:20114). -->
+    <ArtPanel alt={cs.designSystem.figmaFiles.alt} surface="gray" height="h-295 tablet:h-536" align={{ mobile: 'start', desktop: 'center' }}><FileStructure scale={{ mobile: 0.5625, tablet: 1 }} centredDesktop /></ArtPanel>
+
+    <div class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">
+      {
+        cs.designSystem.atomic.map((card) => {
+          const Art = atomicArt[card.art];
+          return (
+            <ThreeUpCard title={card.title} text={card.text}>
+              <ArtPanel alt={card.alt} label={card.label} artClass={{ atom: 'pb-32', molecules: 'self-start pt-20 max-tablet:pl-40 tablet:max-tablet-l:pl-64 desktop:pt-40', organisms: 'pb-32' }[card.art]} scale={1.4}><Art /></ArtPanel>
+            </ThreeUpCard>
+          );
+        })
+      }
+    </div>
+  </Section>
+
+  <!-- Collaboration -->
+  <Section aria-label="Collaboration" class="flex flex-col gap-gap">
+    <Box><Container1920><SectionHeader {...cs.collaboration.header} /></Container1920></Box>
+    <!-- Before / After: 2fr / 3fr from Tablet L, stacked below. -->
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-[2fr_3fr]">
+      <ArtPanel alt={cs.collaboration.before.alt} label={cs.collaboration.before.label} surface="gray" height="h-295 tablet:h-268 tablet-l:h-402" artClass="pb-32 tablet:pb-20" scale={{ mobile: 1, desktop: 1.2 }}><CollabBefore /></ArtPanel>
+      <ArtPanel alt={cs.collaboration.after.alt} label={cs.collaboration.after.label} surface="gray" height="h-295 tablet:h-402" artClass="max-tablet:pb-32" scale={{ mobile: 0.9, tablet: 1, desktop: 1.2 }}><CollabAfter /></ArtPanel>
+    </div>
+  </Section>
+  <WindowCard alt="Collaborative dashboard: surveys grouped by workspace." label="Collaborative dashboard"><WindowDashboard /></WindowCard>
+
+  <!-- Survey builder -->
+  <Section aria-label="Survey builder">
+    <Box>
+      <Container1920 class="flex flex-col gap-gap">
+        <SectionHeader {...cs.surveyBuilder.header} />
+        <!-- Question types: wrap (gap 8) on Mobile and Tablet, 4 columns on Tablet L, 5 on Desktop (gap 12). -->
+        <ul class="flex flex-wrap gap-8 tablet-l:grid tablet-l:grid-cols-4 tablet-l:gap-gap desktop:grid-cols-5" aria-label="Question types">
+          {
+            cs.surveyBuilder.questionTypes.map((q) => {
+              const Icon = qIcon(q.icon);
+              return (
+                <li>
+                  <Tag label={q.label}>{Icon && <Icon slot="icon" aria-hidden="true" />}</Tag>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </Container1920>
+    </Box>
+  </Section>
+  <WindowCard alt="Survey builder with the question side panel." label="Survey builder"><WindowBuilder /></WindowCard>
+  <Section aria-label="Ways of working">
+    <div class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">
+      {
+        cs.surveyBuilder.ways.map((card) => {
+          const Art = waysArt[card.art];
+          return (
+          <ThreeUpCard title={card.title} text={card.text}>
+            <ArtPanel alt={card.alt} artClass={card.art === 'ownership' ? 'max-tablet:self-start max-tablet:pt-28 tablet:max-desktop:pl-80 tablet:max-desktop:pt-80 desktop:self-start desktop:pt-64' : undefined}><Art /></ArtPanel>
+          </ThreeUpCard>
+          );
+        })
+      }
+    </div>
+  </Section>
+  <WindowCard alt="Respondent view of a survey question: NPS scale 0–10 with 7 selected, a follow-up text box and a Next button." label="Respondent view"><WindowRespondent /></WindowCard>
+</PageLayout>

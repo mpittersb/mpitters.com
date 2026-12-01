@@ -1,0 +1,31 @@
+---
+/**
+ * Artwork · Dropdown item atom (Figma 368:14636 · Desktop; Tablet 367:27613; Mobile 368:20289 — identical).
+ * Three variants (Default · Choice · Flag), each with an annotation pill + dashed connector. 162 × 91.
+ */
+import FlagRect from './FlagRect.astro';
+
+const variants = ['Default', 'Choice', 'Flag'] as const;
+const item =
+  'flex h-24 w-106 items-center gap-5 rounded-(--art-radius-input) border border-(--art-border-subtle) bg-bg-surface-raised pl-8 art-type-ui-13 whitespace-nowrap text-text-primary shadow-[0_--spacing(1)_--spacing(1)_0_var(--color-shadow-ring),0_--spacing(4)_--spacing(10)_--spacing(-5)_var(--art-shadow-soft)]';
+---
+
+<div aria-hidden="true" class="flex h-91 w-162 flex-col justify-between">
+  {
+    variants.map((v) => (
+      <div class="flex h-30 items-center">
+        <div class="flex w-56 items-center">
+          <div class="flex h-12 items-center rounded-pill border border-(--art-border-annotation) px-4 art-type-ui-10 whitespace-nowrap text-(--art-text-annotation)">
+            {v}
+          </div>
+          <div class="h-0 flex-1 border-t border-dashed border-(--art-border-annotation)" />
+        </div>
+        <div class={item}>
+          {v === 'Choice' && <span class="size-7 shrink-0 rounded-(--art-radius-checkbox) border border-(--art-border-inverse)" />}
+          {v === 'Flag' && <FlagRect code="nl" />}
+          Dropdown item
+        </div>
+      </div>
+    ))
+  }
+</div>

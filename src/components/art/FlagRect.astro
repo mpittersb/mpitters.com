@@ -1,0 +1,26 @@
+---
+/**
+ * Rectangular flag used inside the dropdown artworks (Figma: "Flag" 10 × 8 with radius 1, or the
+ * 12 × 9 "icon" flags for NZ / UK / US). Uses the flag-icons 4:3 set (flagsRect); ui/Flag.astro uses the square set
+ * and crops it to a circle. This one keeps the rectangle instead of cropping to a circle. Helper for AtomicAtom / AtomicMolecules / AtomicOrganisms.
+ */
+import { flagsRect, type FlagCode } from '../../lib/assets';
+
+interface Props {
+  code: FlagCode;
+  /** "sm" = 10 × 8 rounded 1 (simple flags); "lg" = 12 × 9 square corners (NZ, UK, US). */
+  size?: 'sm' | 'lg';
+}
+
+const { code, size = 'sm' } = Astro.props;
+const flag = flagsRect[code];
+---
+
+<span
+  class:list={[
+    'relative block shrink-0 overflow-hidden',
+    size === 'sm' ? 'h-8 w-10 rounded-[--spacing(1)]' : 'h-9 w-12',
+  ]}
+>
+  <img src={flag?.src} alt="" class="absolute inset-0 size-full object-cover" decoding="async" />
+</span>

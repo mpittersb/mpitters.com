@@ -1,0 +1,120 @@
+---
+/**
+ * "Artwork · File structure card" — Figma 368:14606 (Centiment Desktop, File structure card; same on Tablet L / Tablet),
+ * also the art of the Home "Work card · Centiment" (352:7273, identical drawing offset by 57 / 11, placed by the card).
+ * Fixed 653 × 277 in Figma (labels column + 13 + 587 drawing; drawing x = Figma x − 66). The legend is not part of the art (the page renders it).
+ *
+ * The Mobile artboards draw the same art smaller: Centiment Mobile at 0.5625 (368:20260), Home Mobile at ≈0.955
+ * (361:7697). `scale` (ArtScale, art README rule 10) reproduces that per breakpoint, relative to the native size;
+ * everything inside the drawing scales together, level labels included (Figma: 7 on Home Mobile, 6 on Centiment Mobile).
+ *
+ * Placement (Matías, 2026-12-01): anchored to the left of its panel with a left inset of
+ * 20 / 32 / 40 / 48 (Mobile / Tablet / Tablet L / Desktop). When the panel is narrower than the art, the art is cropped
+ * on the right, never re-centred. The inset sits on an outer wrapper so `scale` does not shrink it. These are
+ * artwork values, not design-system tokens (art rule 12). Exception: Centiment Desktop centres it (`centredDesktop`).
+ */
+import ArtScale, { type ArtScaleValue } from './ArtScale.astro';
+
+interface Props {
+  /** Scale of the drawing per breakpoint, relative to its native size (e.g. { mobile: 0.5625, tablet: 1 }). */
+  scale?: ArtScaleValue;
+  /** Desktop: no left inset, because the panel centres the art there (Centiment). */
+  centredDesktop?: boolean;
+  class?: string;
+}
+
+const { scale, centredDesktop = false, class: className } = Astro.props;
+
+/* Eyebrow inside the tiles (7 / 7.4 / 0.59, caps). */
+const eyebrow = 'font-mono text-[length:--spacing(7)] leading-[--spacing(7.4)] tracking-[--spacing(0.59)] uppercase whitespace-nowrap';
+
+/* Big library tiles (107 × 64) */
+const libraries = [
+  { left: 10, top: 11, kind: 'Library', name: 'Master', sub: 'Foundations', meta: false },
+  { left: 10, top: 113, kind: 'Library', name: 'Builder', sub: 'Components', meta: false },
+  { left: 319, top: 113, kind: 'Library', name: 'Respondent', sub: 'Components', meta: false },
+  { left: 469, top: 113, kind: 'Meta', name: 'Handoff kit', sub: 'Explains designs', meta: true },
+];
+
+/* Feature file thumbs (48 × 38) */
+const blue = 'bg-(--art-showcase-blue-500)';
+const features = [
+  { left: 10, bg: blue },
+  { left: 69, bg: blue },
+  { left: 128, bg: blue },
+  { left: 187, bg: 'bg-(--art-showcase-sky-500)' },
+  { left: 246, bg: 'bg-(--art-showcase-neutral-300)' },
+  { left: 319, bg: blue },
+  { left: 378, bg: blue },
+  { left: 437, bg: 'bg-(--art-showcase-neutral-300)' },
+];
+
+const px = (n: number) => `calc(var(--spacing) * ${n})`;
+---
+
+<div aria-hidden="true" class:list={['shrink-0 pl-20 tablet:pl-32 tablet-l:pl-40', centredDesktop ? 'desktop:pl-0' : 'desktop:pl-48', className]}>
+<ArtScale scale={scale}>
+<div class="flex h-277 shrink-0 gap-13">
+  <!-- Level labels (Eyebrow, right-aligned 13 before the bands). The column is as wide as the longest label, so the
+       left inset is measured from the visible edge of the art. -->
+  <div class="relative min-w-53 shrink-0">
+    <p class="invisible type-eyebrow whitespace-nowrap">Foundations</p>
+    <p class="absolute top-39 right-0 type-eyebrow whitespace-nowrap text-(--art-icon-subtle)">Foundations</p>
+    <p class="absolute top-140 right-0 type-eyebrow whitespace-nowrap text-(--art-icon-subtle)">Libraries</p>
+    <p class="absolute top-229 right-0 type-eyebrow whitespace-nowrap text-(--art-icon-subtle)">Features</p>
+  </div>
+
+  <!-- Drawing (587 × 277) -->
+  <div class="relative h-277 w-587 shrink-0">
+  <!-- Level bands -->
+  <div class="absolute top-0 left-0 h-86 w-587 rounded-[--spacing(12)] bg-(--art-showcase-neutral-100)"></div>
+  <div class="absolute top-102 left-0 h-86 w-587 rounded-[--spacing(12)] bg-(--art-showcase-neutral-100)"></div>
+  <div class="absolute top-204 left-0 h-59 w-587 rounded-[--spacing(12)] bg-(--art-showcase-neutral-100)"></div>
+
+  <!-- Connectors: libraries → files (grey), handoff kit → files (purple) -->
+  <svg class="absolute top-75 left-35 h-[--spacing(139.51)] w-[--spacing(426.18)] overflow-visible" viewBox="0 0 426.18 139.51" fill="none">
+    <path
+      class="stroke-(--art-border-strong)"
+      stroke-linecap="round"
+      d="M29.48 37.55V0V13.41C29.48 16.99 31.27 18.77 34.84 18.77H332.36C335.93 18.77 337.72 20.56 337.72 24.14V37.55M29.48 101.94V115.36M29.48 115.36C29.48 118.93 27.69 120.72 24.12 120.72H5.36C1.78 120.72 0 122.51 0 126.09V139.5M29.48 115.36C29.48 118.93 31.27 120.72 34.84 120.72M34.84 120.72H53.6C57.18 120.72 58.96 122.51 58.96 126.09V139.5M34.84 120.72H112.57C116.14 120.72 117.93 122.51 117.93 126.09V139.5M34.84 120.72H171.54C175.11 120.72 176.9 122.51 176.9 126.09V139.5M34.84 120.72H230.51C234.08 120.72 235.87 122.51 235.87 126.09V139.5M337.72 101.94V115.36M337.72 115.36C337.72 118.93 335.93 120.72 332.36 120.72H313.6C310.02 120.72 308.24 122.51 308.24 126.09V139.5M337.72 115.36C337.72 118.93 339.51 120.72 343.08 120.72M343.08 120.72H361.84C365.42 120.72 367.2 122.51 367.2 126.09V139.5M343.08 120.72H420.81C424.38 120.72 426.17 122.51 426.17 126.09V139.5"
+    />
+  </svg>
+  <svg class="absolute top-177 left-35 h-[--spacing(99.26)] w-[--spacing(487.82)] overflow-visible" viewBox="0 0 487.82 99.26" fill="none">
+    <path
+      class="stroke-(--art-border-meta)"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M487.82 0V92.55C487.82 97.02 485.58 99.26 481.12 99.26H6.7C2.23 99.26 0 97.02 0 92.55V75.11M58.96 99.26V75.11M117.93 99.26V75.11M308.24 99.26V75.11M367.2 99.26V75.11"
+    />
+  </svg>
+
+  {
+    libraries.map((l) => (
+      <div
+        class:list={[
+          'absolute h-64 w-107 rounded-[--spacing(8)] whitespace-nowrap',
+          l.meta ? 'bg-(--art-showcase-purple-500)' : 'bg-(--art-showcase-neutral-950)',
+        ]}
+        style={`left:${px(l.left)};top:${px(l.top)}`}
+      >
+        <p class:list={[eyebrow, 'absolute top-9 left-9', l.meta ? 'text-(--art-text-on-dark-subtle)' : 'text-text-on-accent']}>{l.kind}</p>
+        <p class="absolute top-31 left-9 font-sans text-[length:--spacing(9)] leading-[--spacing(12.06)] font-[600] text-text-on-accent">{l.name}</p>
+        <p class="absolute top-44 left-9 font-sans text-[length:--spacing(8)] leading-[--spacing(9.72)] text-(--art-text-on-dark-muted)">
+          {l.sub}
+        </p>
+      </div>
+    ))
+  }
+
+  {
+    features.map((f) => (
+      <div class:list={['absolute top-214 h-38 w-48 rounded-[--spacing(7)]', f.bg]} style={`left:${px(f.left)}`}>
+        <div class="absolute top-8 left-7 h-3 w-24 rounded-pill bg-(--art-bg-on-color-subtle)" />
+        <div class="absolute top-15 left-7 h-3 w-15 rounded-pill bg-(--art-bg-on-color-subtle)" />
+      </div>
+    ))
+  }
+</div>
+</div>
+</ArtScale>
+</div>

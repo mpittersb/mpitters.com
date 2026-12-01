@@ -1,0 +1,50 @@
+---
+/**
+ * Floating pill (Figma "Info pill" 414:636, Type=Icon: "Product designer", "Let's talk", "LinkedIn").
+ * bg/surface-raised + shadow/ring border + drop shadow (brief §10.3.5). Icon and eyebrow follow the Accent.
+ * Padding and gap use the Layout tokens space/pill-inset, space/pill-inset-end and space/pill-gap
+ * (smaller on Mobile), so the pill adapts by itself.
+ */
+import PenTool from '../../assets/icons/pen-tool.svg';
+import Chat from '../../assets/icons/chat.svg';
+import Linkedin from '../../assets/icons/linkedin.svg';
+import ArrowUpRight from '../../assets/icons/arrow-up-right.svg';
+
+const icons = { 'pen-tool': PenTool, chat: Chat, linkedin: Linkedin };
+
+interface Props {
+  icon: keyof typeof icons;
+  eyebrow: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { icon, eyebrow, value, href, external = false, class: className, style } = Astro.props;
+const Icon = icons[icon];
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  style={style}
+  class:list={[
+    'flex items-center gap-pill-gap rounded-pill bg-bg-surface-raised py-pill-inset pr-pill-inset-end pl-pill-inset whitespace-nowrap shadow-float',
+    className,
+  ]}
+>
+  <span class="flex size-36 shrink-0 items-center justify-center rounded-pill bg-accent-tint text-accent">
+    <Icon aria-hidden="true" class="size-16 shrink-0" />
+  </span>
+  <span class="flex flex-col gap-4">
+    <span class="type-eyebrow text-text-accent">{eyebrow}</span>
+    <span class="type-title flex items-center gap-4 text-text-primary">
+      {value}
+      {external && <ArrowUpRight aria-hidden="true" class="size-12 shrink-0" />}
+    </span>
+  </span>
+</Tag>

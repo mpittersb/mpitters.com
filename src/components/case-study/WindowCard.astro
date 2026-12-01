@@ -1,0 +1,37 @@
+---
+/**
+ * Grey card with a product UI window (Dashboard, Survey builder, Respondent view; brief §10.4.6).
+ * Figma Centiment v3 (real px). The window keeps its own width (1104) and is cropped by the card:
+ * - The window sits at space/window-inset from the top-left corner (28 Mobile · 64 Tablet · 80 Tablet L / Desktop).
+ * - Mobile: card 429 tall. Tablet & Tablet L: card 670 tall.
+ * - Desktop: card hugs the window with 112 above and below. The window sits in size/window-slot
+ *   (= 1104 + 2 × window-inset): wider than the slot it is centred, narrower it stays anchored at window-inset.
+ * Bottom-left Block label.
+ * `scale`: window scale per breakpoint, relative to its native 1104 width (ArtScale, art README rule 10).
+ *   Default for every UI window: 0.75 on Mobile (828 wide, anchored left at window-inset, cropped right and bottom), 1 from Tablet (Matías 2026-12-01).
+ */
+import Section from '../layout/Section.astro';
+import BlockLabel from '../ui/BlockLabel.astro';
+import ArtScale, { type ArtScaleValue } from '../art/ArtScale.astro';
+
+interface Props {
+  /** Accessible description of the window (the art itself is aria-hidden). */
+  alt: string;
+  label: string;
+  scale?: ArtScaleValue;
+}
+
+const { alt, label, scale = { mobile: 0.75, tablet: 1 } } = Astro.props;
+---
+
+<Section aria-label={label}>
+  <div
+    class="relative h-429 overflow-hidden rounded-box rounded-bl-none bg-bg-surface pt-window-inset tablet:h-670 desktop:h-auto desktop:py-112"
+  >
+    <div class="w-full pl-window-inset desktop:mx-auto desktop:max-w-(--layout-size-window-slot)">
+      <div role="img" aria-label={alt} class="w-max max-w-none"><ArtScale scale={scale}><div class="w-1104"><slot /></div></ArtScale></div>
+    </div>
+    <BlockLabel edge="bottom" align="start" surface="page" label={label} class="absolute bottom-0 left-0" />
+  </div>
+</Section>
+

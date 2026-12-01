@@ -1,0 +1,67 @@
+---
+/**
+ * "Work card · Social Radar / Appical" (upcoming): outline box (dashed, no fill), image placeholder,
+ * disabled CTA and grey tool logos. "Releasing Dec 2026" label = Surface=Outline (brief §14.2.4).
+ * The label sits on the top edge, inset: BlockLabel places it `--label-inset` in from the right edge of the content container
+ * (clear of the box corner), like the hero Colors tab. It follows the container, not the box, so it
+ * stays with the content when the box grows (Figma Home 352:7323 / 352:7344). The box keeps its rounded corner.
+ */
+import type { CollectionEntry } from 'astro:content';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import Headline from '../ui/Headline.astro';
+import AccentText from '../ui/AccentText.astro';
+import Button from '../ui/Button.astro';
+import ToolStack from '../ui/ToolStack.astro';
+import BlockLabel from '../ui/BlockLabel.astro';
+import ImageIcon from '../../assets/icons/image.svg';
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  /** Which side of the 2-up row this card is on: content hugs the centre (brief §10.1.2). */
+  side: 'left' | 'right';
+}
+
+const { entry, side } = Astro.props;
+const { data } = entry;
+---
+
+<Box as="article" surface="outline" class="flex">
+  <!-- "Container 1920 · half" only while the cards are 2-up (Desktop); otherwise the full container.
+       Tablet L: text left, image right. Tablet & Mobile: image on top. -->
+  <Container1920
+    class:list={[
+      'relative flex flex-col gap-12 tablet:gap-20 tablet-l:flex-row-reverse desktop:flex-col desktop:max-w-(--layout-size-container-max-half)',
+      side === 'left' ? 'desktop:me-0' : 'desktop:ms-0',
+    ]}
+  >
+    <div
+      class="relative flex h-214 flex-col items-center justify-center gap-8 rounded-inner bg-bg-surface text-text-tertiary tablet:h-268 tablet-l:flex-1 desktop:flex-none"
+    >
+      <ImageIcon aria-hidden="true" class="size-20" />
+      <span class="type-eyebrow">Image</span>
+    </div>
+    <div class="flex flex-col gap-32 p-12 tablet:gap-28 tablet:px-header-padding tablet-l:flex-1 tablet-l:justify-between tablet-l:py-28 desktop:py-12">
+      <div class="flex flex-col gap-12 tablet:gap-20">
+        <Headline style="heading-xl" class="text-text-primary"><AccentText text={data.headline} /></Headline>
+        <p class="type-body-summary text-text-tertiary">{data.summary}</p>
+      </div>
+      <div class="flex items-center justify-between gap-16">
+        <Button label="View case study" disabled compactBelowMd />
+        <ToolStack tools={data.tools} more={data.moreTools} muted />
+      </div>
+    </div>
+    {
+      data.releaseLabel && (
+        <BlockLabel edge="top" align="inset" surface="page" outline tone="warning" dot label={data.releaseLabel} insetSide="right" class="absolute top-0" />
+      )
+    }
+  </Container1920>
+</Box>
+
+<style>
+  /* Upcoming headlines are not tinted: the italic fragment keeps the text colour (Figma). */
+  article :global(.headline em) {
+    color: inherit;
+  }
+</style>

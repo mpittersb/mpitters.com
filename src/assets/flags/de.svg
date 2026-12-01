@@ -1,0 +1,12 @@
+<svg overflow="visible" width="48" height="32" viewBox="0 0 48 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="flag" clip-path="url(#clip0_0_185)">
+<path id="Vector" d="M48 0H0V10.672H48V0Z" fill="black"/>
+<path id="Vector_2" d="M48 10.6719H0V21.3439H48V10.6719Z" fill="#DD0000"/>
+<path id="Vector_3" d="M48 21.3281H0V32.0001H48V21.3281Z" fill="#FFCE00"/>
+</g>
+<defs>
+<clipPath id="clip0_0_185">
+<rect width="48" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

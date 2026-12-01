@@ -1,0 +1,27 @@
+---
+/** Round country flag (flag-icons square set, src/lib/assets.ts) cropped to a circle (Figma: "Flag"). */
+import { flags, type FlagCode } from '../../lib/assets';
+
+interface Props {
+  code: FlagCode;
+  size?: number;
+  /** White 2px ring outside the flag, used when flags overlap (Remote pill). Takes no layout space. */
+  ring?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const { code, size = 32, ring = false, label, class: className } = Astro.props;
+const flag = flags[code];
+---
+
+<span
+  class:list={[
+    'relative inline-block shrink-0 overflow-hidden rounded-pill',
+    ring && 'outline-[length:--spacing(2)] outline-solid outline-border-on-surface',
+    className,
+  ]}
+  style={`width:round(calc(var(--u) * ${size}), var(--u-round));height:round(calc(var(--u) * ${size}), var(--u-round))`}
+>
+  <img src={flag?.src} alt={label ?? ''} class="absolute inset-0 size-full object-cover" decoding="async" />
+</span>
