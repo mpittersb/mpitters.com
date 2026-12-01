@@ -1,6 +1,7 @@
 ---
-/** "Footer" (brief §4): brand, last update and "Built with" logos. */
+/** "Footer" (brief §4): logo, last update and "Built with" logos. */
 import Section from '../layout/Section.astro';
+import Logo from '../ui/Logo.astro';
 import ToolStack from '../ui/ToolStack.astro';
 import { site } from '../../lib/site';
 
@@ -20,7 +21,9 @@ const builtWith = [
     class="flex w-full max-w-(--layout-size-container-max) flex-col items-center gap-16 px-content-inset text-center tablet-l:flex-row tablet-l:justify-between tablet-l:text-left"
   >
     <p class="type-meta flex flex-col items-center gap-16 tablet-l:flex-row tablet-l:gap-12">
-      <span class="text-text-primary">{site.domain}</span>
+      <!-- Logo instead of the domain, then the dates (Matías, 2026-12-01). Same as the Nav: height 10, accent colour,
+           vertically centred with the dates. -->
+      <Logo class="h-10 w-auto text-icon-accent" />
       <span class="text-text-subtle">{site.footerDates}</span>
     </p>
     <div class="flex flex-col items-center gap-4 tablet-l:flex-row tablet-l:gap-8">

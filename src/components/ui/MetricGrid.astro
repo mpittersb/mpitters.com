@@ -1,7 +1,7 @@
 ---
 /**
  * Row of metric cards (Home map stats, Centiment design-system stats): same layout on every page.
- * Mobile wraps (MetricCard min 161); Tablet & Tablet L 2 × 2; Desktop 4 in a row. Gap 12 both ways on every mode.
+ * Mobile 1 column (Matías 2026-12-01); Tablet & Tablet L 2 × 2; Desktop 4 in a row. Gap 12 both ways on every mode.
  */
 interface Props {
   class?: string;
@@ -9,4 +9,4 @@ interface Props {
 const { class: className } = Astro.props;
 ---
 
-<div class:list={['flex flex-wrap gap-gap tablet:grid tablet:grid-cols-2 desktop:grid-cols-4', className]}><slot /></div>
+<div class:list={['grid grid-cols-1 gap-gap tablet:grid-cols-2 desktop:grid-cols-4', className]}><slot /></div>

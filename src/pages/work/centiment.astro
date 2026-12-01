@@ -68,12 +68,12 @@ const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysO
           </ul>
         </div>
 
-        <!-- Company grid. Mobile: 2 columns (Company ×2 / Positioning, Based in / Industry, Model / Role, Duration; Matías 2026-12-01).
+        <!-- Company grid. Mobile: 1 column (Company, Positioning, Based in, Industry, Model, Role, Duration; Matías 2026-12-01).
              Tablet: 3 columns (Company ×2, Role / Positioning ×2, Duration / Based in, Industry, Model).
              Tablet L & Desktop: 4 × 2 (Company, Based in, Positioning ×2 / Role, Duration, Industry, Model; Matías 2026-12-01).
              `order` gives the order of each breakpoint. Gap 12 both ways. -->
-        <div class="grid grid-cols-2 gap-gap tablet:grid-cols-3 tablet-l:grid-cols-4">
-          <FactCard label="Company" value={cs.facts.company.value} after={cs.facts.company.note} media={[{ logo: 'centiment' }]} class="order-1 col-span-2 tablet-l:col-span-1" />
+        <div class="grid grid-cols-1 gap-gap tablet:grid-cols-3 tablet-l:grid-cols-4">
+          <FactCard label="Company" value={cs.facts.company.value} after={cs.facts.company.note} media={[{ logo: 'centiment' }]} class="order-1 tablet:col-span-2 tablet-l:col-span-1" />
           <FactCard label="Based in" value={cs.facts.basedIn.value} media={[{ flag: cs.facts.basedIn.flag }]} class="order-3 tablet:order-5 tablet-l:order-2" />
           <FactCard value={cs.facts.positioning} media={[{ logo: 'qualtrics', alt: 'Qualtrics' }, { logo: 'typeform', alt: 'Typeform' }]} class="order-2 justify-end tablet:order-3 tablet:col-span-2" />
           <FactCard label="Role" value={cs.facts.role} class="order-6 tablet:order-2 tablet-l:order-4" />

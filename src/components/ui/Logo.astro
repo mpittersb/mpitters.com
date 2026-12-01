@@ -1,0 +1,18 @@
+---
+/**
+ * Logo "m_" (Figma: page "Favicon", component 473:459): the same drawing as public/favicon.svg, used as is.
+ * Outlined JetBrains Mono Medium. The viewBox is cropped to the drawing (no empty space above the "m"), so the
+ * bottom edge is the baseline and the height is the full height of the mark.
+ * Colour = currentColor: the parent sets it (Nav and Footer: text-icon-accent). Decorative next to the name, so aria-hidden.
+ * Size comes from the caller's `class` (h-… with w-auto).
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class:list={['shrink-0', className]} viewBox="0 21.27 128 85.468" fill="currentColor" aria-hidden="true" focusable="false">
+  <path d="M0 106.738V22.7962H13.7359V33.4797H16.7883L14.499 36.6847C14.499 32.0043 15.7708 28.2906 18.3145 25.5434C20.8582 22.6945 24.2667 21.27 28.5401 21.27C33.1187 21.27 36.629 23.0506 39.0709 26.6117C41.6146 30.1729 42.8864 35.0568 42.8864 41.2633L39.2235 33.4797H45.0231L42.5812 36.6847C42.5812 32.0043 43.853 28.2906 46.3967 25.5434C49.0421 22.6945 52.5524 21.27 56.9276 21.27C62.1167 21.27 66.1865 23.2541 69.1372 27.2222C72.0879 31.0886 73.5632 36.2777 73.5632 42.7895V106.738H58.9116V43.2474C58.9116 40.0932 58.1994 37.6513 56.7749 35.9216C55.4522 34.1919 53.519 33.3271 50.9753 33.3271C48.4317 33.3271 46.4476 34.1919 45.0231 35.9216C43.7004 37.5496 43.0391 39.9406 43.0391 43.0948V106.738H30.6768V43.2474C30.6768 39.9915 29.9646 37.5496 28.5401 35.9216C27.1156 34.1919 25.0807 33.3271 22.4353 33.3271C19.8916 33.3271 17.9584 34.1919 16.6357 35.9216C15.4147 37.5496 14.8042 39.9406 14.8042 43.0948V106.738H0Z"></path>
+  <rect x="82.3909" y="93.0629" width="45.6092" height="13.6748" rx="3.41871"></rect>
+</svg>

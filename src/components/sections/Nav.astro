@@ -3,6 +3,7 @@
  *  Padding: same top and bottom (16 Mobile, 20 from Tablet). The Nav makes the space above the first box: the page is
  *  Nav → content → Footer, and only Nav and Footer add vertical space, with padding (Matías, 2026-12-01). */
 import Section from '../layout/Section.astro';
+import Logo from '../ui/Logo.astro';
 import { site } from '../../lib/site';
 ---
 
@@ -11,7 +12,10 @@ import { site } from '../../lib/site';
     <!-- Mobile and Tablet: name on one line, role below. Tablet L up: one line, name on the left and role pushed to the right edge
          (Matías, 2026-12-01). -->
     <a href="/" class="type-meta flex w-full flex-col text-text-primary tablet-l:flex-row tablet-l:justify-between tablet-l:gap-16">
-      <span class="whitespace-nowrap">{site.name}</span>
+      <!-- Logo left of the name: height 10 (1.25 × the cap height of type-meta), vertically centred with the name (shorter than the line, so the line height does not change); accent colour like the favicon; gap 8 (Matías, 2026-12-01). -->
+      <span class="flex items-center gap-8 whitespace-nowrap">
+        <Logo class="h-10 w-auto text-icon-accent" />{site.name}
+      </span>
       <!-- Each discipline stays whole: if the line does not fit it only breaks after a " · ". -->
       <span class="text-text-accent tablet-l:text-right">
         {site.role.split(' · ').map((part, i, all) => (
