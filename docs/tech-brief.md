@@ -199,7 +199,7 @@ Muestra los tokens (color, tipografía, radios y espaciado por breakpoint) y cad
 
 1. Dominio definitivo y su configuración en Vercel.
 2. Envío del formulario: Resend (decidido 2026-12-01, `src/pages/api/contact.ts`). De `web@mpitters.com` a `me@mpitters.com`. Falta en Vercel: `RESEND_API_KEY`.
-3. SEO: metadatos, imagen OG y `sitemap.xml`.
+3. SEO: metadatos e imagen OG hechos (2026-12-01; Figma página "OG images", PNG en `public/og/`). Falta `sitemap.xml`.
 4. Favicon.
 5. Página 404: no está diseñada.
 6. Analítica: sí o no, y cuál.
