@@ -31,7 +31,7 @@ const { value, flags, more, class: className, style } = Astro.props;
   <div class="flex h-36 items-center">
     {flags.map((code) => <Flag code={code} size={28} ring class="-mr-8" />)}
     <span
-      class="type-label flex size-28 items-center justify-center rounded-pill bg-bg-surface text-text-subtle outline-[length:--spacing(2)] outline-solid outline-border-on-surface"
+      class="type-label flex size-28 items-center justify-center rounded-pill bg-bg-surface text-text-subtle outline-[--spacing(2)] outline-solid outline-border-on-surface"
     >
       +{more}
     </span>

@@ -26,11 +26,11 @@ const selected = 7;
         <div class="flex w-full flex-col items-start gap-[--spacing(13.6)]">
           <div class="flex min-h-[--spacing(20.4)] items-center gap-[--spacing(3.4)] px-[--spacing(5.1)] text-[rgb(32_31_36/0.64)]">
             <svg class="size-[--spacing(13.6)]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" /></svg>
-            <span class="font-sans text-[length:--spacing(11.05)] leading-[--spacing(17)] font-[500]">Prev</span>
+            <span class="font-sans text-[--spacing(11.05)] leading-17 font-[500]">Prev</span>
           </div>
           <div class="flex w-full flex-col">
-            <p class="text-(--art-showcase-neutral-900) font-sans text-[length:--spacing(15.5)] leading-[--spacing(20.5)]">How likely are you to recommend us to a friend?</p>
-            <p class="text-[rgb(32_31_36/0.64)] font-sans text-[length:--spacing(11)] leading-[--spacing(15.5)]">0 = Not at all likely · 10 = Extremely likely</p>
+            <p class="text-(--art-showcase-neutral-900) font-sans text-[--spacing(15.5)] leading-20.5">How likely are you to recommend us to a friend?</p>
+            <p class="text-[rgb(32_31_36/0.64)] font-sans text-[--spacing(11)] leading-15.5">0 = Not at all likely · 10 = Extremely likely</p>
           </div>
         </div>
 
@@ -44,7 +44,7 @@ const selected = 7;
                 <div
                   class:list={[
                     'relative -mr-[--spacing(1.7)] flex h-[--spacing(54.4)] min-w-0 flex-1 items-center justify-center last:mr-0',
-                    'font-sans text-[length:--spacing(19.55)] leading-[--spacing(23.8)]',
+                    'font-sans text-[--spacing(19.55)] leading-[--spacing(23.8)]',
                     n === 0 && 'rounded-l-[--spacing(5.1)]',
                     n === 10 && 'rounded-r-[--spacing(5.1)]',
                     n === selected
@@ -57,7 +57,7 @@ const selected = 7;
               ))
             }
           </div>
-          <div class:list={['flex w-full justify-between gap-[--spacing(8.5)] text-[rgb(32_31_36/0.64)]', 'font-sans text-[length:--spacing(11)] leading-[--spacing(15.5)]']}>
+          <div class:list={['flex w-full justify-between gap-8.5 text-[rgb(32_31_36/0.64)]', 'font-sans text-[--spacing(11)] leading-15.5']}>
             <span>Not at all likely</span>
             <span>Neutral</span>
             <span>Extremely likely</span>
@@ -66,21 +66,21 @@ const selected = 7;
 
           <!-- Follow-up question -->
           <div class="flex w-full flex-col items-start gap-[--spacing(13.6)]">
-            <p class="w-full text-[#4651e0] font-sans text-[length:--spacing(13.5)] leading-[--spacing(20.5)]">What is the primary reason for the score you gave?</p>
+            <p class="w-full text-[#4651e0] font-sans text-[--spacing(13.5)] leading-20.5">What is the primary reason for the score you gave?</p>
             <div class="h-[--spacing(163.2)] w-full max-w-544 rounded-[--spacing(5.1)] bg-[#e9eaf6] shadow-[inset_0_0_0_calc(var(--u)*1.7)_rgb(78_90_249/0.32)]"></div>
           </div>
         </div>
       </div>
 
       <!-- Actions -->
-      <div class="flex min-h-34 items-center rounded-[--spacing(3.4)] bg-[#4e5af9] px-[--spacing(13.6)] py-[--spacing(3.4)] font-sans text-[length:--spacing(13.6)] leading-[--spacing(20.4)] font-[500] text-text-on-accent">
+      <div class="flex min-h-34 items-center rounded-[--spacing(3.4)] bg-[#4e5af9] px-[--spacing(13.6)] py-[--spacing(3.4)] font-sans text-[--spacing(13.6)] leading-[--spacing(20.4)] font-[500] text-text-on-accent">
         Next
       </div>
     </div>
 
     <!-- Embed header -->
     <div class="absolute inset-x-0 top-0 flex flex-col items-end">
-      <div class="flex h-[--spacing(40.8)] w-full items-start gap-17 border-b-[length:--spacing(0.85)] border-[rgb(78_90_249/0.16)] bg-[#f6f6f6] py-[--spacing(6.8)] pr-[--spacing(6.8)] pl-[--spacing(10.2)]">
+      <div class="flex h-[--spacing(40.8)] w-full items-start gap-17 border-b-[--spacing(0.85)] border-[rgb(78_90_249/0.16)] bg-[#f6f6f6] py-[--spacing(6.8)] pr-[--spacing(6.8)] pl-[--spacing(10.2)]">
         <div class="flex h-full min-w-0 flex-1 items-center gap-[--spacing(27.2)]">
           <div class="flex min-w-0 flex-1 items-center p-[--spacing(1.7)]">
             <!-- Centiment logo -->
@@ -91,17 +91,17 @@ const selected = 7;
               <path fill="var(--art-showcase-blue-200)" d="M15.0651 3.09388C16.0912 4.36094 16.7318 5.89618 16.9107 7.51694H13.2598C13.1379 6.85306 12.8745 6.22321 12.4874 5.67026L15.0651 3.09388Z" />
             </svg>
           </div>
-          <p class="font-sans text-[length:--spacing(11.05)] leading-[--spacing(17)] whitespace-nowrap text-[rgb(32_31_36/0.64)]">Grocery habits 2025</p>
+          <p class="font-sans text-[--spacing(11.05)] leading-17 whitespace-nowrap text-[rgb(32_31_36/0.64)]">Grocery habits 2025</p>
         </div>
         <!-- Language switcher -->
-        <div class="relative flex w-[--spacing(42.5)] items-center py-[--spacing(5.1)] pr-[--spacing(20.4)] pl-[--spacing(6.8)] text-[#4651e0]">
-          <span class="font-sans text-[length:--spacing(11.05)] leading-[--spacing(17)]">EN</span>
-          <svg class="absolute top-[--spacing(8.5)] right-[--spacing(6.15)] size-[--spacing(10.2)]" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" /></svg>
+        <div class="relative flex w-42.5 items-center py-[--spacing(5.1)] pr-[--spacing(20.4)] pl-[--spacing(6.8)] text-[#4651e0]">
+          <span class="font-sans text-[--spacing(11.05)] leading-17">EN</span>
+          <svg class="absolute top-8.5 right-[--spacing(6.15)] size-[--spacing(10.2)]" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" /></svg>
         </div>
       </div>
       <!-- Question arrows -->
       <div class="pt-[--spacing(6.8)] pr-[--spacing(6.8)]">
-        <div class="flex flex-col rounded-full border-[length:--spacing(0.85)] border-[rgb(78_90_249/0.16)] bg-[#f6f6f6] p-[--spacing(1.7)] text-[#4e5af9]">
+        <div class="flex flex-col rounded-full border-[--spacing(0.85)] border-[rgb(78_90_249/0.16)] bg-[#f6f6f6] p-[--spacing(1.7)] text-[#4e5af9]">
           <span class="p-[--spacing(3.4)]"><svg class="block size-[--spacing(20.4)]" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" /></svg></span>
           <span class="p-[--spacing(3.4)]"><svg class="block size-[--spacing(20.4)]" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z" /></svg></span>
         </div>
@@ -114,7 +114,7 @@ const selected = 7;
     </div>
 
     <!-- Brand link -->
-    <div class="absolute bottom-[--spacing(6.45)] left-[--spacing(6.8)] flex items-center gap-[--spacing(3.4)] rounded-[--spacing(3.4)] border-[length:--spacing(0.85)] border-[rgb(32_31_36/0.16)] bg-[#f6f6f6] py-[--spacing(3.4)] pr-[--spacing(5.1)] pl-[--spacing(3.4)]">
+    <div class="absolute bottom-[--spacing(6.45)] left-[--spacing(6.8)] flex items-center gap-[--spacing(3.4)] rounded-[--spacing(3.4)] border-[--spacing(0.85)] border-[rgb(32_31_36/0.16)] bg-[#f6f6f6] py-[--spacing(3.4)] pr-[--spacing(5.1)] pl-[--spacing(3.4)]">
       <span class="p-[--spacing(1.7)]">
         <svg class="block size-17" viewBox="0 0 17 17" fill="var(--art-showcase-neutral-900)">
           <path d="M7.50889 3.65178C6.39479 3.86937 5.39125 4.46833 4.67076 5.34572C3.95027 6.22311 3.55781 7.32412 3.56086 8.45953C3.56191 9.68716 4.01981 10.8704 4.84534 11.7789C5.67087 12.6873 6.80493 13.2558 8.0266 13.3737C9.24826 13.4916 10.4701 13.1504 11.454 12.4165C12.4379 11.6827 13.1135 10.6088 13.3491 9.40396H17C16.8246 11 16.2024 12.5141 15.2048 13.772C14.2072 15.0299 12.8748 15.9806 11.3609 16.5146C9.84706 17.0486 8.21326 17.1442 6.64745 16.7905C5.08164 16.4368 3.64746 15.6481 2.50996 14.5152C1.37246 13.3823 0.57785 11.9512 0.217542 10.3865C-0.142765 8.82185 -0.0541337 7.18724 0.473263 5.67075C1.00066 4.15426 1.94541 2.8175 3.19875 1.8143C4.45209 0.8111 5.96312 0.182216 7.55799 0L7.50889 3.65178Z" />
@@ -122,7 +122,7 @@ const selected = 7;
           <path d="M15.0651 3.09388C16.0912 4.36094 16.7318 5.89618 16.9107 7.51694H13.2598C13.1379 6.85306 12.8745 6.22321 12.4874 5.67026L15.0651 3.09388Z" />
         </svg>
       </span>
-      <span class="font-sans text-[length:--spacing(9.35)] leading-[--spacing(13.6)] whitespace-nowrap text-(--art-showcase-neutral-900)">Powered by Centiment</span>
+      <span class="font-sans text-[--spacing(9.35)] leading-[--spacing(13.6)] whitespace-nowrap text-(--art-showcase-neutral-900)">Powered by Centiment</span>
     </div>
   </div>
 </BrowserFrame>

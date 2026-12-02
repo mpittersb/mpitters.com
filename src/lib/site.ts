@@ -3,7 +3,6 @@ import type { FlagCode } from './assets';
 /** Site-wide content that is not part of a case study. */
 export const site = {
   name: 'Matías Pitters',
-  role: 'Design systems · Product designer · Design engineer',
   domain: 'mpitters.com',
   // PENDIENTE (brief §5): LinkedIn URL.
   linkedin: 'https://www.linkedin.com/in/',
