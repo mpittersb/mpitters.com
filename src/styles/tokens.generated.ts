@@ -180,13 +180,13 @@ export const tokens = {
         "Desktop": 60,
         "Tablet L": 50,
         "Tablet": 50,
-        "Mobile": 42
+        "Mobile": 50
       },
       "lineHeight": {
         "Desktop": 60.7,
         "Tablet L": 50.6,
         "Tablet": 50.6,
-        "Mobile": 42.5
+        "Mobile": 50.6
       },
       "letterSpacing": -1.88,
       "italicLetterSpacing": -1.34
@@ -198,13 +198,13 @@ export const tokens = {
         "Desktop": 50,
         "Tablet L": 42,
         "Tablet": 42,
-        "Mobile": 35
+        "Mobile": 42
       },
       "lineHeight": {
         "Desktop": 51.3,
         "Tablet L": 43.1,
         "Tablet": 43.1,
-        "Mobile": 35.9
+        "Mobile": 43.1
       },
       "letterSpacing": -1.69,
       "italicLetterSpacing": -1.21
@@ -216,13 +216,13 @@ export const tokens = {
         "Desktop": 42,
         "Tablet L": 35,
         "Tablet": 35,
-        "Mobile": 29
+        "Mobile": 35
       },
       "lineHeight": {
         "Desktop": 42.7,
         "Tablet L": 35.6,
         "Tablet": 35.6,
-        "Mobile": 29.5
+        "Mobile": 35.6
       },
       "letterSpacing": -1.5,
       "italicLetterSpacing": -1.07
@@ -252,13 +252,13 @@ export const tokens = {
         "Desktop": 29,
         "Tablet L": 24,
         "Tablet": 24,
-        "Mobile": 20
+        "Mobile": 24
       },
       "lineHeight": {
         "Desktop": 37.7,
         "Tablet L": 31.2,
         "Tablet": 31.2,
-        "Mobile": 26
+        "Mobile": 31.2
       },
       "letterSpacing": -0.94,
       "italicLetterSpacing": -0.67
@@ -333,13 +333,13 @@ export const tokens = {
         "Desktop": 17,
         "Tablet L": 17,
         "Tablet": 17,
-        "Mobile": 14
+        "Mobile": 17
       },
       "lineHeight": {
         "Desktop": 27.5,
         "Tablet L": 27.5,
         "Tablet": 27.5,
-        "Mobile": 22.7
+        "Mobile": 27.5
       },
       "letterSpacing": -0.13
     },
@@ -491,13 +491,13 @@ export const tokens = {
         "Desktop": 11,
         "Tablet L": 11,
         "Tablet": 11,
-        "Mobile": 9
+        "Mobile": 11
       },
       "lineHeight": {
         "Desktop": 11.6,
         "Tablet L": 11.6,
         "Tablet": 11.6,
-        "Mobile": 9.5
+        "Mobile": 11.6
       },
       "letterSpacing": 0.72,
       "uppercase": true
@@ -515,7 +515,7 @@ export const tokens = {
         "Desktop": 11.6,
         "Tablet L": 11.6,
         "Tablet": 11.6,
-        "Mobile": 14
+        "Mobile": 11.6
       },
       "letterSpacing": 0.72,
       "uppercase": true
