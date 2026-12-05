@@ -109,8 +109,8 @@ const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysO
 
     <!-- Colour tokens + Label component: stacked up to Tablet, side by side from Tablet L. -->
     <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-2">
-      <ArtPanel alt="Colour tokens: primitive, semantic and component tiers." label="Color tokens" surface="gray" height="h-295 tablet:h-402" artClass="self-start mt-64" scale={{ mobile: 1, tablet: 1.4 }} fade><ColourTokens /></ArtPanel>
-      <ArtPanel alt="Label component: icon, text and icon + text variants in six tones." label="Label component" surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><ChipComponent /></ArtPanel>
+      <ArtPanel alt="Colour tokens: primitive, semantic and component tiers." label="Color tokens" surface="gray" half="end" height="h-295 tablet:h-402" artClass="self-start mt-64" scale={{ mobile: 1, tablet: 1.4 }} fade><ColourTokens /></ArtPanel>
+      <ArtPanel alt="Label component: icon, text and icon + text variants in six tones." label="Label component" surface="gray" half="start" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><ChipComponent /></ArtPanel>
     </div>
 
     <Box>
@@ -147,10 +147,12 @@ const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysO
   <!-- Collaboration -->
   <Section aria-label="Collaboration" class="flex flex-col gap-gap">
     <Box><Container1920><SectionHeader {...cs.collaboration.header} /></Container1920></Box>
-    <!-- Before / After: 2fr / 3fr from Tablet L, stacked below. -->
-    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-[2fr_3fr]">
-      <ArtPanel alt={cs.collaboration.before.alt} label={cs.collaboration.before.label} surface="gray" height="h-295 tablet:h-268 tablet-l:h-402" artClass="pb-32 tablet:pb-20" scale={{ mobile: 1, desktop: 1.2 }}><CollabBefore /></ArtPanel>
-      <ArtPanel alt={cs.collaboration.after.alt} label={cs.collaboration.after.label} surface="gray" height="h-295 tablet:h-402" artClass="max-tablet:pb-32" scale={{ mobile: 0.9, tablet: 1, desktop: 1.2 }}><CollabAfter /></ArtPanel>
+    <!-- Before / After: 2fr / 3fr from Tablet L, stacked below. Once the row is wider than container-max the two boxes
+         grow by the same amount (only the outer boxes grow), so the split stays on the content: Before = 2/5 of
+         (container-max − gap) + half of the extra width. -->
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-[calc((min(100%,var(--layout-size-container-max))-var(--layout-space-gap))*0.4+max(100%-var(--layout-size-container-max),0%)/2)_minmax(0,1fr)]">
+      <ArtPanel alt={cs.collaboration.before.alt} label={cs.collaboration.before.label} surface="gray" half="end" share={2 / 5} height="h-295 tablet:h-268 tablet-l:h-402" artClass="pb-32 tablet:pb-20" scale={{ mobile: 1, desktop: 1.2 }}><CollabBefore /></ArtPanel>
+      <ArtPanel alt={cs.collaboration.after.alt} label={cs.collaboration.after.label} surface="gray" half="start" share={3 / 5} height="h-295 tablet:h-402" artClass="max-tablet:pb-32" scale={{ mobile: 0.9, tablet: 1, desktop: 1.2 }}><CollabAfter /></ArtPanel>
     </div>
   </Section>
   <WindowCard alt="Collaborative dashboard: surveys grouped by workspace." label="Collaborative dashboard"><WindowDashboard /></WindowCard>

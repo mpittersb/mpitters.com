@@ -103,6 +103,14 @@ theme.push(
     if (!tw) errors.push(`No Tailwind breakpoint name for mode "${mode}"`);
     return `  --breakpoint-${tw}: ${w}px;`;
   }),
+  // `wide:` = viewport where the content stops growing (size/container-max + 2 × space/page-margin of the widest mode).
+  // From here only the boxes grow; corner Block labels leave the box corner and stay on the content edge (brief §13.5.3).
+  (() => {
+    const [lastMode] = modes[modes.length - 1];
+    const lt = tokens.layout.tokens;
+    const w = forMode(lt['size/container-max'], lastMode, 'size/container-max') + 2 * forMode(lt['space/page-margin'], lastMode, 'space/page-margin');
+    return `  --breakpoint-wide: ${w}px;`;
+  })(),
   '',
   '  --color-transparent: transparent;',
   '  --color-current: currentColor;',

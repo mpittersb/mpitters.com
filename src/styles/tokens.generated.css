@@ -352,6 +352,7 @@
   --breakpoint-tablet: 512px;
   --breakpoint-tablet-l: 768px;
   --breakpoint-desktop: 960px;
+  --breakpoint-wide: 1291px;
 
   --color-transparent: transparent;
   --color-current: currentColor;

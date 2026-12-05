@@ -6,7 +6,8 @@
  * - Mobile: card 429 tall. Tablet & Tablet L: card 670 tall.
  * - Desktop: card hugs the window with 112 above and below. The window sits in size/window-slot
  *   (= 1104 + 2 × window-inset): wider than the slot it is centred, narrower it stays anchored at window-inset.
- * Bottom-left Block label.
+ * Bottom-left Block label: on the card corner while the content grows; from `wide:` (content stops growing) it leaves the
+ *   corner and stays on the left edge of size/container-max, centred, as an inset label (brief §13.5.3).
  * `scale`: window scale per breakpoint, relative to its native 1104 width (ArtScale, art README rule 10).
  *   Default for every UI window: 0.75 on Mobile (828 wide, anchored left at window-inset, cropped right and bottom), 1 from Tablet (Matías 2026-12-01).
  */
@@ -26,12 +27,19 @@ const { alt, label, scale = { mobile: 0.75, tablet: 1 } } = Astro.props;
 
 <Section aria-label={label}>
   <div
-    class="relative h-429 overflow-hidden rounded-box rounded-bl-none bg-bg-surface pt-window-inset tablet:h-670 desktop:h-auto desktop:py-112"
+    class="relative h-429 overflow-hidden rounded-box rounded-bl-none bg-bg-surface wide:rounded-bl-box pt-window-inset tablet:h-670 desktop:h-auto desktop:py-112"
   >
     <div class="w-full pl-window-inset desktop:mx-auto desktop:max-w-(--layout-size-window-slot)">
       <div role="img" aria-label={alt} class="w-max max-w-none"><ArtScale scale={scale}><div class="w-1104"><slot /></div></ArtScale></div>
     </div>
-    <BlockLabel edge="bottom" align="start" surface="page" label={label} class="absolute bottom-0 left-0" />
+    <BlockLabel
+      edge="bottom"
+      align="start"
+      alignWide="inset"
+      surface="page"
+      label={label}
+      class="absolute bottom-0 left-0 wide:left-[calc((100%-var(--layout-size-container-max))/2)]"
+    />
   </div>
 </Section>
 
