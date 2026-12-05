@@ -11,6 +11,15 @@
  *
  * surface="raised" → white inner card (inside a grey box); surface="gray" → grey card on the page.
  * Bottom fade (Colour tokens): 38 tall on Mobile, 45 from Tablet up (Figma Centiment v3).
+ *
+ * half: panel in a 2-up row (Tablet L up), same behaviour as the Home work cards (Container1920 `half`):
+ * once the panel is wider than size/container-max-half the panel keeps growing but the art area stops at that width
+ * and hugs the centre of the row. half="end" → left panel (art area on its right side); half="start" → right panel.
+ * Block label (bottom-left): on the panel corner while the content grows. From `wide:` (content stops growing) the label
+ * of a left panel (half="end") leaves the corner and stays on the content edge as an inset label (brief §13.5.3);
+ * the label of a right panel already sits on the content edge (the centre of the row).
+ * share: for rows that are not 50/50 (Before / After, 2fr / 3fr), the panel's share of the row, e.g. 2/5. The art area
+ * then caps at share × (container-max − gap), derived from the Layout tokens. Default: container-max-half.
  */
 import BlockLabel from '../ui/BlockLabel.astro';
 import ArtScale, { type ArtScaleValue } from '../art/ArtScale.astro';
@@ -32,10 +41,12 @@ interface Props {
   fade?: boolean;
   /** Scale of the art per breakpoint, relative to its native size (see ArtScale). */
   scale?: ArtScaleValue;
+  /** 2-up row: art area capped at container-max-half, hugging the centre ('end' = left panel, 'start' = right panel). */
+  half?: 'start' | 'end';
   class?: string;
 }
 
-const { alt, label, surface = 'raised', height = 'h-201 desktop:h-268', artClass, align = 'center', fade = false, scale, class: className } = Astro.props;
+const { alt, label, surface = 'raised', height = 'h-201 desktop:h-268', artClass, align = 'center', fade = false, scale, half, share, class: className } = Astro.props;
 
 /* Full class strings so Tailwind sees them. A breakpoint left out keeps the value below it. */
 const justify = {
@@ -55,15 +66,27 @@ const alignClasses = [
 
 <div
   class:list={[
-    'relative flex min-w-0 items-center overflow-hidden',
-    alignClasses,
+    'relative flex min-w-0 overflow-hidden',
     surface === 'raised' ? 'rounded-inner bg-bg-surface-raised' : 'rounded-box bg-bg-surface',
     label && 'rounded-bl-none',
+    label && half === 'end' && 'wide:rounded-bl-box',
     height,
     className,
   ]}
+  style={half && (share ? `--art-max:calc((var(--layout-size-container-max) - var(--layout-space-gap)) * ${share})` : '--art-max:var(--layout-size-container-max-half)')}
 >
-  <div role="img" aria-label={alt} class:list={['max-w-none shrink-0', artClass]}><ArtScale scale={scale}><slot /></ArtScale></div>
+  <!-- Art area: the whole panel, or capped and hugging the centre of a 2-up row (half). -->
+  <div
+    class:list={[
+      'flex min-w-0 flex-1 items-center',
+      alignClasses,
+      half && 'tablet-l:max-w-(--art-max)',
+      half === 'end' && 'ms-auto',
+      half === 'start' && 'me-auto',
+    ]}
+  >
+    <div role="img" aria-label={alt} class:list={['max-w-none shrink-0', artClass]}><ArtScale scale={scale}><slot /></ArtScale></div>
+  </div>
   {
     fade && (
       <div
@@ -73,5 +96,16 @@ const alignClasses = [
       />
     )
   }
-  {label && <BlockLabel edge="bottom" align="start" surface={surface === 'raised' ? 'surface' : 'page'} label={label} class="absolute bottom-0 left-0" />}
+  {
+    label && (
+      <BlockLabel
+        edge="bottom"
+        align="start"
+        alignWide={half === 'end' ? 'inset' : undefined}
+        surface={surface === 'raised' ? 'surface' : 'page'}
+        label={label}
+        class={half === 'end' ? 'absolute bottom-0 left-0 wide:left-[calc(100%-var(--art-max))]' : 'absolute bottom-0 left-0'}
+      />
+    )
+  }
 </div>

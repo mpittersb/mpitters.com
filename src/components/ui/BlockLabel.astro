@@ -8,6 +8,9 @@
  *   edge  = which edge of the parent it hangs from: 'top' | 'bottom'
  *   align = 'start' (left corner) | 'end' (right corner) | 'inset' (on the edge, away from corners)
  *   alignTablet = alignment from Tablet up, when it differs from Mobile (e.g. hero availability tab)
+ *   alignWide = alignment from `wide:` (content stops growing). A corner label (start/end) becomes 'inset' there so it
+ *     can stay on the content edge instead of following the box corner (brief §13.5.3). The parent moves it to the
+ *     content edge and rounds the box corner again (ArtPanel, WindowCard). Not for the outline variant.
  *   insetSide = which box edge an inset label is measured from: 'left' | 'right' (required when inset is used)
  *
  * Inset offset: the component places itself `--label-inset` = radius/box + radius/card in from that
@@ -27,6 +30,7 @@ interface Props {
   edge: 'top' | 'bottom';
   align: Align;
   alignTablet?: Align;
+  alignWide?: Align;
   /** Edge an inset label is measured from (it positions itself `--label-inset` in from it). */
   insetSide?: 'left' | 'right';
   surface?: Surface;
@@ -46,6 +50,7 @@ const {
   edge,
   align,
   alignTablet,
+  alignWide,
   insetSide = 'right',
   surface = 'surface',
   outline = false,
@@ -83,8 +88,14 @@ const cornerClasses = {
     bl: ['tablet:rounded-bl-none', 'tablet:rounded-bl-card'],
     br: ['tablet:rounded-br-none', 'tablet:rounded-br-card'],
   },
+  'wide:': {
+    tl: ['wide:rounded-tl-none', 'wide:rounded-tl-card'],
+    tr: ['wide:rounded-tr-none', 'wide:rounded-tr-card'],
+    bl: ['wide:rounded-bl-none', 'wide:rounded-bl-card'],
+    br: ['wide:rounded-br-none', 'wide:rounded-br-card'],
+  },
 } as const;
-const cornerClass = (prefix: '' | 'tablet:', a: Align) =>
+const cornerClass = (prefix: '' | 'tablet:' | 'wide:', a: Align) =>
   (['tl', 'tr', 'bl', 'br'] as const).map((c) => cornerClasses[prefix][c][rounded[edge][a].includes(c) ? 1 : 0]);
 
 // Concave pieces. `at` = centre of the transparent quarter circle inside the 16×16 piece.
@@ -105,9 +116,11 @@ const pieces: Piece[] =
       ];
 const visibility = (p: Piece) => {
   const base = p.showFor.includes(align);
-  if (!alignTablet) return base ? '' : 'hidden';
-  const md = p.showFor.includes(alignTablet);
-  return [base ? '' : 'hidden', md ? 'tablet:block' : 'tablet:hidden'].join(' ');
+  const out = [base ? '' : 'hidden'];
+  const md = alignTablet ? p.showFor.includes(alignTablet) : base;
+  if (alignTablet) out.push(md ? 'tablet:block' : 'tablet:hidden');
+  if (alignWide) out.push(p.showFor.includes(alignWide) ? 'wide:block' : 'wide:hidden');
+  return out.join(' ');
 };
 
 // Inset offset from the box edge. Literal class names (see cornerClasses).
@@ -132,6 +145,7 @@ const Tag = href ? 'a' : 'div';
     cornerClass('', align),
     insetClass,
     alignTablet && cornerClass('tablet:', alignTablet),
+    alignWide && cornerClass('wide:', alignWide),
     outline && 'block-label--outline',
     toneClass,
     className,
