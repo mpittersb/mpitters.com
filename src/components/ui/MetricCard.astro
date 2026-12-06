@@ -2,24 +2,40 @@
 /**
  * "Metric card" (Figma 30:2419): label + big value. Home map stats and Centiment design-system stats.
  * Laid out by MetricGrid. Mobile: full width (1 column). Keeps the Figma minimum width 181 from Tablet.
+ * labelTone="brand-webflow" → eyebrow in text/brand-webflow (Awards box of the Home Webflow card, Figma 560:8747).
+ * contentAlign="bottom" → when the card is taller than its content, the label stays on top and the value / slot
+ *   go to the bottom (default "top": everything stacks from the top).
  */
 interface Props {
   label: string;
   value?: string;
+  labelTone?: 'accent' | 'brand-webflow';
+  contentAlign?: 'top' | 'bottom';
   class?: string;
 }
 
-const { label, value, class: className } = Astro.props;
+const { label, value, labelTone = 'accent', contentAlign = 'top', class: className } = Astro.props;
 ---
 
 <div
   class:list={[
     'flex min-h-88 flex-1 flex-col items-start gap-gap overflow-hidden rounded-inner bg-bg-surface-raised px-20 py-16',
     'tablet:min-w-181',
+    contentAlign === 'bottom' && 'justify-end',
     className,
   ]}
 >
-  {label && <p class="type-eyebrow w-full text-text-accent">{label}</p>}
+  {label && (
+    <p
+      class:list={[
+        'type-eyebrow w-full',
+        labelTone === 'accent' ? 'text-text-accent' : 'text-text-brand-webflow',
+        contentAlign === 'bottom' && 'mb-auto',
+      ]}
+    >
+      {label}
+    </p>
+  )}
   {value && <p class="type-display-md w-full text-text-primary">{value}</p>}
   <slot />
 </div>

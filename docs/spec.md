@@ -60,6 +60,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `SectionHeader` | Section header 264:4230 / 264:4235 | — |
 | `HeroHeader` | Hero 352:6334 (Text) · Centiment intro 368:14398 | Eyebrow + H1 + subtítulo. Espacios por breakpoint en el componente (D15): eyebrow → H1 20 · 16 · 16 · 12, H1 → subtítulo 16 · 16 · 16 · 12. `size` lg/xl, `tone` subtle/tertiary (**PENDIENTE** unificar) |
 | `ToolStack` | Stack | `muted` para los case studies futuros |
+| `TextLink` | Text link 554:722 | Eyebrow + ↗ 12; `tone` default / on-color; sin `href` = desactivado |
 
 ### 3.3 Secciones (`src/components/sections`)
 
@@ -71,6 +72,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `WorkCardUpcoming` | Work card · Social Radar / Appical | `half` solo cuando van 2 por fila |
 | `SelectedWork` | Selected work | Lee la colección `work` |
 | `MapCard` | Map card 352:7346 | Puntos del mapa como máscara SVG coloreada con tokens |
+| `WebflowCard` | Webflow 502:2088 · 566:2061 · 566:2084 · 566:2107 | Box `brand-webflow`; Awards y The System = `MetricCard`; enlaces con `TextLink` |
 | `LetsTalk` | Let's talk 352:5527 | Estados en `data-state` (`src/scripts/lets-talk.ts`) |
 | `Footer` | Footer 251:3965 | En fila desde Tablet L; apilado y centrado en Tablet y Mobile |
 
