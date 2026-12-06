@@ -43,6 +43,8 @@ interface Props {
   scale?: ArtScaleValue;
   /** 2-up row: art area capped at container-max-half, hugging the centre ('end' = left panel, 'start' = right panel). */
   half?: 'start' | 'end';
+  /** Rows that are not 50/50: the panel's share of the row (e.g. 2 / 5); caps the art area at share × (container-max − gap). */
+  share?: number;
   class?: string;
 }
 

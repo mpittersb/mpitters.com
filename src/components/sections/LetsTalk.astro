@@ -55,21 +55,11 @@ const successHtml =
   <Box class="max-tablet:pb-180">
     <Container1920 class="relative flex gap-gap">
       <!-- Visual (Tablet up, max 232): photo + pills, slides out to the left when the form reaches its minimum (268).
-           The "Let's talk" pill sticks out 37 to the left of this column (−13 −38 +14); the form absorbs the margin.
            Tablet / Tablet L: ml-17 → pill 12 from the viewport edge (column starts at 32).
            Desktop: ml-37 → pill's left edge lines up with the content edge of the cards above. -->
       <div class="relative tablet:ml-17 desktop:ml-37 hidden max-w-232 flex-1 self-stretch tablet:block">
         <!-- Figma "Push top": if the box is taller than the photo, the photo sticks to the bottom;
-             otherwise it starts at the top and is cut at the bottom (brief §13.4).
-             "Let's talk" goes under the person (Figma: "Pill layer" below "Photo clip"). -->
-        <!-- Clipped vertically like the photo layer (the pill still sticks out on the left): otherwise the 364
-             photo frame overflows the box and adds empty scroll below the footer. -->
-        <div class="absolute -top-26 right-0 -bottom-13 -left-13 flex flex-col items-end overflow-y-clip pr-12">
-          <div class="min-h-px flex-1"></div>
-          <div class="relative h-364 w-219 shrink-0">
-            <InfoPill icon="chat" eyebrow="Contact" value="Let's talk" class="absolute top-42 -left-38" />
-          </div>
-        </div>
+             otherwise it starts at the top and is cut at the bottom (brief §13.4). -->
         <!-- Photo clip = the box's edge on the left and bottom (gap + column margin: 12 + 17 / 12 + 37), so when the
              photo slides out to the left it is cut by the box itself and its rounded corner matches the box's. -->
         <div class="pointer-events-none absolute -top-26 right-0 -bottom-gap -left-29 desktop:-left-49 flex flex-col items-end overflow-hidden rounded-bl-box pr-12">
@@ -138,10 +128,7 @@ const successHtml =
 
     <!-- Mobile: photo row at the bottom (235 tall), cut on the left at 390 then centred (brief §13.4) -->
     <div class="absolute inset-x-0 bottom-0 h-235 tablet:hidden">
-      <!-- "Let's talk" under the person, LinkedIn over it. -->
-      <div class="lets-talk-photo absolute bottom-0 h-234 w-219">
-        <InfoPill icon="chat" eyebrow="Contact" value="Let's talk." class="absolute top-117 left-184" />
-      </div>
+      <!-- LinkedIn pill over the person. -->
       <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-b-box">
         <Image src={photo} alt={site.name} widths={[219, 438]} sizes="219px" class="lets-talk-photo absolute bottom-0 h-234 w-219 max-w-none object-cover object-top" />
       </div>
