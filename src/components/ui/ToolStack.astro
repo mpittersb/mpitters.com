@@ -5,6 +5,8 @@
  * ring in border/on-surface, same pattern as the RemotePill flags (Matías, 2026-12-01).
  * muted → grey logos (bg icon/default) for upcoming case studies.
  * Shows at most MAX_TOOLS logos (Matías, 2026-12-01); the rest are added to "+N".
+ * all → shows every logo, no cap (Footer "Built with", Matías 2026-12-05).
+ * size sm → 20 with the logo at 12, no overlap and no ring, gap 4 (Footer, Matías 2026-12-05: smaller than the cards).
  */
 import { logos } from '../../lib/assets';
 
@@ -19,31 +21,36 @@ interface Props {
   tools: Tool[];
   more?: number;
   muted?: boolean;
+  /** Show every logo instead of capping at MAX_TOOLS. */
+  all?: boolean;
+  size?: 'md' | 'sm';
   class?: string;
 }
 
 const MAX_TOOLS = 3;
 
-const { tools, more = 0, muted = false, class: className } = Astro.props;
-const visible = tools.slice(0, MAX_TOOLS);
+const { tools, more = 0, muted = false, all = false, size = 'md', class: className } = Astro.props;
+const visible = all ? tools : tools.slice(0, MAX_TOOLS);
+const sm = size === 'sm';
+const item = ['flex items-center justify-center rounded-pill', sm ? 'size-20' : 'size-32 outline-[length:--spacing(2)] outline-solid outline-border-on-surface'];
 const extra = more + tools.length - visible.length;
 ---
 
-<ul class:list={['flex items-center -space-x-8 pl-4', className]} aria-label="Tools">
+<ul class:list={['flex items-center', sm ? 'gap-4' : '-space-x-8 pl-4', className]} aria-label="Tools">
   {
     visible.map((tool) => (
       <li
-        class:list={['flex size-32 items-center justify-center rounded-pill outline-[length:--spacing(2)] outline-solid outline-border-on-surface', muted && 'bg-icon-default']}
+        class:list={[...item, muted && 'bg-icon-default']}
         style={muted ? undefined : `background-color:${tool.bg}`}
         title={tool.name}
       >
-        <img src={logos[tool.logo]?.src} alt={tool.name} class="max-h-16 max-w-16" />
+        <img src={logos[tool.logo]?.src} alt={tool.name} class={sm ? 'max-h-12 max-w-12' : 'max-h-16 max-w-16'} />
       </li>
     ))
   }
   {
     extra > 0 ? (
-      <li class="flex size-32 items-center justify-center rounded-pill outline-[length:--spacing(2)] outline-solid outline-border-on-surface bg-bg-surface-raised type-label text-text-secondary">
+      <li class:list={[...item, 'bg-bg-surface-raised type-label text-text-secondary']}>
         +{extra}
       </li>
     ) : null
