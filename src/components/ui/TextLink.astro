@@ -1,0 +1,50 @@
+---
+/**
+ * "Text link" (Figma 554:722): Eyebrow text + arrow ↗ 12, gap space/1. Links inside metric / fact cards.
+ *
+ * - tone="default"  → text/primary, arrow icon/strong (on white / raised surfaces)
+ * - tone="on-color" → text/on-accent, arrow icon/on-accent (on coloured backgrounds)
+ * - No `href` → disabled state, same as Button: no action, text/tertiary.
+ * External links open in a new tab.
+ */
+import ArrowUpRight from '../../assets/icons/arrow-up-right-12.svg';
+
+interface Props {
+  label: string;
+  href?: string;
+  tone?: 'default' | 'on-color';
+  external?: boolean;
+  class?: string;
+}
+
+const { label, href, tone = 'default', external = false, class: className } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+  href={href}
+  aria-disabled={href ? undefined : 'true'}
+  target={href && external ? '_blank' : undefined}
+  rel={href && external ? 'noopener noreferrer' : undefined}
+  class:list={[
+    'type-eyebrow inline-flex items-center gap-4 whitespace-nowrap',
+    !href
+      ? 'cursor-default text-text-tertiary'
+      : [
+          'transition-opacity hover:opacity-85',
+          tone === 'default' && 'text-text-primary',
+          tone === 'on-color' && 'text-text-on-accent',
+        ],
+    className,
+  ]}
+>
+  <span>{label}</span>
+  <ArrowUpRight
+    aria-hidden="true"
+    class:list={[
+      'size-12 shrink-0',
+      href && tone === 'default' && 'text-icon-strong',
+      href && tone === 'on-color' && 'text-icon-on-accent',
+    ]}
+  />
+</Tag>

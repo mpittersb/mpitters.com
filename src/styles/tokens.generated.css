@@ -13,6 +13,7 @@
   --p-blue-100: #d9f0ff;
   --p-blue-500: #0099ff;
   --p-blue-700: #0070c0;
+  --p-webflow-500: #146ef5;
   --p-green-700: #2e7d32;
   --p-amber-700: #9a6700;
   --p-alpha-black-6: #1414140f;
@@ -365,6 +366,7 @@
   --color-bg-accent-subtle: var(--p-blue-100);
   --color-bg-accent: var(--p-blue-500);
   --color-bg-success: var(--p-green-700);
+  --color-bg-brand-webflow: var(--p-webflow-500);
   --color-text-primary: var(--p-neutral-950);
   --color-text-secondary: var(--p-neutral-700);
   --color-text-tertiary: var(--p-neutral-500);
@@ -374,6 +376,7 @@
   --color-text-on-accent: var(--p-neutral-0);
   --color-text-success: var(--p-green-700);
   --color-text-warning: var(--p-amber-700);
+  --color-text-brand-webflow: var(--p-webflow-500);
   --color-icon-default: var(--p-neutral-500);
   --color-icon-strong: var(--p-neutral-950);
   --color-icon-accent: var(--p-blue-500);

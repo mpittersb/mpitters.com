@@ -19,6 +19,14 @@
     color: var(--color-text-accent-display);
   }
 
+  /* Headline tone="on-color" (coloured box, e.g. Webflow card): text/on-accent, accent fragment text/primary. */
+  .headline-on-color {
+    color: var(--color-text-on-accent);
+  }
+  .headline-on-color em {
+    color: var(--color-text-primary);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-border-accent);
     outline-offset: 2px;

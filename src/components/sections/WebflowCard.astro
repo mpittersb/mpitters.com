@@ -1,0 +1,62 @@
+---
+/**
+ * Home "Webflow" (Figma Home artboards: Desktop 502:2088 · Tablet L 566:2061 · Tablet 566:2084 · Mobile 566:2107).
+ * Box bg/brand-webflow → Container 1920. Text column (logo, statement, CTA) + two boxes (Awards, The System).
+ * - Desktop: grid of 3, text in 2 columns, boxes in 1. The boxes column fills the row height: Awards hugs,
+ *   The System grows to fill the rest.
+ * - Tablet L: grid of 2, text · boxes (boxes as on Desktop).
+ * - Tablet: stacked, the two boxes in a row of 2 (same height). Awards keeps "2×" and the years at the bottom.
+ * - Mobile: everything stacked.
+ * Text column padding as the work card's (Mobile 12 · from Tablet header-padding × 28); logo → statement 20,
+ * statement → CTA 32; the statement is centred in the space left between logo and CTA.
+ * Boxes: Awards and The System are Metric cards (label → content gap space/gap; Figma had 24 on The System).
+ */
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import Headline from '../ui/Headline.astro';
+import Button from '../ui/Button.astro';
+import MetricCard from '../ui/MetricCard.astro';
+import TextLink from '../ui/TextLink.astro';
+import WebflowMark from '../../assets/logos/webflow-mark-40.svg';
+import { webflow } from '../../lib/site';
+---
+
+<Section aria-label="Webflow">
+  <Box surface="brand-webflow">
+    <Container1920 class="flex flex-col gap-gap tablet-l:grid tablet-l:grid-cols-2 desktop:grid-cols-3">
+      <!-- Text column -->
+      <div class="flex flex-col items-start gap-20 p-12 tablet:px-header-padding tablet:py-28 desktop:col-span-2">
+        <WebflowMark aria-label="Webflow" role="img" class="size-40 shrink-0 text-icon-on-accent" />
+        <div class="flex w-full flex-1 flex-col items-start gap-32">
+          <div class="flex w-full flex-1 items-center">
+            <Headline style="heading-xl" tone="on-color">
+              Trusted by Webflow to define <em class="whitespace-nowrap">The Webflow Way</em>, its official build standards.
+            </Headline>
+          </div>
+          <Button label="Watch video" href={webflow.video} external />
+        </div>
+      </div>
+
+      <!-- Boxes -->
+      <div class="flex flex-col gap-gap tablet:flex-row tablet-l:flex-col">
+        <MetricCard label="Webflow Awards finalist" labelTone="brand-webflow" contentAlign="bottom" class="tablet-l:flex-none">
+          <div class="flex flex-col gap-2 text-text-primary">
+            <p class="type-display-md">2×</p>
+            <p class="type-eyebrow">2022 · 2023</p>
+          </div>
+        </MetricCard>
+
+        <MetricCard label="Webflow framework" labelTone="brand-webflow">
+          <div class="flex flex-col gap-12">
+            <Headline as="h3" style="heading-lg">The System</Headline>
+            <ul class="flex flex-col items-start gap-8">
+              <li class="flex"><TextLink label="Read the docs" href={webflow.systemDocs} external /></li>
+              <li class="flex"><TextLink label="Clone the project" href={webflow.systemClone} external /></li>
+            </ul>
+          </div>
+        </MetricCard>
+      </div>
+    </Container1920>
+  </Box>
+</Section>

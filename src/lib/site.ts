@@ -15,6 +15,13 @@ export const site = {
   homeCountry: 'es' as FlagCode,
 };
 
+/** Home Webflow card (Figma 502:2088). */
+export const webflow = {
+  video: 'https://www.youtube.com/watch?v=aQP9wY3Rtjo&t=50s',
+  systemDocs: 'https://masterflowmaker.notion.site/The-System-documentation-03b73fcd9d2b41bc863b3501ecef97a1',
+  systemClone: 'https://webflow.com/made-in-webflow/website/the-system',
+};
+
 /** Countries worked with remotely (brief §5, "Final"). Order = list order on Tablet/Mobile. */
 export const countries: { code: FlagCode; name: string; short?: string }[] = [
   { code: 'us', name: 'United States' },
