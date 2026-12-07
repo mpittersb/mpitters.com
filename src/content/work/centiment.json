@@ -3,7 +3,7 @@
   "status": "published",
   "href": "/work/centiment",
   "headline": "Friendly as *Typeform.* Powerful as Qualtrics.",
-  "summary": "Centiment is an enterprise survey platform. Powerful as Qualtrics. Friendly as Typeform.",
+  "summary": "Centiment is a survey platform with an audience panel built in. Given its nature, it has two primary users: researchers and respondents.",
   "tools": [
     { "name": "Figma", "logo": "figma", "bg": "#1e1e1e" },
     { "name": "Linear", "logo": "linear", "bg": "#5e6ad2" },
