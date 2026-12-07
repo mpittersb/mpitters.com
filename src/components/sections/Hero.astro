@@ -5,12 +5,12 @@
  *
  * Tablet & up: the box starts at the top of the section, like every first box; the head rises up to 15 above it, into the
  * Nav's bottom padding (clip-path below). Container 1920 (pt 13, p-gap) → Content
- * (pt 40, pb 80, px header-padding): "Text" (min 302) + "Photo area" (min 330, 456 on Desktop), both fill.
+ * (pt 40, pb 80, px header-padding): "Text" (min 302, wraps balanced) + "Photo area" (min 330, 456 on Desktop), both fill.
  * The photo (384×314) is anchored 11 from the right of the photo area, top −60 (Desktop) / −81 (Tablet).
  * "Product designer" pill only on Desktop, under the person. "Pill · Remote": Desktop at 431/197 of Content;
  * Tablet in a "Pill track" (left 254, then 1/3 of the free space before the pill, 2/3 after).
- * Mobile (< 512): stacked; the photo stage reproduces Figma's "Stage wrap" (left −491, width = box + 588, min 978)
- * with the photo at 58.69 % of it and 41.31 % wide, so it grows and moves with the box width.
+ * Mobile (< 512): stacked; the photo is a fixed 362 wide, its right edge 108 past the box's,
+ * so it moves with the box width but does not scale.
  * The photo always uses the same crop: 100% of its frame width, aligned top (brief §13.3).
  */
 import { Image } from 'astro:assets';
@@ -35,10 +35,10 @@ import { site } from '../../lib/site';
     >
       <!-- Content -->
       <div class="relative flex max-tablet:flex-col max-tablet:pt-20 max-tablet:pb-240 tablet:px-header-padding tablet:pt-40 tablet:pb-80">
-        <!-- Text never wraps from Tablet up (Figma: whitespace-nowrap); when it hits its minimum the photo slides out on the right. -->
-        <div class="flex-1 max-tablet:px-content-inset tablet:min-w-302 tablet:whitespace-nowrap">
-          <HeroHeader eyebrow="Systems · Product · AI builds" subtitle="Independent & in-house." size="lg" tone="subtle">
-            15 years in design.<br />12 fully <em>remote.</em>
+        <!-- Text wraps on its own, balanced (text-balance), with a 302 minimum from Tablet up, so the photo stays in view. -->
+        <div class="flex-1 max-tablet:px-content-inset tablet:min-w-302 text-balance">
+          <HeroHeader eyebrow="AI-First product design" subtitle="Independent & in-house." size="lg" tone="subtle">
+            Product design <em>beyond</em> a clean, and intuitive UI
           </HeroHeader>
         </div>
 
@@ -65,15 +65,6 @@ import { site } from '../../lib/site';
 
       <!-- Mobile photo stage (Figma "Stage wrap" → "Photo scaler") -->
       <div class="hero-stage absolute bottom-0 tablet:hidden">
-        <!-- Figma: pill anchored at 30.84 % / 36.18 % of the photo, right edge 63 past the anchor.
-             It goes under the person (drawn before the photo, as in Figma). -->
-        <InfoPill
-          icon="pen-tool"
-          eyebrow="Product designer"
-          value={site.name}
-          class="absolute"
-          style="right:69.16%;top:36.18%"
-        />
         <div class="relative size-full overflow-hidden rounded-br-box">
           <Image src={photo} alt="" widths={[400, 800]} sizes="400px" class="absolute top-0 left-0 w-full" loading="eager" />
         </div>
@@ -124,9 +115,8 @@ import { site } from '../../lib/site';
     bottom: calc(-1 * (var(--u) * 80 + var(--layout-space-gap)));
   }
 
-  /* Mobile stage (Figma "Stage wrap" 352:6237): a stage from −491 to the box's right edge + 97
-     (width = box + 588, min 978); the photo is 41.31 % of the stage wide, starts at 58.69 % of it,
-     keeps the 404.01 × 312.35 ratio and sits on the bottom edge. */
+  /* Mobile photo: a fixed 362 wide (404.01 × 312.35 ratio), on the bottom edge, its right edge 108 past the box's
+     right edge, so it moves with the box but never scales. */
   /* Only Mobile needs the container (100cqw above). container-type creates a stacking context, which from Tablet up
      would trap the photo's z-index and let the colour tab paint over the person. */
   @media (width < 512px) {
@@ -142,9 +132,8 @@ import { site } from '../../lib/site';
     }
   }
   .hero-stage {
-    --stage: max(calc(var(--u) * 978), calc(100cqw + var(--u) * 588));
-    left: calc(var(--stage) * 0.5869 - var(--u) * 491);
-    width: calc(var(--stage) * 0.4131);
+    left: calc(100cqw - var(--u) * 254);
+    width: calc(var(--u) * 362);
     aspect-ratio: 404.01 / 312.35;
   }
 </style>
