@@ -10,7 +10,7 @@ import LetsTalk from '../../components/sections/LetsTalk.astro';
 type Preview = NonNullable<Parameters<typeof LetsTalk>[0]['preview']>;
 
 const name = 'Laura Gómez';
-const email = 'laura@studio.com';
+const email = 'laura@example.com';
 
 const states: { n: string; title: string; note: string; pending?: boolean; preview: Preview }[] = [
   { n: '1', title: 'Empty', note: 'Two blank lines, "Your best email", Send disabled.', preview: { state: 'empty' } },
@@ -34,7 +34,7 @@ const states: { n: string; title: string; note: string; pending?: boolean; previ
     n: 'M3',
     title: 'Missing · valid email',
     note: 'Click on disabled Send (or Enter) with an invalid email.',
-    preview: { state: 'typing-email', name, email: 'laura@studio', error: 'Add a valid email.' },
+    preview: { state: 'typing-email', name, email: 'laura@example', error: 'Add a valid email.' },
   },
   {
     n: 'E1',

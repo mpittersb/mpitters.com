@@ -82,6 +82,11 @@ const successHtml =
       >
         <BlockLabel edge="top" align="start" surface="surface" label="Send me a message" class="absolute top-0 left-0" />
 
+        <!-- Honeypot: hidden from people and assistive tech; bots that fill it are dropped by /api/contact. -->
+        <div class="sr-only" aria-hidden="true">
+          <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" data-honeypot /></label>
+        </div>
+
         <p class="lets-talk__message type-heading-lg" data-message>
           Hey Matías, I'm&nbsp;
           <span class="lets-talk__field"
