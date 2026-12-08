@@ -10,20 +10,20 @@ Todo lo marcado como **PENDIENTE** no está decidido: no se implementa por deduc
 
 ## 1. Objetivo del sitio y audiencia
 
-- **Objetivo:** conseguir conversaciones de trabajo para Matías Pitters (Matt): un puesto full-time o un contrato.
-- **Mensaje central:** 15 años en diseño, 12 de ellos en remoto, independiente e in-house. Diseña producto de principio a fin y piensa en sistemas.
-- **Audiencia:** responsables de contratación de diseño y producto (founders, heads of design o product, recruiters) de empresas que trabajan en remoto, en cualquier país.
-- **Uso esperado del caso de estudio:** mostrar la forma de pensar con muchas imágenes y frases cortas tipo statement, no textos largos. El detalle se cuenta luego en la entrevista.
+- **Objetivo:** portfolio profesional de Matías Pitters (Matt), diseñador de producto. Presenta su trabajo, su forma de trabajar y una vía de contacto.
+- **Contenido principal:** 15 años en diseño, 12 de ellos en remoto, como independiente e in-house. Diseño de producto de principio a fin, con foco en sistemas.
+- **Audiencia:** equipos de diseño y producto de empresas que trabajan en remoto, en cualquier país.
+- **Casos de estudio:** muestran el proceso con imágenes y frases cortas, no con textos largos.
 
 ## 2. Posicionamiento y tono
 
-- **Posicionamiento:** *End-to-end product design*. Diseñador de producto senior, sistémico, acostumbrado al remoto (remoto desde 2014, 10 países, equipos propios e in-house). Finalista de los Webflow Awards.
+- **Posicionamiento:** *End-to-end product design*. Diseñador de producto senior, con enfoque sistémico y experiencia en remoto desde 2014 (10 países, equipos propios e in-house). Finalista de los Webflow Awards.
 - **Tono:**
   - Directo, cálido y en primera persona.
   - Frases cortas, con un contraste en itálica serif de acento ("Built *the foundations.*", "*Remote* long before it was the standard.").
 - **Reglas de contenido:**
-  - Matt cuenta su proceso con sus propias palabras. No se citan términos ni autores de teoría de diseño.
-  - Al hablar de empresas pasadas (por ejemplo Centiment), el tono es cordial y correcto. Nunca deja mal a la empresa.
+  - El proceso se cuenta con palabras propias, sin citar términos ni autores de teoría de diseño.
+  - Las empresas y los equipos con los que ha trabajado se describen con respeto.
   - Idioma del sitio: inglés.
 
 ## 3. Mapa de páginas

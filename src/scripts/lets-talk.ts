@@ -65,6 +65,7 @@ export function initLetsTalk() {
   document.querySelectorAll<HTMLFormElement>('form[data-lets-talk]').forEach((form) => {
     const name = form.querySelector<HTMLInputElement>('[data-field="name"]')!;
     const email = form.querySelector<HTMLInputElement>('[data-field="email"]')!;
+    const honeypot = form.querySelector<HTMLInputElement>('[data-honeypot]');
     const success = form.querySelector<HTMLElement>('[data-success]')!;
     const error = form.querySelector<HTMLElement>('[data-error]')!;
     const row = form.querySelector<HTMLElement>('[data-submit-row]')!;
@@ -154,7 +155,7 @@ export function initLetsTalk() {
         const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ ...payload, website: honeypot?.value ?? '' }),
         });
         if (!res.ok) throw new Error(String(res.status));
         success.innerHTML = successMessage(payload.name, payload.email, timeZone);

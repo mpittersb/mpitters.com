@@ -15,7 +15,7 @@ Tomadas el 2026-11-29.
 | D1 | `space/header-padding` en Laptop | **32** (ya corregido en Figma). El texto queda alineado a 84 con `Nav` y `Footer`. | 8.6, 9.2 |
 | D2 | Before / After | Columnas **2fr / 3fr** desde Tablet L (1024); una columna en Tablet y Mobile, con "Before" de 400 de alto. | 10.4 |
 | D3 | Detalles de layout | Figma se sigue puliendo, pero la estructura se monta ya. Las medidas finas pueden cambiar; la arquitectura no. | — |
-| D4 | Puntos de cambio | Los cambios de layout se producen en los **breakpoints** (1440, 1280, 1024 y 768), no en puntos intermedios. La work card de Centiment en la home va en horizontal solo a partir de 1440. | 10.4, 13 |
+| D4 | Puntos de cambio | Los cambios de layout se producen en los **breakpoints**, no en puntos intermedios. Desde D13 son los 4 modos de `Layout`: Mobile < 512 · Tablet 512–767 · Tablet L 768–959 · Desktop ≥ 960 (antes 1440, 1280, 1024 y 768). La work card de Centiment en la home va en horizontal desde Tablet L (≥ 768). | 10.4, 13 |
 | D5 | CTA en Mobile | "View case study" es solo icono (círculo de 50 × 50). | 6.6 |
 | D6 | Tipografía en Mobile | Se usan los estilos que ya están en Figma: `Heading/LG` (40/41.6) y `Title/LG` (22/26.4). También existen `Label/SM` y `shadow/soft`. | 11 |
 | D7 | Sistemas de tokens | Hay **dos** sistemas: el del sitio (`Portfolio · *`, `Accent`, `Layout`) y el de las ilustraciones (`Artwork · *`). Los dos entran en código, separados (ver 4.4 y D12). | 8 |
