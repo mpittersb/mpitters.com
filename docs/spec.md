@@ -9,7 +9,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 ## 1. Cómo se trabaja con este repo
 
 1. **Tokens:** se editan en `design/tokens.json` (nunca en el CSS generado) y se regeneran con `npm run tokens`. `npm run build` los regenera solo.
-2. **Cambios en Figma:** antes de cada sesión se vuelven a leer las variables y la estructura de Figma y se comparan con `design/tokens.json` y con `design/figma/snapshots/<fecha>/`. Cada diferencia se aplica o se anota aquí.
+2. **Cambios en Figma:** antes de cada sesión se vuelven a leer las variables y la estructura de Figma y se comparan con `design/tokens.json` y con `design/figma/snapshots/<fecha>/` (copias locales, fuera de git). Cada diferencia se aplica o se anota aquí.
 3. **Spec por componente:** antes de tocar un componente se relee su nodo de Figma (columna "Nodo" de la sección 3).
 4. **Comprobación visual:** con el servidor arrancado, `node scripts/screens.mjs` hace capturas de cada página en los anchos de los artboards y en el último píxel antes de cada breakpoint (1920, 1440, 1439, 1280, 1279, 1024, 1023, 768, 767 y 390) e informa de scroll horizontal. Desde D13 los anchos son los de los artboards y el último píxel de cada modo: 1920, 1440, 1327, 960/959, 768/767, 512/511 y 390.
 
