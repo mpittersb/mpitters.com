@@ -10,6 +10,7 @@
  * initials avatars (no images in art).
  */
 import BrowserFrame from './BrowserFrame.astro';
+import CentimentMark from './CentimentMark.astro';
 
 /** Inline icons (24-unit viewBox, stroked unless noted). */
 const icons = {
@@ -72,11 +73,7 @@ const avatar = 'flex size-[--spacing(21.4)] shrink-0 items-center justify-center
   <div class="flex h-[--spacing(656.65)] flex-col text-text-primary">
     <!-- Top bar -->
     <div class:list={['relative flex h-[--spacing(34.25)] shrink-0 items-center border-0 border-b pr-9.5 pl-[--spacing(9.46)]', hairline]}>
-      <svg class="size-[--spacing(16.64)] shrink-0" viewBox="0 0 16 16">
-        <path d="M13.2 6.1A5.6 5.6 0 1 1 8.6 2.43" fill="none" stroke="var(--art-showcase-sky-500)" stroke-width="3" />
-        <path d="M10.4 1.2l2.9 1.25-2.55 1.85z" fill="var(--art-showcase-blue-300)" />
-        <circle cx="13.6" cy="5" r="1.1" fill="var(--art-showcase-sky-200)" />
-      </svg>
+      <CentimentMark class="size-[--spacing(16.64)]" />
       <div class="ml-[--spacing(15.2)] flex gap-6 whitespace-nowrap font-sans text-[length:--spacing(9.5)] leading-[--spacing(14.5)]">
         <span class="text-text-subtle">Acme Research</span>
         <span class="text-(--art-text-disabled)">›</span>
