@@ -526,6 +526,23 @@ export const tokens = {
       },
       "letterSpacing": 0.72,
       "uppercase": true
+    },
+    "Annotation": {
+      "family": "hand",
+      "weight": 400,
+      "size": {
+        "Desktop": 18,
+        "Tablet L": 18,
+        "Tablet": 18,
+        "Mobile": 18
+      },
+      "lineHeight": {
+        "Desktop": 18,
+        "Tablet L": 18,
+        "Tablet": 18,
+        "Mobile": 18
+      },
+      "letterSpacing": 0
     }
   }
 } as const;

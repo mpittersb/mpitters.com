@@ -5,6 +5,8 @@
  * (left half accent, right half accent-tint) by setting data-accent on the dot itself.
  * Horizontal + inset on the top edge from Tablet up; vertical in the top-right corner on Mobile.
  * Behaviour: src/scripts/accent.ts
+ * The swatches are the anchor `--accent-picker` (CSS anchor positioning), for the TryMe note in the hero
+ * (`data-try-me` lets the note fade out once a swatch is tried).
  * Switching is on (Matías, 2026-12-16): every semantic accent token follows the mode (design/tokens.json → accent).
  */
 import BlockLabel from './BlockLabel.astro';
@@ -28,7 +30,7 @@ const ACCENT_SWITCHING = true;
   class={className}
   bodyClass="h-auto! pt-0! pb-12! pl-12 pr-0 tablet:px-12"
 >
-  <fieldset data-accent-picker class="flex flex-col gap-4 tablet:flex-row">
+  <fieldset data-accent-picker class="flex flex-col gap-4 tablet:flex-row" style="anchor-name: --accent-picker" data-try-me="--accent-picker">
     <legend class="sr-only">Accent colour</legend>
     {
       modes.map((mode) => (
