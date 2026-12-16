@@ -1,0 +1,82 @@
+---
+/**
+ * "Work item" (Figma 599:2364): one work in a list, linking to its single work page. The whole item is the link;
+ * its arrow button is decorative.
+ *
+ * - variant="row"  (home list ≥ 768, Next work ≥ 768): number · cover 72 · name (Heading/LG, fills) · roles (RoleTag pills, wrapping, gap 4, right-aligned next to the arrow) · arrow.
+ *                  Type column (component value per breakpoint, D15): Tablet L 260 (pills wrap) · Desktop 416
+ *                  (the four pills of the longest role set on one line, 415; at Tablet L it would leave the name no room).
+ *                  Padding 12 / 24 / 12 / 20, gap 20. The content stays within container-max, centred, like Container1920:
+ *                  the box grows with the page, the content does not (Next work is a box of its own).
+ * - variant="card" (home grid < 768, Next work < 768): square cover on top, then name (Heading/LG: 24 on Mobile and Tablet) and roles (RoleTag pills, wrapping, gap 4)
+ *                  (gap 6), arrow below (gap 12 minimum, always at the bottom of the card, so cards of one grid row align
+ *                  their arrows). Padding 8 / 8 / 12 / 8; body inset 4.
+ * - surface="raised"  → bg/surface-raised + radius/card, cover on bg/surface (inside the grey home box).
+ *   surface="surface" → the item *is* the grey box: bg/surface + radius/box, cover on bg/surface-raised (standalone).
+ * - showNumber=false hides the index (row). The card never shows it.
+ *
+ * Covers: PNG or SVG with a transparent background; the colour behind comes from the surface.
+ * src/assets/works/covers: the El Patio originals (Webflow CDN) with the beige background removed; Finsweet = the shapes
+ * of the scrollbar logo (004_…-scrollbar-logo@2x-min.png). 880×880.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Button from './Button.astro';
+import RoleTag from './RoleTag.astro';
+
+interface Props {
+  variant: 'row' | 'card';
+  surface?: 'raised' | 'surface';
+  showNumber?: boolean;
+  /** Index ("01") or a word ("Next"). */
+  number?: string;
+  name: string;
+  /** Roles (Role fact of the work page), as RoleTag pills in both variants. */
+  roles: string[];
+  href: string;
+  cover?: ImageMetadata;
+  class?: string;
+}
+
+const { variant, surface = 'raised', showNumber = true, number, name, roles, href, cover, class: className } = Astro.props;
+const raised = surface === 'raised';
+const row = variant === 'row';
+const coverBg = raised ? 'bg-bg-surface' : 'bg-bg-surface-raised';
+---
+
+<a
+  href={href}
+  class:list={[
+    'group flex',
+    raised ? 'rounded-card bg-bg-surface-raised' : 'rounded-box bg-bg-surface',
+    !row && 'flex-col gap-12 px-8 pt-8 pb-12',
+    className,
+  ]}
+>
+  {
+    row ? (
+      <span class="mx-auto flex w-full max-w-(--layout-size-container-max) items-center gap-20 py-12 pr-24 pl-20">
+        {showNumber && number && <span class="type-meta whitespace-nowrap text-text-subtle">{number}</span>}
+        <span class:list={['relative block size-72 shrink-0 overflow-hidden rounded-inner', coverBg]}>
+          {cover && <Image src={cover} alt="" widths={[144, 300, 440]} sizes="72px" class="absolute inset-0 size-full object-cover" />}
+        </span>
+        <span class="type-heading-lg min-w-0 flex-1 text-text-primary">{name}</span>
+        <span class="flex w-260 shrink-0 flex-wrap justify-end gap-4 desktop:w-416">{roles.map((r) => <RoleTag label={r} />)}</span>
+        <Button label="" iconOnly decorative />
+      </span>
+    ) : (
+      <>
+        <span class:list={['relative block aspect-square w-full shrink-0 overflow-hidden rounded-inner', coverBg]}>
+          {cover && <Image src={cover} alt="" widths={[144, 300, 440]} sizes="(min-width: 512px) 220px, 165px" class="absolute inset-0 size-full object-cover" />}
+        </span>
+        <span class="flex flex-1 flex-col justify-between gap-12 px-4">
+          <span class="flex flex-col gap-6">
+            <span class="type-heading-lg text-text-primary">{name}</span>
+            <span class="flex flex-wrap gap-4">{roles.map((r) => <RoleTag label={r} />)}</span>
+          </span>
+          <Button label="" iconOnly decorative />
+        </span>
+      </>
+    )
+  }
+</a>

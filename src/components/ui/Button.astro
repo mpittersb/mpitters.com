@@ -15,6 +15,10 @@
  * - layout
  *     compactBelowMd → icon-only 36×36 circle on Mobile (Figma Variant=Icon only) (decision D5);
  *     the label stays for screen readers.
+ *     iconOnly       → Figma Variant=Icon only on every breakpoint (slider arrows, Work item).
+ * - icon: arrow-right (default), arrow-left (the right arrow mirrored, Figma "Previous"), arrow-up-right.
+ * - decorative: the button sits inside a bigger link (Work item): a <span>, hidden from screen readers,
+ *     styled as enabled.
  *
  * Since 2026-11-30 the code is the reference for this component (Figma is not updated).
  */
@@ -27,12 +31,16 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'outline';
   /** State: no action, gray. A link without `href` (and not a form button) is also disabled. */
   disabled?: boolean;
-  icon?: 'arrow-right' | 'arrow-up-right';
+  icon?: 'arrow-right' | 'arrow-left' | 'arrow-up-right';
   external?: boolean;
   compactBelowMd?: boolean;
+  iconOnly?: boolean;
+  decorative?: boolean;
   /** Render a <button> (form submit) instead of a link. */
   type?: 'submit' | 'button';
   class?: string;
+  /** data-* hooks for scripts (e.g. the slider arrows). */
+  [data: `data-${string}`]: string | undefined;
 }
 
 const {
@@ -43,13 +51,16 @@ const {
   icon = 'arrow-right',
   external = false,
   compactBelowMd = false,
+  iconOnly = false,
+  decorative = false,
   type,
   class: className,
+  ...data
 } = Astro.props;
 
-const Icon = icon === 'arrow-right' ? ArrowRight : ArrowUpRight;
-const disabled = disabledProp || (!href && !type);
-const Tag = type ? 'button' : disabled ? 'span' : 'a';
+const Icon = icon === 'arrow-up-right' ? ArrowUpRight : ArrowRight;
+const disabled = !decorative && (disabledProp || (!href && !type));
+const Tag = type ? 'button' : disabled || decorative ? 'span' : 'a';
 const outlineEnabled = 'ring-border-accent text-text-primary hover:opacity-85';
 const outlineDisabled = 'cursor-default ring-border-divider text-text-tertiary';
 ---
@@ -57,12 +68,16 @@ const outlineDisabled = 'cursor-default ring-border-divider text-text-tertiary';
 <Tag
   type={type}
   disabled={type && disabled ? true : undefined}
-  href={disabled || type ? undefined : href}
+  href={disabled || type || decorative ? undefined : href}
+  aria-hidden={decorative ? 'true' : undefined}
+  {...data}
   aria-disabled={disabled && !type ? 'true' : undefined}
   target={external && !disabled ? '_blank' : undefined}
   rel={external && !disabled ? 'noopener noreferrer' : undefined}
   class:list={[
-    'type-button inline-flex shrink-0 items-center gap-8 rounded-pill px-20 py-16 whitespace-nowrap transition-opacity',
+    'type-button inline-flex shrink-0 items-center gap-8 rounded-pill whitespace-nowrap transition-opacity',
+    // Icon only: a 36×36 circle, so no pill padding (it would widen the box past 36).
+    !iconOnly && 'px-20 py-16',
     variant === 'outline'
       ? [
           'ring-1 ring-inset',
@@ -81,9 +96,10 @@ const outlineDisabled = 'cursor-default ring-border-divider text-text-tertiary';
           variant === 'secondary' && 'bg-bg-surface-raised text-text-primary shadow-float',
         ],
     compactBelowMd && 'max-tablet:size-36 max-tablet:justify-center max-tablet:p-0',
+    iconOnly && 'size-36 justify-center p-0',
     className,
   ]}
 >
-  <span class:list={[compactBelowMd && 'max-tablet:sr-only']} data-label>{label}</span>
-  <Icon aria-hidden="true" class="size-12 shrink-0" />
+  <span class:list={[compactBelowMd && 'max-tablet:sr-only', iconOnly && 'sr-only']} data-label>{label}</span>
+  <Icon aria-hidden="true" class:list={['size-12 shrink-0', icon === 'arrow-left' && '-scale-x-100']} />
 </Tag>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-market-segmentation" transform="translate(-279 -2848)">
+    <rect id="Rectángulo_2614" data-name="Rectángulo 2614" width="48" height="48" transform="translate(279 2848)" fill="none"/>
+    <g id="Grupo_5382" data-name="Grupo 5382" transform="translate(-291 -920)">
+      <path id="Trazado_900" data-name="Trazado 900" d="M0,5.76V22.782" transform="translate(593.5 3762.639)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+      <path id="Trazado_901" data-name="Trazado 901" d="M0,5.76V22.021" transform="translate(622.544 3792.5) rotate(90)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+      <path id="Trazado_899" data-name="Trazado 899" d="M12.5,0A12.5,12.5,0,1,1,0,12.5" transform="translate(606 3780) rotate(90)" fill="none" stroke="#4e5af9" stroke-width="11"/>
+      <g id="Elipse_10333" data-name="Elipse 10333" transform="translate(586 3785)" fill="none" stroke="#4e5af9" stroke-width="1">
+        <circle cx="7.5" cy="7.5" r="7.5" stroke="none"/>
+        <circle cx="7.5" cy="7.5" r="7" fill="none"/>
+      </g>
+      <g id="Elipse_10334" data-name="Elipse 10334" transform="translate(575 3774)" fill="none" stroke="#4e5af9" stroke-width="1">
+        <circle cx="18.5" cy="18.5" r="18.5" stroke="none"/>
+        <circle cx="18.5" cy="18.5" r="18" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+---
+/**
+ * "Work thumb" (Figma 614:728): one piece in the single work slider's thumbs rail / strip.
+ * Media = the piece over its stage background: the image fits inside the media (inset 8 Large / 6 Small);
+ * Fill pieces cover it with no inset.
+ *
+ * - State Default: media at 50% opacity. Selected (`aria-current="true"`, set by the slider script): full opacity
+ *   and a 2px ring 3px away in text/primary. The ring is an outline on the media, so the button keeps a 5 inset
+ *   (ring + gap) and nothing is cut by the scroller.
+ * - Size: Large 124×94 (vertical rail, Desktop ≥ 960), Small 88×68 (horizontal strip, below 960).
+ *   `size="responsive"` = Small, Large from Desktop (component values per breakpoint, D15).
+ */
+import type { PieceImage } from '../../data/works';
+import PieceImg from '../work/PieceImg.astro';
+
+interface Props {
+  img: PieceImage;
+  /** Stage background of the piece. */
+  bg: string;
+  fill?: boolean;
+  label: string;
+  size?: 'large' | 'small' | 'responsive';
+  selected?: boolean;
+  index: number;
+}
+
+const { img, bg, fill = false, label, size = 'responsive', selected = false, index } = Astro.props;
+const sizeClass = {
+  large: 'h-94 w-124',
+  small: 'h-68 w-88',
+  responsive: 'h-68 w-88 desktop:h-94 desktop:w-124',
+}[size];
+const insetClass = fill ? '' : { large: 'p-8', small: 'p-6', responsive: 'p-6 desktop:p-8' }[size];
+---
+
+<button
+  type="button"
+  data-thumb={index}
+  aria-label={label}
+  aria-current={selected ? 'true' : 'false'}
+  class="group shrink-0 cursor-pointer p-5 outline-none"
+>
+  <span
+    class:list={[
+      'block overflow-hidden rounded-inner opacity-50 outline-2 outline-offset-3 outline-transparent transition-opacity',
+      'group-hover:opacity-85 group-focus-visible:outline-border-accent group-aria-[current=true]:opacity-100 group-aria-[current=true]:outline-text-primary',
+      sizeClass,
+      insetClass,
+    ]}
+    style={`background:${bg}`}
+  >
+    <PieceImg img={img} sizes="124px" style={`width:100%;height:100%;object-fit:${fill ? 'cover' : 'contain'}`} />
+  </span>
+</button>

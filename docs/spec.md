@@ -21,6 +21,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 |---|---|---|
 | `/` | `src/pages/index.astro` | Montada |
 | `/work/centiment` | `src/pages/work/centiment.astro` | Montada. **PENDIENTE:** slug definitivo |
+| `/work/sofar-ocean` · `/work/surveyhoney` · `/work/ebertech` · `/work/finsweet-scrollbar` · `/work/centiment-web` | `src/pages/work/[slug].astro` | Montadas (Single work 613:5719 / 613:6661 / 613:7603 / 613:8544; `docs/single-work-handoff`). Datos en `src/data/works.ts` + `src/data/works/encaje.json`. **PENDIENTE:** imágenes (`node scripts/import-work-images.mjs <zip descomprimido>`) y portadas finales de Matt |
 | `/lab` | `src/pages/lab.astro` | Montada (`noindex`). **PENDIENTE:** publicar o solo dev |
 | `/404` | `src/pages/404.astro` | Provisional: no está diseñada |
 | `/api/contact` | `src/pages/api/contact.ts` | Valida y registra. **PENDIENTE:** servicio de envío |
@@ -55,7 +56,10 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `ColorTab` | Color tab 225:3831 | Radio group accesible; horizontal e inset desde Tablet, vertical en esquina en Mobile |
 | `TimeZone` | Time zone 199:3567 | Cálculo en el cliente con `Intl`. Ver pendientes en §5 |
 | `MetricCard` | Metric card 30:2419 | — |
-| `FactCard` | Fact card 251:4347 | Slot `media` para logo o bandera |
+| `FactCard` | Fact card 251:4347 | Slot `media` para logo o bandera. Value=Text (`value`), List (`list`: Meta, text/secondary, 6 entre líneas) y Link (`link`: sin label, Eyebrow text/accent con ↗ en línea, pestaña nueva) |
+| `WorkItem` | Work item 599:2364 | `variant` row/card · `surface` raised/surface · `showNumber`. Todo el item es el enlace; la flecha es decorativa (`Button iconOnly decorative`) |
+| `WorkThumb` | Work thumb 614:728 | Large 124×94 (rail, Desktop) · Small 88×68 (tira, < 960). Seleccionada = `aria-current`, anillo 2 a 3 de distancia (outline) |
+| `Button` | CTA · Icon only 228:3820 | Añadidos `iconOnly`, `icon="arrow-left"` y `decorative` |
 | `Tag` | Tag 269:4267 | Tipos de pregunta y leyenda de Figma |
 | `SectionHeader` | Section header 264:4230 / 264:4235 | — |
 | `HeroHeader` | Hero 352:6334 (Text) · Centiment intro 368:14398 | Eyebrow + H1 + subtítulo. Espacios por breakpoint en el componente (D15): eyebrow → H1 20 · 16 · 16 · 12, H1 → subtítulo 16 · 16 · 16 · 12. `size` lg/xl, `tone` subtle/tertiary (**PENDIENTE** unificar) |
@@ -69,8 +73,11 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `Nav` | Nav 352:7016 | — |
 | `Hero` | Hero 352:6334 (Desktop / Tablet / Mobile) | Interpolación Mobile 390→640 con `clamp()` y unidades de contenedor |
 | `WorkCardFeatured` | Work card · Centiment 352:7249 | Horizontal solo ≥1440 (D4) |
-| `WorkCardUpcoming` | Work card · Social Radar / Appical | `half` solo cuando van 2 por fila |
-| `SelectedWork` | Selected work | Lee la colección `work` |
+| `WorkCardUpcoming` | Work card · Social Radar / Appical 352:7299 / 352:7324 | Solo texto (2026-12-16): fila meta (nombre + Releasing) y titular. `half` solo cuando van 2 por fila |
+| `SelectedWork` | Selected work | Lee la colección `work`; añade `WorkList` con los 5 trabajos de El Patio |
+| `WorkList` | Work card · Selected work 600:2507 / 600:2612 / 600:2716 / 600:2834 | Filas (Work item Row) desde Tablet L; grid de 2 con la cabecera en la primera celda por debajo |
+| `NextWork` | Next work 615:768 / 617:3638 | Row Surface=Surface desde Tablet L; `WorkList` (grid, sin número) por debajo |
+| `WorkSlider` (`src/components/work`) | Slider 615:663 / 619:950 / 615:1548 | Rail vertical ≥ 960, tira horizontal por debajo. Piezas: `PieceArt` (port de `stageInner()` del lab). Comportamiento: `src/scripts/work-slider.ts` |
 | `MapCard` | Map card 352:7346 | Puntos del mapa como máscara SVG coloreada con tokens |
 | `WebflowCard` | Webflow 502:2088 · 566:2061 · 566:2084 · 566:2107 | Box `brand-webflow`; Awards y The System = `MetricCard`; enlaces con `TextLink` |
 | `LetsTalk` | Let's talk 352:5527 | Estados en `data-state` (`src/scripts/lets-talk.ts`) |

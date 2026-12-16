@@ -14,6 +14,8 @@ const work = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/work' }),
   schema: z.object({
     order: z.number(),
+    /** Work name (upcoming cards show it in the meta row). */
+    name: z.string().optional(),
     status: z.enum(['published', 'upcoming']),
     /** PENDIENTE (brief §3): final slugs. */
     href: z.string().optional(),

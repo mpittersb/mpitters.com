@@ -1,0 +1,14 @@
+---
+/**
+ * "Role tag" (Matías, 2026-12-16): one role of a work as an outline pill, in the Work item card.
+ * Helper type (9, mono, uppercase) in text/tertiary, 1px inset line border/divider (takes no layout space),
+ * radius/pill, padding 4 / 10. Tags sit in a wrapping row with gap 4 (WorkItem).
+ */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<span class="type-helper inline-block rounded-pill px-10 py-4 whitespace-nowrap text-text-tertiary ring-1 ring-border-divider ring-inset">{label}</span>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-plans-everyone" transform="translate(-890 -2346)">
+    <rect id="Rectángulo_2613" data-name="Rectángulo 2613" width="48" height="48" transform="translate(890 2346)" fill="none"/>
+    <g id="Grupo_5378" data-name="Grupo 5378" transform="translate(500 -2920)">
+      <path id="Trazado_896" data-name="Trazado 896" d="M12,0A12,12,0,1,1,0,12,12,12,0,0,1,12,0Z" transform="translate(402 5278)" fill="#4e5af9"/>
+      <g id="Trazado_508" data-name="Trazado 508" transform="translate(396 5272)" fill="none">
+        <path d="M18,0A18,18,0,1,1,0,18,18,18,0,0,1,18,0Z" stroke="none"/>
+        <path d="M 18 1 C 13.45914077758789 1 9.190059661865234 2.768310546875 5.979190826416016 5.979190826416016 C 2.768310546875 9.190059661865234 1 13.45914077758789 1 18 C 1 22.54085922241211 2.768310546875 26.80994033813477 5.979190826416016 30.02080917358398 C 9.190059661865234 33.231689453125 13.45914077758789 35 18 35 C 22.54085922241211 35 26.80994033813477 33.231689453125 30.02080917358398 30.02080917358398 C 33.231689453125 26.80994033813477 35 22.54085922241211 35 18 C 35 13.45914077758789 33.231689453125 9.190059661865234 30.02080917358398 5.979190826416016 C 26.80994033813477 2.768310546875 22.54085922241211 1 18 1 M 18 0 C 27.94112014770508 0 36 8.058879852294922 36 18 C 36 27.94112014770508 27.94112014770508 36 18 36 C 8.058879852294922 36 0 27.94112014770508 0 18 C 0 8.058879852294922 8.058879852294922 0 18 0 Z" stroke="none" fill="#4e5af9"/>
+      </g>
+      <line id="Línea_3321" data-name="Línea 3321" y2="35" transform="translate(426.374 5277.625) rotate(45)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+      <text id="_" data-name="$" transform="translate(409.5 5295)" fill="#fff" font-size="16" font-family="FuturaPT-Book, Futura PT"><tspan x="0" y="0">$</tspan></text>
+    </g>
+  </g>
+</svg>

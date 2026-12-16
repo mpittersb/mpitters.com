@@ -1,0 +1,64 @@
+---
+/**
+ * Single work pages for the El Patio projects (docs/single-work-handoff/HANDOFF.md; Figma page "Single work" 613:5718:
+ * 613:5719 Desktop · 613:6661 Tablet L · 613:7603 Tablet · 613:8544 Mobile).
+ * Nav → Intro → Slider → Next work → (Let's talk, Footer from the layout).
+ * /work/centiment is the case study; the Centiment web work lives at /work/centiment-web.
+ */
+import type { GetStaticPaths } from 'astro';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Section from '../../components/layout/Section.astro';
+import Box from '../../components/layout/Box.astro';
+import Container1920 from '../../components/layout/Container1920.astro';
+import Headline from '../../components/ui/Headline.astro';
+import FactCard from '../../components/ui/FactCard.astro';
+import WorkSlider from '../../components/work/WorkSlider.astro';
+import NextWork from '../../components/sections/NextWork.astro';
+import { works, facts, pieces, nextWork, type Work } from '../../data/works';
+
+export const getStaticPaths = (() =>
+  works.map((work) => ({ params: { slug: work.href.replace('/work/', '') }, props: { work } }))) satisfies GetStaticPaths;
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+const list = facts(work);
+// Fact grid: 4 columns from Tablet L, 2 on Tablet, 1 on Mobile; fewer facts → fewer columns.
+const cols = Math.min(list.length, 4);
+const gridCols = {
+  tablet: ['', 'tablet:grid-cols-1', 'tablet:grid-cols-2', 'tablet:grid-cols-2', 'tablet:grid-cols-2'][cols],
+  tabletL: ['', 'tablet-l:grid-cols-1', 'tablet-l:grid-cols-2', 'tablet-l:grid-cols-3', 'tablet-l:grid-cols-4'][cols],
+};
+---
+
+<PageLayout title={`${work.name} · Matías Pitters`} description={`${work.name}: ${work.type}. Work by Matías Pitters.`}>
+  <!-- Intro: the Centiment case study's construction, without eyebrow or description. -->
+  <Section aria-label="Intro">
+    <Box>
+      <Container1920 class="flex flex-col gap-20 tablet:gap-40 tablet-l:gap-80">
+        <div class="flex flex-col gap-12 px-header-padding py-12 tablet:gap-28 tablet:pt-40 tablet:pb-0 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-x-28 tablet-l:gap-y-16">
+          <Headline as="h1" style="display-xl" class="tablet-l:col-span-2 tablet-l:max-w-563 tablet-l:min-w-268">{work.name}.</Headline>
+        </div>
+        <div class:list={['grid grid-cols-1 gap-gap', gridCols.tablet, gridCols.tabletL]}>
+          {
+            list.map((f) =>
+              f.kind === 'link' ? (
+                <FactCard label={f.label} link={{ text: f.text, href: f.href }} />
+              ) : f.kind === 'list' ? (
+                <FactCard label={f.label} list={f.items} />
+              ) : (
+                <FactCard label={f.label} value={f.value} />
+              ),
+            )
+          }
+        </div>
+      </Container1920>
+    </Box>
+  </Section>
+
+  <WorkSlider pieces={pieces(work)} label={`${work.name}: work`} />
+
+  <NextWork work={nextWork(work.key)} />
+</PageLayout>

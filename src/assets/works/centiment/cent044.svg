@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-flexible-builder" transform="translate(-912 -2312)">
+    <rect id="Rectángulo_2610" data-name="Rectángulo 2610" width="48" height="48" transform="translate(912 2312)" fill="none"/>
+    <g id="Grupo_5379" data-name="Grupo 5379" transform="translate(229 -2956)">
+      <circle id="Elipse_10329" data-name="Elipse 10329" cx="7" cy="7" r="7" transform="translate(691 5276)" fill="#4e5af9"/>
+      <circle id="Elipse_10330" data-name="Elipse 10330" cx="7" cy="7" r="7" transform="translate(691 5295)" fill="#4e5af9"/>
+      <g id="Elipse_10331" data-name="Elipse 10331" transform="translate(709 5276)" fill="none" stroke="#4e5af9" stroke-width="1" stroke-dasharray="4">
+        <circle cx="7" cy="7" r="7" stroke="none"/>
+        <circle cx="7" cy="7" r="6.5" fill="none"/>
+      </g>
+      <circle id="Elipse_10332" data-name="Elipse 10332" cx="7" cy="7" r="7" transform="translate(709 5295)" fill="#4e5af9"/>
+    </g>
+  </g>
+</svg>

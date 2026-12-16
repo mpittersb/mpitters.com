@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectángulo_2076" data-name="Rectángulo 2076" width="31.529" height="31.529" transform="translate(532.156 259.061)" fill="#4e5af9"/>
+    </clipPath>
+  </defs>
+  <g id="sm-icon-survey-tool" transform="translate(-280 -2766)">
+    <rect id="Rectángulo_2608" data-name="Rectángulo 2608" width="48" height="48" transform="translate(280 2766)" fill="none"/>
+    <g id="Grupo_2148" data-name="Grupo 2148" transform="translate(-244 2516)">
+      <rect id="Rectángulo_1863" data-name="Rectángulo 1863" width="31.529" height="31.529" transform="translate(532.156 259.061)" fill="#4e5af9"/>
+      <path id="Trazado_512" data-name="Trazado 512" d="M31.546-1.935l-.017,33.464H21.213" transform="translate(547.921 237.531) rotate(45)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+      <g id="Enmascarar_grupo_33" data-name="Enmascarar grupo 33" clip-path="url(#clip-path)">
+        <path id="Trazado_511" data-name="Trazado 511" d="M31.529,0V31.529H21.213" transform="translate(547.921 237.531) rotate(45)" fill="none" stroke="#fff" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 ---
 /**
- * "Selected work": featured case study + upcoming ones.
+ * "Selected work": featured case study + upcoming ones + the El Patio works list (WorkList, links to the single work pages).
  * Upcoming cards: 1 column below Desktop, 2 from Desktop (≥ 960) — by mode, not a wrap minimum (D14),
  * so the grid and the card's own per-mode layout switch at the same breakpoint.
  */
@@ -8,6 +8,8 @@ import { getCollection } from 'astro:content';
 import Section from '../layout/Section.astro';
 import WorkCardFeatured from './WorkCardFeatured.astro';
 import WorkCardUpcoming from './WorkCardUpcoming.astro';
+import WorkList from './WorkList.astro';
+import { works } from '../../data/works';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const published = work.filter((w) => w.data.status === 'published');
@@ -25,4 +27,9 @@ const upcoming = work.filter((w) => w.data.status === 'upcoming');
       </div>
     )
   }
+  <WorkList
+    items={works}
+    headline="Selected *work.*"
+    eyebrow={`${works.length} projects`}
+  />
 </Section>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <clipPath id="clip-path">
+      <path id="Trazado_513" data-name="Trazado 513" d="M18,0A18,18,0,0,1,36,18H0A18,18,0,0,1,18,0Z" transform="translate(531 175)" fill="#4e5af9"/>
+    </clipPath>
+  </defs>
+  <g id="sm-icon-audience-panel" transform="translate(-153 -2773)">
+    <rect id="Rectángulo_2609" data-name="Rectángulo 2609" width="48" height="48" transform="translate(153 2773)" fill="none"/>
+    <g id="Grupo_2153" data-name="Grupo 2153" transform="translate(-373 2631)">
+      <path id="Trazado_517" data-name="Trazado 517" d="M0,5.76V30.2" transform="translate(578.826 176.13) rotate(90)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+      <path id="Trazado_516" data-name="Trazado 516" d="M18,0A18,18,0,0,1,36,18H0A18,18,0,0,1,18,0Z" transform="translate(531 166)" fill="#4e5af9"/>
+      <g id="Trazado_514" data-name="Trazado 514" transform="translate(541 147.699)" fill="none">
+        <path d="M8,0A8,8,0,1,1,0,8,8,8,0,0,1,8,0Z" stroke="none"/>
+        <path d="M 8 1 C 4.140190124511719 1 1 4.140190124511719 1 8 C 1 11.85980987548828 4.140190124511719 15 8 15 C 11.85980987548828 15 15 11.85980987548828 15 8 C 15 4.140190124511719 11.85980987548828 1 8 1 M 8 0 C 12.41827964782715 0 16 3.581720352172852 16 8 C 16 12.41827964782715 12.41827964782715 16 8 16 C 3.581720352172852 16 0 12.41827964782715 0 8 C 0 3.581720352172852 3.581720352172852 0 8 0 Z" stroke="none" fill="#4e5af9"/>
+      </g>
+      <g id="Enmascarar_grupo_34" data-name="Enmascarar grupo 34" transform="translate(0 -9)" clip-path="url(#clip-path)">
+        <path id="Trazado_515" data-name="Trazado 515" d="M0,5.76V31.5" transform="translate(580.13 185.13) rotate(90)" fill="none" stroke="#fff" stroke-width="1"/>
+      </g>
+    </g>
+  </g>
+</svg>
