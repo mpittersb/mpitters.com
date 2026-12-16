@@ -1,6 +1,7 @@
 /**
  * Accent selector (brief §6.3 / §12): changes the `Accent` mode of the whole page
- * by setting <html data-accent="…">. Only `accent` and `accent-tint` change.
+ * by setting <html data-accent="…">. Each mode redefines accent, accent-tint and accent-text, and every semantic
+ * accent token (text/accent, text/accent-display, bg/accent…, border/accent, icon/accent) points to them.
  */
 
 // PENDIENTE (brief §6.3): remember the choice between visits? Flip to true once decided.

@@ -2,7 +2,7 @@
 /**
  * "Next work" on the single work pages (Figma Single work 615:768 Desktop · 615:1383 Tablet L · Tablet · 615:1636 Mobile).
  * - Tablet L & Desktop: a Work item Row with Surface=Surface: the item is the box itself (no wrapper), Number = "Next".
- * - Tablet & Mobile: the home's grey "Selected work" box (WorkList, grid only): header "Next selected *work.*" and the
+ * - Tablet & Mobile: the home's grey "Selected work" box (WorkList, grid only): header "Next selected *work*" and the
  *   next work as a Work item Card, Surface=Raised, without number.
  */
 import Section from '../layout/Section.astro';
@@ -22,6 +22,6 @@ const { work } = Astro.props;
     <WorkItem variant="row" surface="surface" number="Next" name={work.name} roles={work.role} href={work.href} cover={work.cover} />
   </div>
   <div class="tablet-l:hidden">
-    <WorkList items={[work]} headline="Next selected *work.*" showNumber={false} rows={false} />
+    <WorkList items={[work]} headline="Next selected *work*" showNumber={false} rows={false} />
   </div>
 </Section>

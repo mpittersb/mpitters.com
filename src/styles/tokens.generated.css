@@ -363,35 +363,36 @@
   --color-bg-surface: var(--p-neutral-50);
   --color-bg-surface-raised: var(--p-neutral-0);
   --color-bg-inverse: var(--p-neutral-950);
-  --color-bg-accent-subtle: var(--p-blue-100);
-  --color-bg-accent: var(--p-blue-500);
+  --color-bg-accent-subtle: var(--color-accent-tint);
+  --color-bg-accent: var(--color-accent);
   --color-bg-success: var(--p-green-700);
   --color-bg-brand-webflow: var(--p-webflow-500);
   --color-text-primary: var(--p-neutral-950);
   --color-text-secondary: var(--p-neutral-700);
   --color-text-tertiary: var(--p-neutral-500);
   --color-text-subtle: var(--p-neutral-400);
-  --color-text-accent: var(--p-blue-700);
-  --color-text-accent-display: var(--p-blue-500);
+  --color-text-accent: var(--color-accent-text);
+  --color-text-accent-display: var(--color-accent);
   --color-text-on-accent: var(--p-neutral-0);
   --color-text-success: var(--p-green-700);
   --color-text-warning: var(--p-amber-700);
   --color-text-brand-webflow: var(--p-webflow-500);
   --color-icon-default: var(--p-neutral-500);
   --color-icon-strong: var(--p-neutral-950);
-  --color-icon-accent: var(--p-blue-500);
+  --color-icon-accent: var(--color-accent);
   --color-icon-on-accent: var(--p-neutral-0);
   --color-icon-success: var(--p-green-700);
   --color-border-divider: var(--p-neutral-200);
-  --color-border-accent: var(--p-blue-500);
+  --color-border-accent: var(--color-accent);
   --color-border-on-surface: var(--p-neutral-0);
   --color-shadow-ring: var(--p-alpha-black-6);
   --color-shadow-drop: var(--p-alpha-black-35);
   --color-map-land: var(--p-neutral-200);
 
   /* Accent (default mode; other modes below via [data-accent]) */
-  --color-accent: #1e9ee4;
-  --color-accent-tint: #dbeffb;
+  --color-accent: #0099ff;
+  --color-accent-tint: #d9f0ff;
+  --color-accent-text: #0070c0;
 
   /* Radius */
   --radius-card: var(--p-radius-12);
@@ -424,28 +425,33 @@
 
 /* Accent modes (brief §8.5) */
 [data-accent='blue'] {
-  --color-accent: #1e9ee4;
-  --color-accent-tint: #dbeffb;
+  --color-accent: #0099ff;
+  --color-accent-tint: #d9f0ff;
+  --color-accent-text: #0070c0;
 }
 
 [data-accent='purple'] {
   --color-accent: #8e5be8;
   --color-accent-tint: #ede5fb;
+  --color-accent-text: #834be6;
 }
 
 [data-accent='green'] {
   --color-accent: #1fb57a;
   --color-accent-tint: #dbf3ea;
+  --color-accent-text: #157c54;
 }
 
 [data-accent='orange'] {
   --color-accent: #f5891f;
   --color-accent-tint: #fdecdb;
+  --color-accent-text: #ab5908;
 }
 
 [data-accent='red'] {
   --color-accent: #eb4b4b;
   --color-accent-tint: #fce2e2;
+  --color-accent-text: #db1818;
 }
 
 /* Artwork · Tokens (D7) — art components only */

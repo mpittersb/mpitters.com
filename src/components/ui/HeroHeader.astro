@@ -13,7 +13,8 @@
 import Headline from './Headline.astro';
 
 interface Props {
-  eyebrow: string;
+  /** Optional: the single work pages have none (the H1 starts the block). */
+  eyebrow?: string;
   subtitle?: string;
   size?: 'lg' | 'xl';
   tone?: 'subtle' | 'tertiary';
@@ -25,7 +26,7 @@ const { eyebrow, subtitle, size = 'lg', tone = 'subtle', class: className } = As
 
 <div class:list={['flex flex-col items-start gap-12 tablet:gap-16', className]}>
   <div class="flex flex-col items-start gap-12 tablet:gap-16 desktop:gap-20">
-    <p class="type-eyebrow text-text-accent">{eyebrow}</p>
+    {eyebrow && <p class="type-eyebrow text-text-accent">{eyebrow}</p>}
     <Headline as="h1" style={`display-${size}`}><slot /></Headline>
   </div>
   {subtitle && <p class:list={['type-heading-md', tone === 'subtle' ? 'text-text-subtle' : 'text-text-tertiary']}>{subtitle}</p>}

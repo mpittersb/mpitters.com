@@ -33,24 +33,29 @@ export const tokens = {
   ],
   "accentModes": {
     "blue": {
-      "accent": "#1e9ee4",
-      "accent-tint": "#dbeffb"
+      "accent": "#0099ff",
+      "accent-tint": "#d9f0ff",
+      "accent-text": "#0070c0"
     },
     "purple": {
       "accent": "#8e5be8",
-      "accent-tint": "#ede5fb"
+      "accent-tint": "#ede5fb",
+      "accent-text": "#834be6"
     },
     "green": {
       "accent": "#1fb57a",
-      "accent-tint": "#dbf3ea"
+      "accent-tint": "#dbf3ea",
+      "accent-text": "#157c54"
     },
     "orange": {
       "accent": "#f5891f",
-      "accent-tint": "#fdecdb"
+      "accent-tint": "#fdecdb",
+      "accent-text": "#ab5908"
     },
     "red": {
       "accent": "#eb4b4b",
-      "accent-tint": "#fce2e2"
+      "accent-tint": "#fce2e2",
+      "accent-text": "#db1818"
     }
   },
   "accentDefault": "blue",

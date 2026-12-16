@@ -16,6 +16,10 @@ export type WorkKey = 'sofar' | 'surveyhoney' | 'ebertech' | 'finsweet' | 'centi
 export interface Work {
   key: WorkKey;
   name: string;
+  /** Company description under the H1 of the work page (HeroHeader subtitle). */
+  description: string;
+  /** Facts of the export not shown on the work page (Title Case keys, e.g. 'Year'). */
+  hideFacts?: string[];
   /** Role fact of the work page (one per line there). Overrides the export's Role. */
   role: string[];
   /** Work item type line: the role joined with " · ". */
@@ -32,12 +36,13 @@ const cover = (key: WorkKey) => Object.entries(coverFiles).find(([p]) => p.split
 /** Order of the home list and of "Next work" (centiment → surveyhoney → finsweet → sofar → ebertech → centiment). */
 export const works: Work[] = (
   [
-    // /work/centiment is the case study.
-    { key: 'centiment', name: 'Centiment', href: '/work/centiment-web', role: ['Design direction', 'UI/UX', 'Dev'] },
-    { key: 'surveyhoney', name: 'SurveyHoney', href: '/work/surveyhoney', role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
-    { key: 'finsweet', name: 'Finsweet Scrollbar', href: '/work/finsweet-scrollbar', role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
-    { key: 'sofar', name: 'Sofar Ocean', href: '/work/sofar-ocean', link: 'https://www.sofarocean.com', role: ['Design direction', 'UI/UX', 'Dev'] },
-    { key: 'ebertech', name: 'Ebertech', href: '/work/ebertech', role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
+    // Descriptions by Matías (2026-12-16). PENDIENTE: Finsweet's is still Claude's draft.
+    // The Centiment case study is /case-studies/centiment.
+    { key: 'centiment', description: 'Enterprise survey platform with an audience panel built in.', name: 'Centiment', href: '/work/centiment', role: ['Design direction', 'UI/UX', 'Dev'] },
+    { key: 'surveyhoney', description: 'Share your opinion on brands and products, get paid.', name: 'SurveyHoney', href: '/work/surveyhoney', role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
+    { key: 'finsweet', description: 'A Chrome extension to design custom scrollbars for Webflow sites without writing code.', name: 'Finsweet Scrollbar', href: '/work/finsweet-scrollbar', hideFacts: ['Year'], role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
+    { key: 'sofar', description: 'Democratization of ocean data.', name: 'Sofar Ocean', href: '/work/sofar-ocean', link: 'https://www.sofarocean.com', role: ['Design direction', 'UI/UX', 'Dev'] },
+    { key: 'ebertech', description: 'Consultancy, from managed IT and DevOps to automation and custom software.', name: 'Ebertech', href: '/work/ebertech', role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
   ] as Omit<Work, 'type' | 'cover'>[]
 ).map((w) => ({ ...w, type: w.role.join(' · '), cover: cover(w.key) }));
 
@@ -57,7 +62,7 @@ export function facts(work: Work): Fact[] {
   const raw = (encaje.hero as Record<string, { k: string; v: string }[]>)[work.key].map((f) => ({ k: titleCase(f.k), v: f.v.trim() }));
   const client = raw.find((f) => f.k === 'Client')?.v ?? work.name;
   if (work.link && !raw.some((f) => f.k === 'Link')) raw.push({ k: 'Link', v: work.link });
-  return raw.map((f): Fact => {
+  return raw.filter((f) => !work.hideFacts?.includes(f.k)).map((f): Fact => {
     if (f.k === 'Role') return { kind: 'list', label: f.k, items: work.role };
     if (f.k === 'Link') return { kind: 'link', label: f.k, text: `View ${client} site`, href: /^https?:\/\//.test(f.v) ? f.v : `https://${f.v}` };
     return { kind: 'text', label: f.k, value: f.v };

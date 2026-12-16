@@ -4,6 +4,7 @@
  *    (data-tz-country). Unknown (e.g. "UTC") → globe icon instead of a flag.
  *  - Half-hour (and 45-min) offsets are shown as they are: "+4.5H", "+4.75H".
  *  - Ahead (visitor later than Madrid): data-ahead → the visitor flag goes to the right.
+ *  - Same time zone: data-same → no line, the two flags overlap.
  */
 
 function offsetMinutes(timeZone: string, at = new Date()): number {
@@ -41,6 +42,7 @@ export function initTimeZone() {
     }
 
     el.toggleAttribute('data-ahead', diffHours > 0);
+    el.toggleAttribute('data-same', diffHours === 0);
 
     const flags = JSON.parse(el.dataset.flags ?? '{}') as Record<string, string>;
     const tzCountry = JSON.parse(el.dataset.tzCountry ?? '{}') as Record<string, string>;

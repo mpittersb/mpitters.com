@@ -27,6 +27,13 @@ const px = (n) => (n === 9999 ? '9999px' : `${+n.toFixed(3)}px`);
 
 const errors = [];
 const resolvePrimitive = (group, ref) => {
+  // `accent/<key>`: follows the Accent mode (variable redefined per [data-accent]).
+  if (group === 'color' && ref.startsWith('accent/')) {
+    const key = ref.slice('accent/'.length);
+    for (const [mode, values] of Object.entries(tokens.accent.modes))
+      if (!(key in values)) errors.push(`Accent mode "${mode}" has no "${key}" (used by a semantic colour)`);
+    return `var(--color-${slug(key)})`;
+  }
   if (!(ref in tokens.primitives[group])) errors.push(`Unknown primitive "${ref}" in ${group}`);
   return `var(--p-${slug(ref)})`;
 };
