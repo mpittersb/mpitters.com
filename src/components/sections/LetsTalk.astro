@@ -131,7 +131,10 @@ const successHtml =
       </form>
     </Container1920>
 
-    <!-- Mobile: photo row at the bottom (235 tall). Photo + LinkedIn pill are one group (349 wide), centred in the row.
+    <!-- One-column layout (Mobile, < 512: the section goes from 2 columns, visual + form, to 1, form only), so the
+         photo moves to a row at the bottom (235 tall). This pill position applies only to that one-column layout;
+         the 2-column layout (Tablet up) keeps the pill under the photo in the visual column.
+         Photo + LinkedIn pill are one group (349 wide), centred in the row.
          The pill sits where the finger points: fingertip at 208 × 201 in the photo, pill 8 to its right, its centre 12 above the fingertip. -->
     <div class="absolute inset-x-0 bottom-0 h-235 tablet:hidden">
       <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-b-box">
@@ -225,7 +228,7 @@ const successHtml =
     pointer-events: none;
   }
 
-  /* Mobile photo: the photo + pill group (219 photo, pill to the right of the finger: 216 + 133 = 349) is centred
+  /* One-column layout only (Mobile, < 512; see the photo row). The photo + pill group (219 photo, pill to the right of the finger: 216 + 133 = 349) is centred
      in the row, so the pill sits where the finger points on every width (Matías 2026-12-16). When the row is too
      narrow, the pill stays 12 from the right edge and the photo is cut on the left. */
   .lets-talk-photo {
