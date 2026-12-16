@@ -1,6 +1,7 @@
 ---
 /**
  * "Work card · Centiment" (published case study; Figma Home artboards, Selected work).
+ * Text: "Case Study" (Eyebrow text/accent, as the upcoming cards) → headline → summary (gap 12, 20 from Tablet).
  * Tablet L & Desktop: text column left, art right (both fill; gap 20 on Tablet L). Tablet: art on top, text below.
  * Mobile: card padding 12, art 351 tall, block label in the bottom-left corner.
  * The art (WindowBuilder, the survey builder UI window built in code — D12) sits inside a raised card with a
@@ -30,6 +31,7 @@ const { data } = Astro.props.entry;
     <!-- Text column -->
     <div class="flex flex-col justify-between gap-32 p-12 tablet:gap-28 tablet:px-header-padding tablet:py-28 tablet-l:flex-1">
       <div class="flex flex-col gap-12 tablet:gap-20">
+        <p class="type-eyebrow text-text-accent">Case Study</p>
         <Headline style="heading-xl"><AccentText text={data.headline} /></Headline>
         <p class="type-body-summary text-text-tertiary">{data.summary}</p>
       </div>
