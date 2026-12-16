@@ -6,8 +6,6 @@ export const site = {
   domain: 'mpitters.com',
   // PENDIENTE (brief §5): LinkedIn URL.
   linkedin: 'https://www.linkedin.com/in/',
-  // PENDIENTE (brief §5): destination of "Available · Full-time / Contract →".
-  availabilityHref: '#lets-talk',
   // PENDIENTE (brief §5): fixed or computed dates.
   footerDates: 'Last update Jan ‘27 · shipped dec ‘26',
   /** Matt's time zone, used by the Time zone metric and the Let's talk success message. */

@@ -18,10 +18,12 @@ import Tag from '../components/ui/Tag.astro';
 import BlockLabel from '../components/ui/BlockLabel.astro';
 import ColorTab from '../components/ui/ColorTab.astro';
 import TimeZone from '../components/ui/TimeZone.astro';
+import TryMe from '../components/ui/TryMe.astro';
 import SectionHeader from '../components/ui/SectionHeader.astro';
 import { tokens, tokenClass } from '../styles/tokens.generated';
 import { countries } from '../lib/site';
 
+const trySides = ['top-left', 'top', 'top-right', 'right', 'bottom-right', 'bottom', 'bottom-left', 'left'] as const;
 const modes = Object.keys(tokens.layout.breakpoints) as (keyof typeof tokens.layout.breakpoints)[];
 const tabCases = [
   { edge: 'top', align: 'start' },
@@ -50,6 +52,28 @@ const flat = (edge: string, align: string) =>
           Layout modes change.
         </p>
       </div>
+    </Section>
+
+    <!-- Try me -->
+    <Section>
+      <Box>
+        <Container1920 class="flex flex-col gap-24 p-header-padding">
+          <h2 class="type-eyebrow text-text-accent">Try me · 8 sides</h2>
+          <div class="grid grid-cols-1 gap-16 tablet:grid-cols-2 desktop:grid-cols-4">
+            {
+              trySides.map((side) => (
+                <div class="relative flex h-200 flex-col items-center justify-center gap-8 rounded-inner bg-bg-surface-raised">
+                  <button type="button" class="rounded-pill bg-bg-surface px-16 py-8 type-label text-text-secondary" style={`anchor-name: --try-${side}`} data-try-me={`--try-${side}`}>
+                    Target
+                  </button>
+                  <span class="absolute bottom-12 left-16 type-eyebrow text-text-tertiary">{side}</span>
+                  <TryMe anchor={`--try-${side}`} side={side} />
+                </div>
+              ))
+            }
+          </div>
+        </Container1920>
+      </Box>
     </Section>
 
     <!-- Accent -->

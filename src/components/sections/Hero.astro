@@ -18,8 +18,8 @@ import Section from '../layout/Section.astro';
 import HeroHeader from '../ui/HeroHeader.astro';
 import InfoPill from '../ui/InfoPill.astro';
 import RemotePill from '../ui/RemotePill.astro';
-import BlockLabel from '../ui/BlockLabel.astro';
 import ColorTab from '../ui/ColorTab.astro';
+import TryMe from '../ui/TryMe.astro';
 import photo from '../../assets/photos/matt-hero.png';
 import { site } from '../../lib/site';
 ---
@@ -27,11 +27,11 @@ import { site } from '../../lib/site';
 <Section aria-label="Introduction">
   <div class="hero relative">
     <!-- Box -->
-    <div class="absolute inset-0 rounded-box bg-bg-surface max-tablet:rounded-tr-none max-tablet:rounded-bl-none"></div>
+    <div class="absolute inset-0 rounded-box bg-bg-surface max-tablet:rounded-tr-none"></div>
 
     <!-- Container 1920 -->
     <div
-      class="hero-container relative mx-auto w-full max-w-(--layout-size-container-max) max-tablet:overflow-clip max-tablet:rounded-box max-tablet:rounded-tr-none max-tablet:rounded-bl-none tablet:rounded-br-box tablet:p-gap tablet:pt-13"
+      class="hero-container relative mx-auto w-full max-w-(--layout-size-container-max) max-tablet:overflow-clip max-tablet:rounded-box max-tablet:rounded-tr-none tablet:rounded-br-box tablet:p-gap tablet:pt-13"
     >
       <!-- Content -->
       <div class="relative flex max-tablet:flex-col max-tablet:pt-20 max-tablet:pb-240 tablet:px-header-padding tablet:pt-40 tablet:pb-80">
@@ -76,25 +76,14 @@ import { site } from '../../lib/site';
         <RemotePill value="10 countries" flags={['us', 'nl', 'es', 'nz']} more={6} class="shrink-0" />
       </div>
 
-      <!-- Tab · Availability: bottom-left corner on Mobile, inset on the bottom edge from Tablet up -->
-      <BlockLabel
-        edge="bottom"
-        align="start"
-        alignTablet="inset"
-        surface="raised"
-        tone="success"
-        dot
-        arrow
-        href={site.availabilityHref}
-        label="Available · Full-time / Contract"
-        insetSide="left"
-        class="absolute bottom-0 left-0 z-2"
-      />
-
       <!-- Tab · Colors: top-right corner on Mobile. From Tablet up, inset on the top edge of the box, its body `--label-inset`
            (BlockLabel) in from the container's right edge, so the box keeps its rounded corner.
            The person is drawn over it: z-0! overrides BlockLabel's z-10 so the photo (z-index 1) wins. -->
       <ColorTab class="absolute top-0 right-0 z-0!" />
+
+      <!-- "Try me" on the Colors tab: below it, in the empty space right of the head (Matías, 2026-12-16; bottom-right
+           does not fit, the tab is too close to the box edge). Tablet L & up: on Tablet the photo covers the tab. -->
+      <TryMe anchor="--accent-picker" side="bottom" from="tablet-l" />
     </div>
   </div>
 </Section>

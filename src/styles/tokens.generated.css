@@ -144,6 +144,10 @@
   --t-meta-lh: 11.6px;
   --t-meta-ls: 0.72px;
   --t-meta-ils: 0.72px;
+  --t-annotation-size: 18px;
+  --t-annotation-lh: 18px;
+  --t-annotation-ls: 0px;
+  --t-annotation-ils: 0px;
 }
 
 /* Layout · Tablet */
@@ -205,6 +209,8 @@
     --t-eyebrow-lh: 11.6px;
     --t-meta-size: 11px;
     --t-meta-lh: 11.6px;
+    --t-annotation-size: 18px;
+    --t-annotation-lh: 18px;
   }
 }
 
@@ -267,6 +273,8 @@
     --t-eyebrow-lh: 11.6px;
     --t-meta-size: 11px;
     --t-meta-lh: 11.6px;
+    --t-annotation-size: 18px;
+    --t-annotation-lh: 18px;
   }
 }
 
@@ -329,6 +337,8 @@
     --t-eyebrow-lh: 11.6px;
     --t-meta-size: 11px;
     --t-meta-lh: 11.6px;
+    --t-annotation-size: 18px;
+    --t-annotation-lh: 18px;
   }
 }
 
@@ -417,6 +427,7 @@
   --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --font-hand: 'La Belle Aurore', cursive;
 
   /* Effects */
   --shadow-float: 0 0 0 calc(var(--u) * 1) var(--color-shadow-ring), 0 calc(var(--u) * 13) calc(var(--u) * 29) calc(var(--u) * -18) var(--color-shadow-drop);
@@ -913,5 +924,15 @@
   --type-italic-tracking: var(--t-meta-ils);
 }
 
+@utility type-annotation {
+  font-style: normal;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: var(--t-annotation-size);
+  line-height: var(--t-annotation-lh);
+  letter-spacing: var(--t-annotation-ls);
+  --type-italic-tracking: var(--t-annotation-ils);
+}
+
 /* Make every text style available at every breakpoint, even when the class is built dynamically. */
-@source inline("{,tablet:,tablet-l:,desktop:}type-{display-xl,display-lg,display-md,heading-xl,heading-lg,heading-md,heading-sm,title,body-xl,body-lg,body-summary,body-md,body-sm,label,chip,button,helper,eyebrow,meta}");
+@source inline("{,tablet:,tablet-l:,desktop:}type-{display-xl,display-lg,display-md,heading-xl,heading-lg,heading-md,heading-sm,title,body-xl,body-lg,body-summary,body-md,body-sm,label,chip,button,helper,eyebrow,meta,annotation}");
