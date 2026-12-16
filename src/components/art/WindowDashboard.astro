@@ -10,6 +10,7 @@
  * The avatar photo is replaced by an initials avatar (no images in art).
  */
 import BrowserFrame from './BrowserFrame.astro';
+import CentimentMark from './CentimentMark.astro';
 
 /** Inline icons (24-unit viewBox, stroked unless noted). */
 const icons = {
@@ -57,11 +58,7 @@ const body = 'font-sans text-[length:--spacing(9.8)] leading-15';
       <div class="flex items-center gap-9">
         <!-- Centiment logo -->
         <div class="p-1.5">
-          <svg class="size-15" viewBox="0 0 16 16">
-            <path d="M13.2 6.1A5.6 5.6 0 1 1 8.6 2.43" fill="none" stroke="var(--art-showcase-blue-500)" stroke-width="3" />
-            <path d="M10.4 1.2l2.9 1.25-2.55 1.85z" fill="var(--art-showcase-blue-300)" />
-            <circle cx="13.6" cy="5" r="1.1" fill="var(--art-showcase-blue-200)" />
-          </svg>
+          <CentimentMark class="size-15" />
         </div>
         <span class="h-18 w-[--spacing(0.75)] bg-[#ededed]"></span>
         <!-- Organization select -->

@@ -3,7 +3,9 @@
  * "Work card · Centiment" (published case study; Figma Home artboards, Selected work).
  * Tablet L & Desktop: text column left, art right (both fill; gap 20 on Tablet L). Tablet: art on top, text below.
  * Mobile: card padding 12, art 351 tall, block label in the bottom-left corner.
- * The art (FileStructure, built in code — D12) sits inside a raised card with a "Block label" in its bottom corner.
+ * The art (WindowBuilder, the survey builder UI window built in code — D12) sits inside a raised card with a
+ * "Block label" in its bottom corner. The window keeps its native 1104 width, scaled (ArtScale) and anchored top-left at
+ * a 48 inset (28 on Mobile); the panel crops it right and bottom.
  */
 import type { CollectionEntry } from 'astro:content';
 import Box from '../layout/Box.astro';
@@ -13,7 +15,8 @@ import AccentText from '../ui/AccentText.astro';
 import Button from '../ui/Button.astro';
 import ToolStack from '../ui/ToolStack.astro';
 import BlockLabel from '../ui/BlockLabel.astro';
-import FileStructure from '../art/FileStructure.astro';
+import ArtScale from '../art/ArtScale.astro';
+import WindowBuilder from '../art/WindowBuilder.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
@@ -42,10 +45,10 @@ const { data } = Astro.props.entry;
     >
       <div
         role="img"
-        aria-label="Figma file structure: Foundations, Libraries and Features."
-        class="absolute top-16 left-0 tablet:top-51 tablet-l:top-35"
+        aria-label="Survey builder with the question side panel."
+        class="absolute top-28 left-28 w-max max-w-none tablet:top-48 tablet:left-48"
       >
-        <FileStructure scale={{ mobile: 0.955, tablet: 1 }} />
+        <ArtScale scale={{ mobile: 0.5, tablet: 0.6 }}><div class="w-1104"><WindowBuilder /></div></ArtScale>
       </div>
       {
         data.artLabel && (
