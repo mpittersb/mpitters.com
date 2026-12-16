@@ -5,8 +5,7 @@
  * (left half accent, right half accent-tint) by setting data-accent on the dot itself.
  * Horizontal + inset on the top edge from Tablet up; vertical in the top-right corner on Mobile.
  * Behaviour: src/scripts/accent.ts
- * PENDIENTE: switching accent is not enabled yet. The swatches render (Blue selected) but are
- * disabled; set ACCENT_SWITCHING to true to turn the picker on.
+ * Switching is on (Matías, 2026-12-16): every semantic accent token follows the mode (design/tokens.json → accent).
  */
 import BlockLabel from './BlockLabel.astro';
 import { tokens } from '../../styles/tokens.generated';
@@ -17,7 +16,7 @@ interface Props {
 
 const { class: className } = Astro.props;
 const modes = Object.keys(tokens.accentModes);
-const ACCENT_SWITCHING = false;
+const ACCENT_SWITCHING = true;
 ---
 
 <BlockLabel

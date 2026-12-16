@@ -10,6 +10,8 @@ export default defineConfig({
   site: 'https://mpitters.com',
   // Static by default; only routes with `export const prerender = false` run on Vercel (the contact form).
   output: 'static',
+  // Old URL of the Centiment single work (before /work = selected work, /case-studies = case studies).
+  redirects: { '/work/centiment-web': '/work/centiment' },
   adapter: vercel(),
   vite: {
     plugins: [tailwindcss()],

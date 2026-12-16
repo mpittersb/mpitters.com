@@ -20,8 +20,8 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | Ruta | Archivo | Estado |
 |---|---|---|
 | `/` | `src/pages/index.astro` | Montada |
-| `/work/centiment` | `src/pages/work/centiment.astro` | Montada. **PENDIENTE:** slug definitivo |
-| `/work/sofar-ocean` · `/work/surveyhoney` · `/work/ebertech` · `/work/finsweet-scrollbar` · `/work/centiment-web` | `src/pages/work/[slug].astro` | Montadas (Single work 613:5719 / 613:6661 / 613:7603 / 613:8544; `docs/single-work-handoff`). Datos en `src/data/works.ts` + `src/data/works/encaje.json`. **PENDIENTE:** imágenes (`node scripts/import-work-images.mjs <zip descomprimido>`) y portadas finales de Matt |
+| `/case-studies/centiment` | `src/pages/case-studies/centiment.astro` | Montada. Case studies viven en `/case-studies` |
+| `/work/sofar-ocean` · `/work/surveyhoney` · `/work/ebertech` · `/work/finsweet-scrollbar` · `/work/centiment` | `src/pages/work/[slug].astro` | Montadas (Single work 613:5719 / 613:6661 / 613:7603 / 613:8544; `docs/single-work-handoff`). Datos en `src/data/works.ts` + `src/data/works/encaje.json`. |
 | `/lab` | `src/pages/lab.astro` | Montada (`noindex`). **PENDIENTE:** publicar o solo dev |
 | `/404` | `src/pages/404.astro` | Provisional: no está diseñada |
 | `/api/contact` | `src/pages/api/contact.ts` | Valida y registra. **PENDIENTE:** servicio de envío |

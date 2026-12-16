@@ -8,7 +8,7 @@ export const centiment = {
   intro: {
     eyebrow: 'Case study · Centiment',
     // \n = line break (Figma breaks the line after "facelift." in every breakpoint).
-    headline: 'Hired for a facelift.\nBuilt *the foundations.*',
+    headline: 'Hired for a facelift\nBuilt *the foundations*',
     subtitle: 'A UI refresh became a design system, a shared data model and a design team.',
     tools: [
       { name: 'Figma', logo: 'figma-chip', bg: '#1e1e1e' },
