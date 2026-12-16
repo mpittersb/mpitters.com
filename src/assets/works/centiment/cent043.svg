@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-easy-analysis" transform="translate(-1091 -2355)">
+    <rect id="Rectángulo_2611" data-name="Rectángulo 2611" width="48" height="48" transform="translate(1091 2355)" fill="none"/>
+    <g id="Grupo_5519" data-name="Grupo 5519" transform="translate(-60 -47.74)">
+      <path id="Trazado_507" data-name="Trazado 507" d="M18,0V18H36A18,18,0,1,1,18,0Z" transform="translate(1192 2407.74) rotate(90)" fill="#4e5af9"/>
+      <g id="Trazado_897" data-name="Trazado 897" transform="translate(1158 2409.74)" fill="none">
+        <path d="M18,18H36A18,18,0,0,1,18,36Z" stroke="none"/>
+        <path d="M 19 19 L 19 34.97127151489258 C 23.16497802734375 34.73138046264648 27.04667854309082 32.99494934082031 30.02080917358398 30.02080917358398 C 32.99494934082031 27.04667854309082 34.73138046264648 23.16497802734375 34.97127151489258 19 L 19 19 M 18 18 L 36 18 C 36 27.94112014770508 27.94112014770508 36 18 36 L 18 18 Z" stroke="none" fill="#4e5af9"/>
+      </g>
+    </g>
+  </g>
+</svg>

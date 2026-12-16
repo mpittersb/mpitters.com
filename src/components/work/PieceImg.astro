@@ -1,0 +1,33 @@
+---
+/**
+ * One image of a slider piece (El Patio originals, src/assets/works). Rasters go through astro:assets (responsive srcset);
+ * SVGs go in as they are. Sizing comes from the caller as inline style (PieceArt ports the lab's rules), and the
+ * aspect ratio is always set, so layouts that size by one side hold before the image loads.
+ * Without the file (images not imported yet) it renders a grey block of the same proportions.
+ */
+import { Image } from 'astro:assets';
+import type { PieceImage } from '../../data/works';
+
+interface Props {
+  img: PieceImage;
+  style?: string;
+  sizes?: string;
+}
+
+const { img, style = '', sizes = '(min-width: 960px) 1100px, 100vw' } = Astro.props;
+const s = `display:block;aspect-ratio:${img.ar};${style}`;
+// Up to 6400: the stylescape strips (9600 wide) show ~2600 CSS px, ~5200 on 2x screens.
+const widths = img.src ? [...[640, 960, 1280, 1920, 2560, 3840, 5120, 6400].filter((w) => w < img.src!.width), img.src.width] : [];
+---
+
+{
+  img.src ? (
+    img.src.format === 'svg' ? (
+      <img src={img.src.src} width={img.src.width} height={img.src.height} alt="" loading="lazy" decoding="async" style={s} />
+    ) : (
+      <Image src={img.src} alt="" widths={widths} sizes={sizes} style={s} />
+    )
+  ) : (
+    <span style={`${s};background:var(--art-bg-muted)`} data-missing={img.key} />
+  )
+}

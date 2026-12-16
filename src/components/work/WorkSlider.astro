@@ -1,0 +1,103 @@
+---
+/**
+ * Single work slider (Figma Single work: 615:663 Desktop · 619:950 Tablet L · Tablet · 615:1548 Mobile).
+ * Behaviour ported from the encaje lab (docs/single-work-handoff/lab-reference.html): src/scripts/work-slider.ts.
+ *
+ * Grey box (bg/surface, radius/box) with a Container 1920 inside.
+ * - Desktop ≥ 960: thumbs rail on the left (136 wide: Work thumb Large, scroller inset 6 1 48 1, gap 12, fading out at
+ *   the bottom), arrows centred under it; the stage on the right. Box 810 high, never taller than 90vh nor shorter than 560.
+ * - Below 960: the stage on top (540 high), a horizontal strip of Work thumb Small under it (inset 6 40 12 1, gap 12,
+ *   fading out on the right), arrows right-aligned under the strip (top 4). Stage → strip → arrows: gap 6.
+ * - Stage: radius/card, clips, background = the piece's. Tab label (Surface, Corner) bottom-left with the piece's label
+ *   and top-right with the counter NN / NN (visible pieces only).
+ * Each piece renders twice, with the export's desktop values (≥ 768) and its mobile values (< 768).
+ * Hidden pieces are not rendered (data/works.ts filters them).
+ */
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import BlockLabel from '../ui/BlockLabel.astro';
+import Button from '../ui/Button.astro';
+import WorkThumb from '../ui/WorkThumb.astro';
+import PieceArt from './PieceArt.astro';
+import { pieceBackground, type Piece } from '../../data/works';
+
+interface Props {
+  pieces: Piece[];
+  /** Accessible name of the slider ("Sofar Ocean work"). */
+  label: string;
+}
+
+const { pieces, label } = Astro.props;
+const pad = (i: number) => String(i).padStart(2, '0');
+const counter = (i: number) => `${pad(i + 1)} / ${pad(pieces.length)}`;
+---
+
+<Section aria-label={label} aria-roledescription="carousel" data-work-slider>
+  <Box class="desktop:h-810 desktop:max-h-[90vh] desktop:min-h-560">
+    <Container1920 class="flex flex-col gap-6 desktop:grid desktop:h-full desktop:grid-cols-[--spacing(136)_1fr] desktop:grid-rows-[1fr_auto] desktop:gap-12">
+      <!-- Stage -->
+      <div
+        data-stage
+        class="relative h-540 shrink-0 overflow-hidden rounded-card desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:h-full"
+      >
+        {
+          pieces.map((p, i) => (
+            <div data-piece={i} hidden={i !== 0} role="group" aria-roledescription="slide" aria-label={`${counter(i)}: ${p.cap}`} class="absolute inset-0">
+              <div class="absolute inset-0 hidden tablet-l:block" style={`background:${pieceBackground(p, 'd')}`}><PieceArt piece={p} vp="d" /></div>
+              <div class="absolute inset-0 tablet-l:hidden" style={`background:${pieceBackground(p, 'm')}`}><PieceArt piece={p} vp="m" /></div>
+            </div>
+          ))
+        }
+        <BlockLabel edge="bottom" align="start" surface="surface" class="absolute bottom-0 left-0">
+          <span data-tab-text="label" class="type-eyebrow block min-w-0 overflow-hidden whitespace-nowrap">{pieces[0]?.cap}</span>
+        </BlockLabel>
+        <BlockLabel edge="top" align="end" surface="surface" class="absolute top-0 right-0">
+          <span data-tab-text="counter" class="type-eyebrow block min-w-0 overflow-hidden whitespace-nowrap">{counter(0)}</span>
+        </BlockLabel>
+      </div>
+
+      <!-- Thumbs: vertical rail (Desktop) / horizontal strip (below) -->
+      <div class="relative min-h-0 desktop:col-start-1 desktop:row-start-1">
+        <div
+          data-thumbs
+          class="flex gap-12 overflow-x-auto pt-6 pr-40 pb-12 pl-1 desktop:absolute desktop:inset-0 desktop:flex-col desktop:items-center desktop:overflow-x-hidden desktop:overflow-y-auto desktop:px-1 desktop:pb-48"
+        >
+          {
+            pieces.map((p, i) => (
+              <WorkThumb index={i} img={p.images[0]} bg={pieceBackground(p, 'd')} fill={p.cat === 'fill'} label={p.cap} selected={i === 0} />
+            ))
+          }
+        </div>
+        <div
+          data-thumbs-fade
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-y-0 right-0 w-48 bg-linear-to-r from-transparent to-bg-surface transition-opacity desktop:inset-x-0 desktop:top-auto desktop:bottom-0 desktop:h-64 desktop:w-auto desktop:bg-linear-to-b"
+        />
+      </div>
+
+      <!-- Arrows -->
+      <div class="flex justify-end gap-8 pt-4 desktop:col-start-1 desktop:row-start-2 desktop:justify-center desktop:pt-0">
+        <Button label="Previous" type="button" icon="arrow-left" iconOnly data-go="-1" />
+        <Button label="Next" type="button" iconOnly data-go="1" />
+      </div>
+    </Container1920>
+  </Box>
+</Section>
+
+<style>
+  /* Native scrollbars are hidden: the overlay scrollbar (script) shows while scrolling, from 768 up. */
+  [data-work-slider] :global([data-thumbs]),
+  [data-work-slider] :global([data-ovs]) {
+    scrollbar-width: none;
+  }
+  [data-work-slider] :global([data-thumbs])::-webkit-scrollbar,
+  [data-work-slider] :global([data-ovs])::-webkit-scrollbar {
+    display: none;
+  }
+</style>
+
+<script>
+  import { initWorkSlider } from '../../scripts/work-slider';
+  document.querySelectorAll<HTMLElement>('[data-work-slider]').forEach(initWorkSlider);
+</script>

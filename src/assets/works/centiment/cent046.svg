@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-fraud-scoring" transform="translate(-1426 -11091)">
+    <rect id="Rectángulo_2366" data-name="Rectángulo 2366" width="48" height="48" transform="translate(1426 11091)" fill="none"/>
+    <path id="Trazado_510" data-name="Trazado 510" d="M0,5.76v35" transform="translate(1473.26 11108.613) rotate(90)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+    <path id="Trazado_774" data-name="Trazado 774" d="M0,27.5a12.6,12.6,0,0,1,4.132-9.285c2.055-1.93,5.061.952,8.368.952,3.148,0,6.024-3,8.412-.912A12.334,12.334,0,0,1,25,27.5Z" transform="translate(1437.5 11081.479)" fill="#4e5af9"/>
+    <path id="Trazado_778" data-name="Trazado 778" d="M1,0H29L28,9H2Z" transform="translate(1435 11111)" fill="#4e5af9"/>
+    <path id="Trazado_776" data-name="Trazado 776" d="M7,2.5a3.5,3.5,0,1,1-7,0Z" transform="translate(1443.296 11110.691) rotate(22.5)" fill="#fff"/>
+    <path id="Trazado_777" data-name="Trazado 777" d="M7,3.5a3.5,3.5,0,0,0-7,0Z" transform="translate(1458.807 11116.235) rotate(157.5)" fill="#fff"/>
+    <path id="Trazado_775" data-name="Trazado 775" d="M0,27a12.5,12.5,0,0,1,25,0" transform="translate(1462.5 11145.482) rotate(180)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+  </g>
+</svg>

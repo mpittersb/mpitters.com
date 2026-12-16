@@ -1,0 +1,1794 @@
+{
+ "categories": {
+  "fill": {
+   "name": "Llenar",
+   "desktop": {},
+   "mobile": {}
+  },
+  "center": {
+   "name": "Centrar",
+   "desktop": {},
+   "mobile": {}
+  },
+  "phones": {
+   "name": "Pantallas",
+   "desktop": {
+    "pad": 6,
+    "gap": 4,
+    "shadow": 1
+   },
+   "mobile": {
+    "pad": 0,
+    "gap": 4,
+    "shadow": 1
+   }
+  },
+  "grid": {
+   "name": "Agrupar en grid",
+   "desktop": {
+    "pad": 16,
+    "gap": 8
+   },
+   "mobile": {
+    "pad": 10,
+    "gap": 6
+   }
+  },
+  "gallery": {
+   "name": "Galería a sangre",
+   "desktop": {
+    "h": 40,
+    "w": 80,
+    "gap": 8,
+    "shadow": 0
+   },
+   "mobile": {
+    "h": 41,
+    "w": 80,
+    "gap": 7,
+    "shadow": 0
+   }
+  },
+  "strip": {
+   "name": "Tira panorámica",
+   "desktop": {
+    "h": 40,
+    "left": 20,
+    "shadow": 1
+   },
+   "mobile": {
+    "h": 40,
+    "left": 20,
+    "shadow": 1
+   }
+  }
+ },
+ "images": {
+  "sofar": [
+   {
+    "keys": [
+     "sofa001"
+    ],
+    "cap": "Visual Universe",
+    "cat": "strip",
+    "hidden": false,
+    "desktop": {
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "bg": "#ffffff"
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "sofa002"
+    ],
+    "cap": "Hero section",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#91f0f1",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#91f0f1",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa003"
+    ],
+    "cap": "Benefits",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa005"
+    ],
+    "cap": "Card",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 40,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#245dc0",
+     "bgimg": "sofa004"
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 60,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#245dc0",
+     "bgimg": "sofa004"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa006"
+    ],
+    "cap": "Features",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa007",
+     "sofa008"
+    ],
+    "cap": "Capabilties",
+    "cat": "phones",
+    "hidden": false,
+    "desktop": {
+     "h": 90,
+     "valign": "stagger",
+     "bg": "#edeeef"
+    },
+    "mobile": {
+     "h": 100,
+     "valign": "stagger",
+     "bg": "#edeeef"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa009",
+     "sofa010"
+    ],
+    "cap": "Illustrations",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 80,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 80,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa011"
+    ],
+    "cap": "Posibilites",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#91f0f1",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#91f0f1",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa012",
+     "sofa013",
+     "sofa014"
+    ],
+    "cap": "Specs",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 2,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa015"
+    ],
+    "cap": "Ocean",
+    "cat": "fill",
+    "hidden": true,
+    "desktop": {
+     "fx": 50,
+     "fy": 50,
+     "zoom": 100
+    },
+    "mobile": {
+     "fx": 50,
+     "fy": 50,
+     "zoom": 100
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "sofa016"
+    ],
+    "cap": "Decorative Section Separation",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa017"
+    ],
+    "cap": "Use cases",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#255cc0",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#255cc0",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa018"
+    ],
+    "cap": "Responsive Experience",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa019"
+    ],
+    "cap": "Embedded Social Feed",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#edeeef",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#edeeef",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "sofa020"
+    ],
+    "cap": "Blog Layout",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#31353e",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#31353e",
+     "bgimg": ""
+    },
+    "edited": true
+   }
+  ],
+  "surveyhoney": [
+   {
+    "keys": [
+     "surv000"
+    ],
+    "cap": "Logo",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 48,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#4e5bf9",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 60,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#4e5bf9",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv001",
+     "surv002"
+    ],
+    "cap": "Symbol",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 37,
+     "shadow": 0,
+     "bg": "#ebebe8"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 60,
+     "shadow": 0,
+     "bg": "#ebebe8"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv003",
+     "surv004",
+     "surv005"
+    ],
+    "cap": "Hero",
+    "cat": "gallery",
+    "hidden": false,
+    "desktop": {
+     "bg": "#fcbf59"
+    },
+    "mobile": {
+     "bg": "#fcbf59"
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "surv006"
+    ],
+    "cap": "Sign-up form",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv007",
+     "surv008",
+     "surv009",
+     "surv010",
+     "surv011",
+     "surv012"
+    ],
+    "cap": "Icon Set",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 60,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 2,
+     "size": 60,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv013"
+    ],
+    "cap": "Responsive Experience",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "bottom",
+     "shadow": 0,
+     "bg": "#fef0d7",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 84,
+     "valign": "bottom",
+     "shadow": 0,
+     "bg": "#fef0d7",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv014"
+    ],
+    "cap": "Features",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 75,
+     "valign": "top",
+     "shadow": 1,
+     "bg": "#4e5bf9",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#4e5bf9",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv015"
+    ],
+    "cap": "Step",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 60,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv016",
+     "surv017"
+    ],
+    "cap": "Mobile Sign-Up",
+    "cat": "phones",
+    "hidden": false,
+    "desktop": {
+     "h": 70,
+     "valign": "center",
+     "bg": "#ebeff0"
+    },
+    "mobile": {
+     "h": 90,
+     "valign": "center",
+     "bg": "#ebeff0"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "surv018"
+    ],
+    "cap": "Landing Page",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fef0d7",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fef0d7",
+     "bgimg": ""
+    },
+    "edited": true
+   }
+  ],
+  "ebertech": [
+   {
+    "keys": [
+     "eber000"
+    ],
+    "cap": "Visual universe",
+    "cat": "strip",
+    "hidden": false,
+    "desktop": {
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "bg": "#ffffff"
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "eber001",
+     "eber002",
+     "eber003"
+    ],
+    "cap": "Logo steps",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 50,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 50,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber005"
+    ],
+    "cap": "Logo symbol",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 32,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#2168fe",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 20,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#2168fe",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber004"
+    ],
+    "cap": "Logotype",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 40,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#1d2630",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 40,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#1d2630",
+     "bgimg": ""
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "eber006"
+    ],
+    "cap": "Hardware",
+    "cat": "fill",
+    "hidden": true,
+    "desktop": {
+     "fx": 50,
+     "fy": 50,
+     "zoom": 100
+    },
+    "mobile": {
+     "fx": 50,
+     "fy": 50,
+     "zoom": 100
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "eber007"
+    ],
+    "cap": "DevOps",
+    "cat": "center",
+    "hidden": true,
+    "desktop": {
+     "over": "fit",
+     "size": 60,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 60,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber008",
+     "eber009"
+    ],
+    "cap": "Services",
+    "cat": "phones",
+    "hidden": false,
+    "desktop": {
+     "h": 100,
+     "valign": "stagger",
+     "bg": "#2168fe"
+    },
+    "mobile": {
+     "h": 100,
+     "valign": "stagger",
+     "bg": "#2168fe"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber010",
+     "eber011",
+     "eber012",
+     "eber013",
+     "eber014",
+     "eber015",
+     "eber016",
+     "eber017",
+     "eber018"
+    ],
+    "cap": "Icon set 1",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 66,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 3,
+     "size": 66,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber019"
+    ],
+    "cap": "On Brand art",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 72,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "linear-gradient(90deg,#1d2630,#1c43b8)",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 72,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "linear-gradient(90deg,#1d2630,#1c43b8)",
+     "bgimg": ""
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "eber020",
+     "eber021",
+     "eber022"
+    ],
+    "cap": "Iconic Illsutration",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#d12341"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 80,
+     "shadow": 0,
+     "bg": "#d12341"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber023"
+    ],
+    "cap": "Re",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 84,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "eber024",
+     "eber025",
+     "eber026",
+     "eber027",
+     "eber028",
+     "eber029"
+    ],
+    "cap": "Icon Set 2",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 35,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 2,
+     "size": 35,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "eber031"
+    ],
+    "cap": "Software development",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#2168fe",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 80,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#2168fe",
+     "bgimg": ""
+    },
+    "edited": true
+   }
+  ],
+  "finsweet": [
+   {
+    "keys": [
+     "fins000"
+    ],
+    "cap": "Main Brand",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 48,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 48,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ebebe8",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins001",
+     "fins002",
+     "fins003",
+     "fins004"
+    ],
+    "cap": "Sub",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins005",
+     "fins006",
+     "fins007"
+    ],
+    "cap": "Iconic Illustration",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 3,
+     "size": 71,
+     "shadow": 0,
+     "bg": "#00bbff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 60,
+     "shadow": 0,
+     "bg": "#00bbff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins008"
+    ],
+    "cap": "Generated code",
+    "cat": "center",
+    "hidden": true,
+    "desktop": {
+     "over": "fit",
+     "size": 49,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 49,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins014",
+     "fins016"
+    ],
+    "cap": "Landing Page Sections",
+    "cat": "phones",
+    "hidden": false,
+    "desktop": {
+     "h": 90,
+     "valign": "center",
+     "bg": "#e8f8fe"
+    },
+    "mobile": {
+     "h": 90,
+     "valign": "center",
+     "bg": "#e8f8fe"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins015"
+    ],
+    "cap": "Hero Section",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#e8f8fe",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#e8f8fe",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins017"
+    ],
+    "cap": "Landing Page Main Sections",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fffd55",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fffd55",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins010",
+     "fins012",
+     "fins009",
+     "fins018",
+     "fins011"
+    ],
+    "cap": "Icon Set",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 5,
+     "size": 66,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 66,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins019"
+    ],
+    "cap": "Landing Page Section",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#e8f8fe",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#e8f8fe",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins020",
+     "fins021"
+    ],
+    "cap": "Web illustrations",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 90,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 90,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins023"
+    ],
+    "cap": "CTA Section",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#e8f8fe",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#e8f8fe",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "fins024",
+     "fins025"
+    ],
+    "cap": "Mobile Experience",
+    "cat": "phones",
+    "hidden": false,
+    "desktop": {
+     "h": 70,
+     "valign": "center",
+     "bg": "#e8f8fe"
+    },
+    "mobile": {
+     "h": 90,
+     "valign": "stagger",
+     "bg": "#e8f8fe"
+    },
+    "edited": true
+   }
+  ],
+  "centiment": [
+   {
+    "keys": [
+     "cent000",
+     "cent001",
+     "cent002",
+     "cent003",
+     "cent004",
+     "cent005",
+     "cent006",
+     "cent007",
+     "cent008",
+     "cent009",
+     "cent010",
+     "cent011"
+    ],
+    "cap": "Iconic Illustration 1",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 4,
+     "size": 66,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 3,
+     "size": 66,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent012"
+    ],
+    "cap": "Landing Page",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fdba01",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fdba01",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent013"
+    ],
+    "cap": "UI Illustration",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 50,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent014",
+     "cent015"
+    ],
+    "cap": "Illustration",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 85,
+     "shadow": 0,
+     "bg": "#e3e5ff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 85,
+     "shadow": 0,
+     "bg": "#e3e5ff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent016"
+    ],
+    "cap": "Persona",
+    "cat": "center",
+    "hidden": true,
+    "desktop": {
+     "over": "fit",
+     "size": 49,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 49,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent017",
+     "cent018"
+    ],
+    "cap": "Decorative Elements",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 85,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 1,
+     "size": 85,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent019"
+    ],
+    "cap": "CTA Section",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 50,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent020",
+     "cent021",
+     "cent022",
+     "cent023",
+     "cent024"
+    ],
+    "cap": "Iconic Illustration 2",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 5,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 2,
+     "size": 90,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent025"
+    ],
+    "cap": "Decorative People Grid",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 80,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 100,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent026"
+    ],
+    "cap": "Hero Section",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#4e5af9",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 90,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#4e5af9",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent027"
+    ],
+    "cap": "Landing Page",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fdba01",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fdba01",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent028"
+    ],
+    "cap": "Illustration",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 40,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#e3e5ff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 60,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#e3e5ff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent029",
+     "cent030",
+     "cent031"
+    ],
+    "cap": "Solutions",
+    "cat": "gallery",
+    "hidden": false,
+    "desktop": {
+     "bg": "#4e5af9"
+    },
+    "mobile": {
+     "bg": "#4e5af9"
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "cent034",
+     "cent035"
+    ],
+    "cap": "Iconic Illustration",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 2,
+     "size": 80,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 2,
+     "size": 80,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": false
+   },
+   {
+    "keys": [
+     "cent036"
+    ],
+    "cap": "Types of Embeds",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "fit",
+     "size": 70,
+     "valign": "center",
+     "shadow": 0,
+     "bg": "#ffffff",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent037"
+    ],
+    "cap": "Templates Page",
+    "cat": "center",
+    "hidden": false,
+    "desktop": {
+     "over": "scroll",
+     "size": 70,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fdba01",
+     "bgimg": ""
+    },
+    "mobile": {
+     "over": "scroll",
+     "size": 84,
+     "valign": "center",
+     "shadow": 1,
+     "bg": "#fdba01",
+     "bgimg": ""
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent038",
+     "cent039",
+     "cent040",
+     "cent041",
+     "cent042",
+     "cent043",
+     "cent044",
+     "cent045",
+     "cent046",
+     "cent047",
+     "cent048",
+     "cent049",
+     "cent050",
+     "cent051",
+     "cent052",
+     "cent053",
+     "cent054",
+     "cent055",
+     "cent056",
+     "cent057",
+     "cent058"
+    ],
+    "cap": "Icon Set",
+    "cat": "grid",
+    "hidden": false,
+    "desktop": {
+     "cols": 7,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "mobile": {
+     "cols": 4,
+     "size": 100,
+     "shadow": 0,
+     "bg": "#ffffff"
+    },
+    "edited": true
+   },
+   {
+    "keys": [
+     "cent060",
+     "cent061",
+     "cent062",
+     "cent063",
+     "cent064",
+     "cent065"
+    ],
+    "cap": "App Screens",
+    "cat": "gallery",
+    "hidden": false,
+    "desktop": {
+     "bg": "#4e5af9"
+    },
+    "mobile": {
+     "bg": "#4e5af9"
+    },
+    "edited": true
+   }
+  ]
+ },
+ "hero": {
+  "sofar": [
+   {
+    "k": "CLIENT",
+    "v": "Sofar Ocean"
+   },
+   {
+    "k": "Type",
+    "v": "Web"
+   },
+   {
+    "k": "Role",
+    "v": "Visual Direction\nWeb Design\nWeb development"
+   }
+  ],
+  "surveyhoney": [
+   {
+    "k": "CLIENT",
+    "v": "SurveyHoney"
+   },
+   {
+    "k": "Type",
+    "v": "Web"
+   },
+   {
+    "k": "Role",
+    "v": "Visual Identity\nWeb design\nWeb development"
+   },
+   {
+    "k": "LINK",
+    "v": "https://surveyhoney.com/"
+   }
+  ],
+  "ebertech": [
+   {
+    "k": "Client",
+    "v": "Ebertech"
+   },
+   {
+    "k": "Type",
+    "v": "Web"
+   },
+   {
+    "k": "Role",
+    "v": "Visual"
+   },
+   {
+    "k": "LINK",
+    "v": "ebertech-stg.webflow.io"
+   }
+  ],
+  "finsweet": [
+   {
+    "k": "Client",
+    "v": "Finsweet Scrollbar"
+   },
+   {
+    "k": "Year",
+    "v": "2020"
+   },
+   {
+    "k": "Type",
+    "v": "Web"
+   },
+   {
+    "k": "Role",
+    "v": "Visual identity\nVisual direction\nWeb design\nWeb development"
+   },
+   {
+    "k": "Link",
+    "v": "https://finsweet-scrollbar-styler.webflow.io/"
+   }
+  ],
+  "centiment": [
+   {
+    "k": "Client",
+    "v": "Centiment"
+   },
+   {
+    "k": "Type",
+    "v": "Web"
+   },
+   {
+    "k": "Role",
+    "v": "Visual direction\nUI/UX design\nWeb development"
+   },
+   {
+    "k": "Link",
+    "v": "https://centiment.com"
+   }
+  ]
+ }
+}

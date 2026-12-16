@@ -1,0 +1,624 @@
+{
+ "cent000": {
+  "zipPath": "centiment/000_el-patio-centiment-icon-centiment-tool.svg"
+ },
+ "cent001": {
+  "zipPath": "centiment/001_el-patio-centiment-icon-panel-collection.svg"
+ },
+ "cent002": {
+  "zipPath": "centiment/002_el-patio-centiment-icon-analysis.svg"
+ },
+ "cent003": {
+  "zipPath": "centiment/003_el-patio-centiment-icon-account-billing.svg"
+ },
+ "cent004": {
+  "zipPath": "centiment/004_el-patio-centiment-icon-legal-security.svg"
+ },
+ "cent005": {
+  "zipPath": "centiment/005_el-patio-centiment-icon-glossary.svg"
+ },
+ "cent006": {
+  "zipPath": "centiment/006_el-patio-centiment-icon-customer-persona.svg"
+ },
+ "cent007": {
+  "zipPath": "centiment/007_el-patio-centiment-icon-prioritize-roadmap.svg"
+ },
+ "cent008": {
+  "zipPath": "centiment/008_el-patio-centiment-icon-perfect-offering.svg"
+ },
+ "cent009": {
+  "zipPath": "centiment/009_el-patio-centiment-icon-buyer-preferences.svg"
+ },
+ "cent010": {
+  "zipPath": "centiment/010_el-patio-centiment-icon-validate-marketing-creative.svg"
+ },
+ "cent011": {
+  "zipPath": "centiment/011_el-patio-centiment-icon-prototype.svg"
+ },
+ "cent012": {
+  "zipPath": "centiment/012_el-patio-centiment-ss-services@2x-min.jpg",
+  "w": 1800,
+  "h": 2819
+ },
+ "cent013": {
+  "zipPath": "centiment/013_el-patio-centiment-encuestados@2x-min.png",
+  "w": 1349,
+  "h": 725
+ },
+ "cent014": {
+  "zipPath": "centiment/014_el-patio-centiment-facturacion@2x-min.png",
+  "w": 688,
+  "h": 688
+ },
+ "cent015": {
+  "zipPath": "centiment/015_el-patio-centiment-movil@2x-min.png",
+  "w": 688,
+  "h": 688
+ },
+ "cent017": {
+  "zipPath": "centiment/017_el-patio-centiment-decoracion-cita@2x-min.png",
+  "w": 1284,
+  "h": 1128
+ },
+ "cent018": {
+  "zipPath": "centiment/018_el-patio-centiment-encuesta@2x-min.png",
+  "w": 1284,
+  "h": 1128
+ },
+ "cent019": {
+  "zipPath": "centiment/019_el-patio-centiment-registrarse@2x-min.png",
+  "w": 1280,
+  "h": 977
+ },
+ "cent020": {
+  "zipPath": "centiment/020_el-patio-centiment-icon-scale-business.svg"
+ },
+ "cent021": {
+  "zipPath": "centiment/021_el-patio-centiment-icon-test-brand-awareness.svg"
+ },
+ "cent022": {
+  "zipPath": "centiment/022_el-patio-centiment-icon-customers.svg"
+ },
+ "cent023": {
+  "zipPath": "centiment/023_el-patio-centiment-icon-professionals.svg"
+ },
+ "cent024": {
+  "zipPath": "centiment/024_el-patio-centiment-icon-100-plus-countries.svg"
+ },
+ "cent025": {
+  "zipPath": "centiment/025_el-patio-centiment-panel-encuestados@2x-min.jpg",
+  "w": 3840,
+  "h": 1884
+ },
+ "cent026": {
+  "zipPath": "centiment/026_el-patio-centiment-ss-hero@2x-min.jpg",
+  "w": 1800,
+  "h": 1030
+ },
+ "cent027": {
+  "zipPath": "centiment/027_el-patio-centiment-ss-survey-tool@2x-min.png",
+  "w": 1778,
+  "h": 4639
+ },
+ "cent028": {
+  "zipPath": "centiment/028_el-patio-centiment-relax@2x-min.png",
+  "w": 842,
+  "h": 593
+ },
+ "cent029": {
+  "zipPath": "centiment/029_el-patio-centiment-ss-pricing-audience-panel@2x-min.png",
+  "w": 1290,
+  "h": 860
+ },
+ "cent030": {
+  "zipPath": "centiment/030_el-patio-centiment-ss-pricing-survey-tool@2x-min.png",
+  "w": 1290,
+  "h": 860
+ },
+ "cent031": {
+  "zipPath": "centiment/031_el-patio-centiment-ss-pricing-services@2x-min.png",
+  "w": 1290,
+  "h": 860
+ },
+ "cent034": {
+  "zipPath": "centiment/034_el-patio-centiment-empleados@2x-min.png",
+  "w": 620,
+  "h": 570
+ },
+ "cent035": {
+  "zipPath": "centiment/035_el-patio-centiment-feedback@2x-min.png",
+  "w": 536,
+  "h": 612
+ },
+ "cent036": {
+  "zipPath": "centiment/036_el-patio-centiment-embeds@2x-min.png",
+  "w": 1712,
+  "h": 646
+ },
+ "cent037": {
+  "zipPath": "centiment/037_el-patio-centiment-ss-templates@2x-min.png",
+  "w": 1800,
+  "h": 3159
+ },
+ "cent038": {
+  "zipPath": "centiment/038_el-patio-centiment-sm-icon-ad-testing.svg"
+ },
+ "cent039": {
+  "zipPath": "centiment/039_el-patio-centiment-sm-icon-audience-panel.svg"
+ },
+ "cent040": {
+  "zipPath": "centiment/040_el-patio-centiment-sm-icon-brand-awareness.svg"
+ },
+ "cent041": {
+  "zipPath": "centiment/041_el-patio-centiment-sm-icon-competitive-intelligence.svg"
+ },
+ "cent042": {
+  "zipPath": "centiment/042_el-patio-centiment-sm-icon-duplication-prevention.svg"
+ },
+ "cent043": {
+  "zipPath": "centiment/043_el-patio-centiment-sm-icon-easy-analysis.svg"
+ },
+ "cent044": {
+  "zipPath": "centiment/044_el-patio-centiment-sm-icon-flexible-builder.svg"
+ },
+ "cent045": {
+  "zipPath": "centiment/045_el-patio-centiment-sm-icon-smaple-size.svg"
+ },
+ "cent046": {
+  "zipPath": "centiment/046_el-patio-centiment-sm-icon-fraud-scoring.svg"
+ },
+ "cent047": {
+  "zipPath": "centiment/047_el-patio-centiment-sm-icon-ip-verification.svg"
+ },
+ "cent048": {
+  "zipPath": "centiment/048_el-patio-centiment-sm-icon-margin-error.svg"
+ },
+ "cent049": {
+  "zipPath": "centiment/049_el-patio-centiment-sm-icon-market-segmentation.svg"
+ },
+ "cent050": {
+  "zipPath": "centiment/050_el-patio-centiment-sm-icon-path-purchase.svg"
+ },
+ "cent051": {
+  "zipPath": "centiment/051_el-patio-centiment-sm-icon-plans-everyone.svg"
+ },
+ "cent052": {
+  "zipPath": "centiment/052_el-patio-centiment-sm-icon-pro-services.svg"
+ },
+ "cent053": {
+  "zipPath": "centiment/053_el-patio-centiment-sm-icon-product-testing.svg"
+ },
+ "cent054": {
+  "zipPath": "centiment/054_el-patio-centiment-sm-icon-proxy-detection.svg"
+ },
+ "cent055": {
+  "zipPath": "centiment/055_el-patio-centiment-sm-icon-recaptcha.svg"
+ },
+ "cent056": {
+  "zipPath": "centiment/056_el-patio-centiment-sm-icon-simple-sharing.svg"
+ },
+ "cent057": {
+  "zipPath": "centiment/057_el-patio-centiment-sm-icon-survey-tool.svg"
+ },
+ "cent058": {
+  "zipPath": "centiment/058_el-patio-centiment-sm-icon-link-manipulation.svg"
+ },
+ "cent060": {
+  "zipPath": "centiment/060_el-patio-centiment-ss-ranking@2x-min.png",
+  "w": 578,
+  "h": 1156
+ },
+ "cent061": {
+  "zipPath": "centiment/061_el-patio-centiment-ss-opinion-scale@2x-min.png",
+  "w": 578,
+  "h": 1156
+ },
+ "cent062": {
+  "zipPath": "centiment/062_el-patio-centiment-ss-app-rating@2x-min.png",
+  "w": 578,
+  "h": 1156
+ },
+ "cent063": {
+  "zipPath": "centiment/063_el-patio-centiment-ss-constant-sum@2x-min.png",
+  "w": 578,
+  "h": 1156
+ },
+ "cent064": {
+  "zipPath": "centiment/064_el-patio-centiment-ss-app-multi-select@2x-min.png",
+  "w": 578,
+  "h": 1156
+ },
+ "cent065": {
+  "zipPath": "centiment/065_el-patio-centiment-ss-app-matrix@2x-min.png",
+  "w": 578,
+  "h": 1156
+ },
+ "eber000": {
+  "zipPath": "ebertech/000_el-patio-ebertech-stylescape-thumb@2x.jpg",
+  "w": 2272,
+  "h": 332
+ },
+ "eber001": {
+  "zipPath": "ebertech/001_el-patio-ebertech-logo-steps-01.svg"
+ },
+ "eber002": {
+  "zipPath": "ebertech/002_el-patio-ebertech-logo-steps-02.svg"
+ },
+ "eber003": {
+  "zipPath": "ebertech/003_el-patio-ebertech-logo-steps-03.svg"
+ },
+ "eber004": {
+  "zipPath": "ebertech/004_el-patio-ebertech-logotype.svg"
+ },
+ "eber005": {
+  "zipPath": "ebertech/005_el-patio-ebertech-logo.svg"
+ },
+ "eber008": {
+  "zipPath": "ebertech/008_el-patio-ebertech-disen_o-web-consultoria-tech.jpg",
+  "w": 968,
+  "h": 1126
+ },
+ "eber009": {
+  "zipPath": "ebertech/009_el-patio-ebertech-disen_o-web-devops.jpg",
+  "w": 968,
+  "h": 1126
+ },
+ "eber010": {
+  "zipPath": "ebertech/010_el-patio-ebertech-backup-icon.svg"
+ },
+ "eber011": {
+  "zipPath": "ebertech/011_el-patio-ebertech-workstation-icon.svg"
+ },
+ "eber012": {
+  "zipPath": "ebertech/012_el-patio-ebertech-support-icon.svg"
+ },
+ "eber013": {
+  "zipPath": "ebertech/013_el-patio-ebertech-server-management.svg"
+ },
+ "eber014": {
+  "zipPath": "ebertech/014_el-patio-ebertech-network-icon.svg"
+ },
+ "eber015": {
+  "zipPath": "ebertech/015_el-patio-ebertech-cloud-services-icon.svg"
+ },
+ "eber016": {
+  "zipPath": "ebertech/016_el-patio-ebertech-office-infraestructure-icon.svg"
+ },
+ "eber017": {
+  "zipPath": "ebertech/017_el-patio-ebertech-asset-inventory-icon.svg"
+ },
+ "eber018": {
+  "zipPath": "ebertech/018_el-patio-ebertech-voip-icon.svg"
+ },
+ "eber019": {
+  "zipPath": "ebertech/019_el-patio-ebertech-devops-infinite@2x.png",
+  "w": 1470,
+  "h": 894
+ },
+ "eber020": {
+  "zipPath": "ebertech/020_el-patio-ebertech-automation@2x.png",
+  "w": 528,
+  "h": 404
+ },
+ "eber021": {
+  "zipPath": "ebertech/021_el-patio-ebertech-management@2x.png",
+  "w": 528,
+  "h": 404
+ },
+ "eber022": {
+  "zipPath": "ebertech/022_el-patio-ebertech-assessment@2x.png",
+  "w": 528,
+  "h": 404
+ },
+ "eber023": {
+  "zipPath": "ebertech/023_el-patio-ebertech-disen_o-web-servicios-it.png",
+  "w": 1050,
+  "h": 1374
+ },
+ "eber024": {
+  "zipPath": "ebertech/024_el-patio-ebertech-cms-icon.svg"
+ },
+ "eber025": {
+  "zipPath": "ebertech/025_el-patio-ebertech-ecommerce-icon.svg"
+ },
+ "eber026": {
+  "zipPath": "ebertech/026_el-patio-ebertech-warehouse-management-icon.svg"
+ },
+ "eber027": {
+  "zipPath": "ebertech/027_el-patio-ebertech-website-design-icon.svg"
+ },
+ "eber028": {
+  "zipPath": "ebertech/028_el-patio-ebertech-mms-icon.svg"
+ },
+ "eber029": {
+  "zipPath": "ebertech/029_el-patio-ebertech-data-analysis-icon.svg"
+ },
+ "eber031": {
+  "zipPath": "ebertech/031_el-patio-ebertech-disen_o-web-desarrollo-software@2x-min.jpg",
+  "w": 1800,
+  "h": 3213
+ },
+ "fins000": {
+  "zipPath": "finsweet-scrollbar/000_el-patio-finsweet-webflow-extension@2x-min.png",
+  "w": 912,
+  "h": 197
+ },
+ "fins001": {
+  "zipPath": "finsweet-scrollbar/001_el-patio-finsweeet-magic-form-logo@2x-min.png",
+  "w": 864,
+  "h": 156
+ },
+ "fins002": {
+  "zipPath": "finsweet-scrollbar/002_el-patio-finsweet-pseudo-elements-logo@2x-min.png",
+  "w": 864,
+  "h": 156
+ },
+ "fins003": {
+  "zipPath": "finsweet-scrollbar/003_el-patio-finsweet-script-generator-logo@2x-min.png",
+  "w": 864,
+  "h": 156
+ },
+ "fins004": {
+  "zipPath": "finsweet-scrollbar/004_el-patio-finsweet-scrollbar-logo@2x-min.png",
+  "w": 864,
+  "h": 156
+ },
+ "fins005": {
+  "zipPath": "finsweet-scrollbar/005_el-patio-finsweet-brackets-icon@2x-min.png",
+  "w": 336,
+  "h": 336
+ },
+ "fins006": {
+  "zipPath": "finsweet-scrollbar/006_el-patio-finsweet-pointer-icon@2x-min.png",
+  "w": 336,
+  "h": 336
+ },
+ "fins007": {
+  "zipPath": "finsweet-scrollbar/007_el-patio-finsweet-copy-icon@2x-min.png",
+  "w": 336,
+  "h": 336
+ },
+ "fins009": {
+  "zipPath": "finsweet-scrollbar/009_el-patio-finsweet-eye-dropper-icon@2x-min.png",
+  "w": 112,
+  "h": 112
+ },
+ "fins010": {
+  "zipPath": "finsweet-scrollbar/010_el-patio-finsweet-border-icon@2x-min.png",
+  "w": 112,
+  "h": 112
+ },
+ "fins011": {
+  "zipPath": "finsweet-scrollbar/011_el-patio-finsweet-width-icon@2x-min.png",
+  "w": 112,
+  "h": 112
+ },
+ "fins012": {
+  "zipPath": "finsweet-scrollbar/012_el-patio-finsweet-border-radius-icon@2x-min.png",
+  "w": 112,
+  "h": 112
+ },
+ "fins014": {
+  "zipPath": "finsweet-scrollbar/014_el-patio-finsweet-control-estilos-scrollbar-min.png",
+  "w": 960,
+  "h": 609
+ },
+ "fins015": {
+  "zipPath": "finsweet-scrollbar/015_el-patio-finsweet-mockup-laptop@2x-min.png",
+  "w": 1520,
+  "h": 836
+ },
+ "fins016": {
+  "zipPath": "finsweet-scrollbar/016_el-patio-finsweet-guardar-estilos-scrollbar-min.png",
+  "w": 960,
+  "h": 609
+ },
+ "fins017": {
+  "zipPath": "finsweet-scrollbar/017_el-patio-finsweet-interfaz-sitio-marketing@2x.jpg",
+  "w": 1800,
+  "h": 3243
+ },
+ "fins018": {
+  "zipPath": "finsweet-scrollbar/018_el-patio-finsweet-shadow-icon@2x-min.png",
+  "w": 112,
+  "h": 112
+ },
+ "fins019": {
+  "zipPath": "finsweet-scrollbar/019_el-patio-finsweet-interfaz-sitio-marketing-chrome-extension@2x.jpg",
+  "w": 1800,
+  "h": 2804
+ },
+ "fins020": {
+  "zipPath": "finsweet-scrollbar/020_el-patio-finsweet-chrome-extension@2x-min.png",
+  "w": 1072,
+  "h": 676
+ },
+ "fins021": {
+  "zipPath": "finsweet-scrollbar/021_el-patio-finsweet-style-sliders@2x-min.png",
+  "w": 1070,
+  "h": 466
+ },
+ "fins023": {
+  "zipPath": "finsweet-scrollbar/023_el-patio-finsweet-ui-chrome-extension@2x-min.png",
+  "w": 1800,
+  "h": 1371
+ },
+ "fins024": {
+  "zipPath": "finsweet-scrollbar/024_el-patio-finsweet-interfaz-sitio-marketing-movil-hero-min.png",
+  "w": 460,
+  "h": 948
+ },
+ "fins025": {
+  "zipPath": "finsweet-scrollbar/025_el-patio-finsweet-interfaz-sitio-marketing-movil-chrome-extension-min.png",
+  "w": 460,
+  "h": 948
+ },
+ "sofa001": {
+  "zipPath": "sofar-ocean/001_stylescape_sofar_@2x.jpg",
+  "w": 2272,
+  "h": 333
+ },
+ "sofa002": {
+  "zipPath": "sofar-ocean/002_el-patio-sofar-disen_o-web-homepage@2x-min.jpg",
+  "w": 1800,
+  "h": 1104
+ },
+ "sofa003": {
+  "zipPath": "sofar-ocean/003_el-patio-sofar-spotter-ocean@2x.jpg",
+  "w": 1454,
+  "h": 798
+ },
+ "sofa004": {
+  "zipPath": "sofar-ocean/004_el-patio-sofar-trident-bg@2x.png",
+  "w": 2730,
+  "h": 1818
+ },
+ "sofa005": {
+  "zipPath": "sofar-ocean/005_el-patio-sofar-disen_o-web-trident-card-min.png",
+  "w": 968,
+  "h": 1052
+ },
+ "sofa006": {
+  "zipPath": "sofar-ocean/006_el-patio-sofar-spotter@2x-min.jpg",
+  "w": 2400,
+  "h": 923
+ },
+ "sofa007": {
+  "zipPath": "sofar-ocean/007_el-patio-sofar-disen_o-web-spotter-caracteristicas@2x-min.png",
+  "w": 960,
+  "h": 1328
+ },
+ "sofa008": {
+  "zipPath": "sofar-ocean/008_el-patio-sofar-disen_o-web-sensores-data@2x-min.png",
+  "w": 960,
+  "h": 1328
+ },
+ "sofa009": {
+  "zipPath": "sofar-ocean/009_el-patio-webflow-studio-sofar-ocean-ilustracion-boya-digital-flote-libre.svg"
+ },
+ "sofa010": {
+  "zipPath": "sofar-ocean/010_el-patio-webflow-studio-sofar-ocean-ilustracion-boya-digital-anclada.svg"
+ },
+ "sofa011": {
+  "zipPath": "sofar-ocean/011_el-patio-sofar-disen_o-web-trident-accion.jpg",
+  "w": 1800,
+  "h": 1030
+ },
+ "sofa012": {
+  "zipPath": "sofar-ocean/012_el-patio-sofar-trident-max-depth@2x-min.png",
+  "w": 664,
+  "h": 992
+ },
+ "sofa013": {
+  "zipPath": "sofar-ocean/013_el-patio-sofar-dive-time@2x-min.png",
+  "w": 664,
+  "h": 992
+ },
+ "sofa014": {
+  "zipPath": "sofar-ocean/014_el-patio-sofar-trident-top-speed@2x-min.png",
+  "w": 664,
+  "h": 992
+ },
+ "sofa016": {
+  "zipPath": "sofar-ocean/016_el-patio-sofar-spotter-features@2x-min.png",
+  "w": 2400,
+  "h": 1497
+ },
+ "sofa017": {
+  "zipPath": "sofar-ocean/017_el-patio-sofar-disen_o-web-oceano-digital.jpg",
+  "w": 1800,
+  "h": 4008
+ },
+ "sofa018": {
+  "zipPath": "sofar-ocean/018_el-patio-sofar-disen_o-web-tablet.jpg",
+  "w": 1398,
+  "h": 1226
+ },
+ "sofa019": {
+  "zipPath": "sofar-ocean/019_el-patio-sofar-disen_o-web-social.jpg",
+  "w": 1800,
+  "h": 1030
+ },
+ "sofa020": {
+  "zipPath": "sofar-ocean/020_el-patio-sofar-blog@2x-min.jpg",
+  "w": 1800,
+  "h": 4569
+ },
+ "surv000": {
+  "zipPath": "surveyhoney/000_el-patio-surveyhoney-logo.svg"
+ },
+ "surv001": {
+  "zipPath": "surveyhoney/001_el-patio-surveyhoney-bear-primary.svg"
+ },
+ "surv002": {
+  "zipPath": "surveyhoney/002_el-patio-surveyhoney-bear-secondary.svg"
+ },
+ "surv003": {
+  "zipPath": "surveyhoney/003_el-patio-surveyhoney-diseno-web-hero-zapatilla.jpg",
+  "w": 1290,
+  "h": 860
+ },
+ "surv004": {
+  "zipPath": "surveyhoney/004_el-patio-surveyhoney-diseno-web-hero-coche.jpg",
+  "w": 1290,
+  "h": 860
+ },
+ "surv005": {
+  "zipPath": "surveyhoney/005_el-patio-surveyhoney-diseno-web-hero-perro.jpg",
+  "w": 1290,
+  "h": 860
+ },
+ "surv006": {
+  "zipPath": "surveyhoney/006_el-patio-surveyhoney-diseno-web-formulario-inscripcion@2x-min.jpg",
+  "w": 1800,
+  "h": 1014
+ },
+ "surv007": {
+  "zipPath": "surveyhoney/007_icono-embudo-surveyhoney-el-patio-webflow-studio.svg"
+ },
+ "surv008": {
+  "zipPath": "surveyhoney/008_icono-candado-surveyhoney-el-patio-webflow-studio.svg"
+ },
+ "surv009": {
+  "zipPath": "surveyhoney/009_icono-recompensa-surveyhoney-el-patio-webflow-studio.svg"
+ },
+ "surv010": {
+  "zipPath": "surveyhoney/010_icono-persona-surveyhoney-el-patio-webflow-studio.svg"
+ },
+ "surv011": {
+  "zipPath": "surveyhoney/011_icono-reloj-surveyhoney-el-patio-webflow-studio.svg"
+ },
+ "surv012": {
+  "zipPath": "surveyhoney/012_icono-trofeo-surveyhoney-el-patio-webflow-studio.svg"
+ },
+ "surv013": {
+  "zipPath": "surveyhoney/013_el-patio-surveyhoney-mobile@2x.png",
+  "w": 1118,
+  "h": 1790
+ },
+ "surv014": {
+  "zipPath": "surveyhoney/014_el-patio-surveyhoney-diseno-web-caracteristicas@2x-min.jpg",
+  "w": 1800,
+  "h": 1392
+ },
+ "surv015": {
+  "zipPath": "surveyhoney/015_el-patio-surveyhoney-opinion@2x.jpg",
+  "w": 918,
+  "h": 1051
+ },
+ "surv016": {
+  "zipPath": "surveyhoney/016_el-patio-surveyhoney-diseno-web-caracteristica-responsive@2x-min.png",
+  "w": 460,
+  "h": 820
+ },
+ "surv017": {
+  "zipPath": "surveyhoney/017_el-patio-surveyhoney-diseno-web-formulario-inscripcion-responsive@2x-min.png",
+  "w": 460,
+  "h": 820
+ },
+ "surv018": {
+  "zipPath": "surveyhoney/018_el-patio-surveyhoney-diseno-web-completo@2x-min.jpg",
+  "w": 1800,
+  "h": 5410
+ }
+}

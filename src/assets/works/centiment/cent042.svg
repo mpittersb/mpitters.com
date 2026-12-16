@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-duplication-prevention" transform="translate(-1411 -11198)">
+    <rect id="Rectángulo_2366" data-name="Rectángulo 2366" width="48" height="48" transform="translate(1411 11198)" fill="none"/>
+    <g id="Grupo_714" data-name="Grupo 714" transform="translate(1412.669 11205.885)">
+      <g id="Rectángulo_2395" data-name="Rectángulo 2395" transform="translate(9.331 -0.885)" fill="none" stroke="#4e5af9" stroke-width="1" stroke-dasharray="3.5">
+        <rect width="30" height="30" stroke="none"/>
+        <rect x="0.5" y="0.5" width="29" height="29" fill="none"/>
+      </g>
+      <rect id="Rectángulo_1869" data-name="Rectángulo 1869" width="28" height="28" transform="translate(5.331 5.115)" fill="#4e5af9"/>
+      <g id="Grupo_711" data-name="Grupo 711" transform="translate(10.331 10.253)">
+        <rect id="Rectángulo_1872" data-name="Rectángulo 1872" width="0.812" height="24.265" transform="translate(0 0.575) rotate(-45.001)" fill="#fff"/>
+        <rect id="Rectángulo_1873" data-name="Rectángulo 1873" width="24.265" height="0.812" transform="translate(0 17.158) rotate(-45)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

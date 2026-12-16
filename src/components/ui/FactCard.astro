@@ -7,15 +7,26 @@
  * Sub-lines above (`before`) and below (`after`) the value: Body/LG (body copy never under 13, Matías 2026-12-01).
  * Width: fills its grid cell on every mode.
  * Media (top right): logos and/or round flags at 20 (component anatomy, D15), gap 4.
+ *
+ * Value variants (Figma property "Value"):
+ * - Text (default): `value` in Heading/SM.
+ * - List (`list`): one item per line, Meta style, text/secondary, 6 between lines (e.g. several roles).
+ * - Link (`link`): no label; the value is the link itself, Eyebrow style in text/accent with an inline ↗
+ *   that wraps with the last word. Opens in a new tab. Sits at the bottom like the other values.
  */
 import Flag from './Flag.astro';
+import ArrowUpRight from '../../assets/icons/arrow-up-right-12.svg';
 import { logos, type FlagCode } from '../../lib/assets';
 
 type Media = { logo: string; alt?: string } | { flag: FlagCode; alt?: string };
 
 interface Props {
   label?: string;
-  value: string;
+  value?: string;
+  /** Value=List: one item per line. */
+  list?: string[];
+  /** Value=Link: the value is this link (no label). */
+  link?: { text: string; href: string };
   /** Small line above (e.g. "1 yr 10 mo") or below (e.g. company description) the value. */
   before?: string;
   after?: string;
@@ -24,15 +35,31 @@ interface Props {
   class?: string;
 }
 
-const { label, value, before, after, media = [], class: className } = Astro.props;
+const { label, value, list, link, before, after, media = [], class: className } = Astro.props;
+// Last word + arrow never break apart: the ↗ wraps with the text.
+const linkWords = link?.text.split(' ') ?? [];
+const linkLast = linkWords.pop();
 ---
 
 <div
   class:list={[
-    'relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-inner bg-bg-surface-raised p-gap gap-16 justify-between min-h-113',
+    'relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-inner bg-bg-surface-raised p-gap gap-16 min-h-113',
+    link ? 'justify-end' : 'justify-between',
     className,
   ]}
 >
+  {
+    link && (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" class="type-eyebrow text-text-accent transition-opacity hover:opacity-85">
+        {linkWords.join(' ')}{' '}
+        <span class="whitespace-nowrap">
+          {linkLast}
+          <ArrowUpRight aria-hidden="true" class="ms-4 inline-block size-12 align-top" />
+        </span>
+      </a>
+    )
+  }
+  {!link && (
   <div class="flex items-center justify-between">
     <p class="type-eyebrow text-text-accent">{label ?? '​'}</p>
     {
@@ -43,9 +70,20 @@ const { label, value, before, after, media = [], class: className } = Astro.prop
       )
     }
   </div>
+  )}
+  {!link && (
   <div class="flex flex-col gap-4">
     {before && <p class="type-body-lg text-text-tertiary">{before}</p>}
-    <p class="type-heading-sm text-text-primary">{value}</p>
+    {
+      list ? (
+        <ul class="type-meta flex flex-col gap-6 text-text-secondary">
+          {list.map((item) => <li>{item}</li>)}
+        </ul>
+      ) : (
+        <p class="type-heading-sm text-text-primary">{value}</p>
+      )
+    }
     {after && <p class="type-body-lg text-text-tertiary">{after}</p>}
   </div>
+  )}
 </div>

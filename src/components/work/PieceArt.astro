@@ -1,0 +1,152 @@
+---
+/**
+ * The inside of the slider stage for one piece and one viewport: a port of `stageInner()` from the encaje lab
+ * (docs/single-work-handoff/lab-reference.html). `vp="d"` uses the export's desktop values (≥ 768), `vp="m"` the
+ * mobile values and the mobile-only behaviours (stacked phones and gallery). Values are % of the stage,
+ * so sizes use container units (cqw / cqh) on layers with `container-type: size`.
+ *
+ * Categories:
+ * - fill     cover from a focus point (fx, fy) with zoom
+ * - center   over=fit: fits inside size% of the stage, valign center | top | bottom (flush to that edge)
+ *            over=scroll: size% wide, same margin all round, the stage scrolls vertically
+ * - phones   images h% of the stage height (width limits only when they don't fit), reverse key order;
+ *            valign center | top | bottom | stagger (left flush bottom, right flush top, alternating).
+ *            Mobile, several images: stacked, h = height of the whole stack.
+ * - grid     cols columns, each piece size% of its cell
+ * - gallery  one row at h% height, the middle one centred, the sides cut by the stage.
+ *            Mobile, several: stacked, each w% wide, first and last cut at the top and bottom.
+ * - strip    h% of the stage height, left% margin, scrolls horizontally, with a minimap
+ * Background image (bgimg, center only) covers the whole stage behind the piece. Shadow = shadow/float.
+ *
+ * The piece's colours are content (from the export), not tokens; fill uses the art muted background.
+ */
+import PieceImg from './PieceImg.astro';
+import type { Piece } from '../../data/works';
+
+interface Props {
+  piece: Piece;
+  vp: 'd' | 'm';
+}
+
+const { piece, vp } = Astro.props;
+const v = vp === 'd' ? piece.desktop : piece.mobile;
+const n = (a: string, fallback = 0) => (v[a] === undefined || v[a] === '' ? fallback : Number(v[a]));
+const imgs = piece.images;
+const SH = n('shadow') > 0 ? 'box-shadow:var(--shadow-float);' : '';
+const bgimg = piece.bgimg[vp === 'd' ? 'desktop' : 'mobile'];
+const align = (a: unknown) => ({ center: 'center', top: 'flex-start', bottom: 'flex-end' })[String(a)] ?? 'center';
+
+/* center / fit: inset (100 - size) / 2 %, pinned to the top or bottom edge when valign says so. */
+const fitInset = (100 - n('size', 80)) / 2;
+const fitLayer = [
+  `inset:${fitInset}%`,
+  v.valign === 'top' ? 'top:0' : '',
+  v.valign === 'bottom' ? 'bottom:0' : '',
+  'display:flex',
+  `align-items:${align(v.valign)}`,
+  'justify-content:center',
+  'container-type:size',
+].filter(Boolean).join(';');
+
+/* phones */
+const pad = n('pad'), gap = n('gap');
+const reversed = imgs.slice().reverse();
+const sumA = reversed.reduce((t, i) => t + (i.ar || 0.5), 0);
+const H = `min(${n('h', 90)}cqh, calc((${100 - 2 * pad}cqw - ${(imgs.length - 1) * gap}cqw) / ${sumA}))`;
+const maxA = Math.max(...imgs.map((i) => i.ar || 0.5));
+const GH = `min(calc((${n('h', 90)}cqh - ${(imgs.length - 1) * gap}cqw) / ${imgs.length}), calc(${100 - 2 * pad}cqw / ${maxA}))`;
+const phoneAlign = (j: number) => (v.valign === 'stagger' ? (j % 2 ? 'flex-start' : 'flex-end') : align(v.valign));
+
+/* grid */
+const cols = n('cols', 3);
+const rows = Math.ceil(imgs.length / cols);
+const size = n('size', 45);
+---
+
+{piece.cat === 'fill' && (
+  <div class="absolute inset-0">
+    <PieceImg img={imgs[0]} style={`width:100%;height:100%;object-fit:cover;object-position:${n('fx', 50)}% ${n('fy', 50)}%;transform:scale(${n('zoom', 100) / 100});transform-origin:${n('fx', 50)}% ${n('fy', 50)}%`} />
+  </div>
+)}
+
+{piece.cat === 'center' && bgimg && (
+  <div class="absolute inset-0"><PieceImg img={bgimg} style="width:100%;height:100%;object-fit:cover" /></div>
+)}
+
+{piece.cat === 'center' && v.over === 'scroll' && (
+  <div class="absolute inset-0">
+    <div data-ovs="y" class="absolute inset-0 overflow-y-auto" style="container-type:size">
+      <div style={`padding:${(100 - n('size', 80)) / 2}cqw`}>
+        <PieceImg img={imgs[0]} style={`width:100%;height:auto;${SH}`} />
+      </div>
+    </div>
+  </div>
+)}
+
+{piece.cat === 'center' && v.over !== 'scroll' && (
+  <div class="absolute" style={fitLayer}>
+    <PieceImg img={imgs[0]} style={`width:min(100cqw, calc(100cqh * ${imgs[0].ar}));height:auto;${SH}`} />
+  </div>
+)}
+
+{piece.cat === 'phones' && (
+  <div class="absolute inset-0 overflow-hidden" style="container-type:size">
+    {vp === 'm' && imgs.length > 1 ? (
+      <div class="absolute inset-0 flex flex-col items-center" style={`justify-content:${align(v.valign)};gap:${gap}cqw`}>
+        {imgs.map((img) => (
+          <div class="flex-none" style={`height:${GH}`}><PieceImg img={img} sizes="60vw" style={`height:100%;width:auto;max-width:none;${SH}`} /></div>
+        ))}
+      </div>
+    ) : (
+      <div class="absolute inset-0 flex justify-center" style={`gap:${gap}cqw`}>
+        {reversed.map((img, j) => (
+          <div class="flex-none" style={`align-self:${phoneAlign(j)};height:${H}`}><PieceImg img={img} sizes="(min-width: 960px) 500px, 50vw" style={`height:100%;width:auto;max-width:none;${SH}`} /></div>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
+{piece.cat === 'grid' && (
+  <div class="absolute grid" style={`inset:${n('pad')}%;gap:${n('gap')}%;grid-template-columns:repeat(${cols},1fr);grid-template-rows:repeat(${rows},1fr)`}>
+    {imgs.map((img) => (
+      <div class="flex min-h-0 min-w-0 items-center justify-center">
+        <PieceImg img={img} sizes={`(min-width: 960px) ${Math.round(1100 / cols)}px, ${Math.round(100 / cols)}vw`} style={`width:${size}%;height:auto;max-height:${size}%;object-fit:contain;${SH}`} />
+      </div>
+    ))}
+  </div>
+)}
+
+{piece.cat === 'gallery' && (
+  <div class="absolute inset-0 overflow-hidden" style="container-type:size">
+    {vp === 'm' && imgs.length > 1 ? (
+      <div class="absolute inset-0 flex flex-col items-center justify-center" style={`gap:${gap}cqw`}>
+        {imgs.map((img) => <PieceImg img={img} sizes="90vw" style={`flex:none;width:${n('w', 80)}cqw;height:auto;max-width:none;${SH}`} />)}
+      </div>
+    ) : (
+      <div class="absolute inset-0 flex items-center justify-center" style={`gap:${gap}cqw`}>
+        {imgs.map((img) => <PieceImg img={img} sizes="(min-width: 960px) 600px, 60vw" style={`flex:none;height:${n('h', 62)}cqh;width:auto;max-width:none;${SH}`} />)}
+      </div>
+    )}
+  </div>
+)}
+
+{piece.cat === 'strip' && (
+  <>
+    <div class="absolute inset-0">
+      <div data-ovs="x" data-strip class="absolute inset-0 overflow-x-auto overflow-y-hidden overscroll-x-contain" style="container-type:size">
+        <div class="flex h-full w-max items-center" style={`padding-left:${n('left', 8)}cqw;padding-right:${n('left', 8)}cqw`}>
+          <PieceImg img={imgs[0]} sizes={`${Math.round((vp === 'd' ? 810 : 540) * (n('h', 46) / 100) * imgs[0].ar)}px`} style={`flex:none;height:${n('h', 46)}cqh;width:auto;max-width:none;${SH}`} />
+        </div>
+      </div>
+    </div>
+    <!-- Minimap: the whole strip dimmed, the visible part in colour and outlined. Click to jump. -->
+    <div data-minimap class:list={['absolute top-16 left-16 z-4 cursor-pointer', vp === 'd' ? 'w-140' : 'w-96']}>
+      <div data-minimap-image class="relative rounded-[--spacing(3)] bg-border-divider" style={`aspect-ratio:${imgs[0].ar}`}>
+        <div class="opacity-20"><PieceImg img={imgs[0]} sizes="140px" style="width:100%;height:100%;object-fit:cover;border-radius:inherit" /></div>
+        <div data-minimap-clip class="absolute inset-0" style="clip-path:inset(0 80% 0 0)"><PieceImg img={imgs[0]} sizes="140px" style="width:100%;height:100%;object-fit:cover" /></div>
+        <div data-minimap-view class="pointer-events-none absolute inset-y-0 left-0 w-1/5 rounded-[--spacing(2)] outline-[length:--spacing(1.5)] outline-offset-3 outline-text-primary outline-solid" />
+      </div>
+    </div>
+  </>
+)}

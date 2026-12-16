@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-ip-verification" transform="translate(-447 -11090.5)">
+    <rect id="Rectángulo_2359" data-name="Rectángulo 2359" width="48" height="48" transform="translate(447 11090.5)" fill="none"/>
+    <g id="Grupo_4339" data-name="Grupo 4339" transform="translate(-1.492 0.008)">
+      <g id="Grupo_3046" data-name="Grupo 3046" transform="translate(454.492 11096.492)">
+        <path id="Trazado_639" data-name="Trazado 639" d="M921,738a18,18,0,0,1,0,36" transform="translate(-903 -738)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+        <path id="Trazado_640" data-name="Trazado 640" d="M921,738c4.971,0,9,8.059,9,18s-4.029,18-9,18" transform="translate(-903 -738)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+        <path id="Trazado_641" data-name="Trazado 641" d="M921,738v36" transform="translate(-903 -738)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+        <path id="Trazado_642" data-name="Trazado 642" d="M899.5,738c-4.971,0-9,8.059-9,18s4.029,18,9,18" transform="translate(-881.5 -738)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+        <path id="Trazado_643" data-name="Trazado 643" d="M878,774a18,18,0,0,1,0-36" transform="translate(-860 -738)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+      </g>
+      <line id="Línea_2237" data-name="Línea 2237" x1="35.852" transform="translate(454.64 11114.492)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+      <line id="Línea_2238" data-name="Línea 2238" x2="31.131" transform="translate(456.853 11105.56)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+      <line id="Línea_2239" data-name="Línea 2239" x1="31.131" transform="translate(457 11123.492)" fill="none" stroke="#4e5af9" stroke-miterlimit="10" stroke-width="1"/>
+    </g>
+    <g id="Grupo_4340" data-name="Grupo 4340" transform="translate(-44 -127.5)">
+      <path id="Trazado_763" data-name="Trazado 763" d="M8,0a8,8,0,0,1,8,8c0,4.418-8,16-8,16S0,12.418,0,8A8,8,0,0,1,8,0Z" transform="translate(507 11218)" fill="#4e5af9"/>
+      <circle id="Elipse_10310" data-name="Elipse 10310" cx="3" cy="3" r="3" transform="translate(512 11223)" fill="#fff"/>
+    </g>
+  </g>
+</svg>

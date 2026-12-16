@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="174" height="174" viewBox="0 0 174 174">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectángulo_3154" data-name="Rectángulo 3154" width="158" height="158"/>
+    </clipPath>
+    <linearGradient id="linear-gradient" x1="0.153" y1="0.122" x2="0.152" y2="0.898" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fdc14e"/>
+      <stop offset="1" stop-color="#f46818"/>
+    </linearGradient>
+  </defs>
+  <g id="icono-recompensa-surveyhoney-el-patio-webflow-studio" transform="translate(-894 -4125)">
+    <g id="ico-ad-money-surveyhoney_" data-name="ico-ad-money-surveyhoney –" transform="translate(902 4133)">
+      <g id="ico-ad-money-surveyhoney_2" data-name="ico-ad-money-surveyhoney_" clip-path="url(#clip-path)">
+        <path id="ico-ad-money-gradient-sh" d="M41,96.542a23.832,23.832,0,1,1,23.832,23.832A23.826,23.826,0,0,1,41,96.542ZM90.112,78.9a17.38,17.38,0,1,1,17.38,17.38h0A17.448,17.448,0,0,1,90.112,78.9ZM70.1,60.86a11.06,11.06,0,1,1,11.06,11.06A10.959,10.959,0,0,1,70.1,60.86Z" transform="translate(12.983 15.77)" fill="url(#linear-gradient)"/>
+        <path id="ico-ad-money-outline-sh" d="M16,111.951c0-29.625,33.443-73.075,53.72-73.075s53.72,43.45,53.72,73.075c0,12.113-10.533,28.177-53.72,28.177S16,124.064,16,111.951ZM41.017,30.713c8.163,0,15.668,7.242,23.832,7.242l-24.227,2.5c-9.612-.132-7.768-9.743.395-9.743Zm11.06-15.8c0-3.95,35.023-3.95,35.023,0,0,9.743-10.928,23.832-17.512,23.832S52.077,24.656,52.077,14.913Z" transform="translate(5.067 3.784)" fill="none" stroke="#4e5bf9" stroke-miterlimit="10" stroke-width="7"/>
+      </g>
+    </g>
+    <rect id="Rectángulo_3160" data-name="Rectángulo 3160" width="174" height="174" transform="translate(894 4125)" fill="none"/>
+  </g>
+</svg>

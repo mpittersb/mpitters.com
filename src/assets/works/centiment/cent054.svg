@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-proxy-detection" transform="translate(-691 -11091)">
+    <rect id="Rectángulo_2362" data-name="Rectángulo 2362" width="48" height="48" transform="translate(691 11091)" fill="none"/>
+    <path id="Trazado_509" data-name="Trazado 509" d="M0,5.76V18" transform="translate(715.5 11112.5)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+    <path id="Trazado_764" data-name="Trazado 764" d="M0,5.76v36" transform="translate(738.76 11130.5) rotate(90)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+    <rect id="Rectángulo_2360" data-name="Rectángulo 2360" width="36" height="10" transform="translate(697 11097)" fill="#4e5af9"/>
+    <circle id="Elipse_10311" data-name="Elipse 10311" cx="2" cy="2" r="2" transform="translate(701 11100)" fill="#fff"/>
+    <circle id="Elipse_10312" data-name="Elipse 10312" cx="2" cy="2" r="2" transform="translate(707 11100)" fill="#fff"/>
+    <rect id="Rectángulo_2361" data-name="Rectángulo 2361" width="36" height="10" transform="translate(697 11109)" fill="#4e5af9"/>
+    <circle id="Elipse_10313" data-name="Elipse 10313" cx="2" cy="2" r="2" transform="translate(701 11112)" fill="#fff"/>
+    <circle id="Elipse_10314" data-name="Elipse 10314" cx="2" cy="2" r="2" transform="translate(707 11112)" fill="#fff"/>
+    <circle id="Elipse_10315" data-name="Elipse 10315" cx="2.5" cy="2.5" r="2.5" transform="translate(713 11128)" fill="#4e5af9"/>
+  </g>
+</svg>

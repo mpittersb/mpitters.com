@@ -1,0 +1,62 @@
+---
+/**
+ * Grey box with a list of Work items (Figma Home "Work card · Selected work" 600:2507 / 600:2612 / 600:2716 / 600:2834;
+ * Single work "Work card · Next work" 617:3638).
+ *
+ * - Tablet L & Desktop (≥ 768, `rows`): header (eyebrow + headline, at the section-header inset: header-padding,
+ *   28 top and bottom) and the items as Work item Row, one under another (gap 12).
+ * - Tablet & Mobile (< 768), and whenever `rows` is off: 2-column grid (gap 12). The first cell is the header
+ *   (inset 16, eyebrow → headline 12), then the items as Work item Card.
+ * Items are Surface=Raised (white on the grey box).
+ */
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import Headline from '../ui/Headline.astro';
+import AccentText from '../ui/AccentText.astro';
+import WorkItem from '../ui/WorkItem.astro';
+import type { Work } from '../../data/works';
+
+interface Props {
+  items: Work[];
+  /** Headline with the *italic* fragment. */
+  headline: string;
+  /** Eyebrow above the headline (same text in the row layout and in the grid header). */
+  eyebrow?: string;
+  showNumber?: boolean;
+  /** Row layout from Tablet L. Off: the grid on every breakpoint. */
+  rows?: boolean;
+  'aria-label'?: string;
+}
+
+const { items, headline, eyebrow, showNumber = true, rows = true, 'aria-label': ariaLabel } = Astro.props;
+const number = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<Box aria-label={ariaLabel}>
+  <Container1920 class="flex flex-col gap-12">
+    {
+      rows && (
+        <>
+          <div class="hidden flex-col gap-12 px-header-padding py-28 tablet-l:flex">
+            {eyebrow && <p class="type-eyebrow text-text-accent">{eyebrow}</p>}
+            <Headline style="heading-xl" class="max-w-429"><AccentText text={headline} /></Headline>
+          </div>
+          <ul class="hidden flex-col gap-12 tablet-l:flex">
+            {items.map((w, i) => (
+              <li><WorkItem variant="row" number={number(i)} showNumber={showNumber} name={w.name} roles={w.role} href={w.href} cover={w.cover} /></li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+    <div class:list={['grid grid-cols-2 gap-12', rows && 'tablet-l:hidden']}>
+      <div class="flex flex-col gap-12 p-16">
+        {eyebrow && <p class="type-eyebrow text-text-accent">{eyebrow}</p>}
+        <Headline style="heading-xl"><AccentText text={headline} /></Headline>
+      </div>
+      {items.map((w) => (
+        <WorkItem variant="card" name={w.name} roles={w.role} href={w.href} cover={w.cover} />
+      ))}
+    </div>
+  </Container1920>
+</Box>

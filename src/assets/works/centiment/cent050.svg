@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="sm-icon-path-purchase" transform="translate(-554 -2848)">
+    <rect id="Rectángulo_2616" data-name="Rectángulo 2616" width="48" height="48" transform="translate(554 2848)" fill="none"/>
+    <g id="Grupo_5494" data-name="Grupo 5494" transform="translate(-660.557 -914)">
+      <circle id="Elipse_10337" data-name="Elipse 10337" cx="17" cy="17" r="17" transform="translate(1222 3769)" fill="#4e5af9"/>
+      <path id="Trazado_1009" data-name="Trazado 1009" d="M10.274-12.628a4.588,4.588,0,0,0-1.408-1.628,3.407,3.407,0,0,0-1.672-.616v-1.914H5.874v1.914a3.7,3.7,0,0,0-3.432,3.74,3.016,3.016,0,0,0,1.012,2.4A8.228,8.228,0,0,0,5.874-7.3v6.028A2.5,2.5,0,0,1,4.158-2.09a3.315,3.315,0,0,1-.88-1.87l-1.584.44a5.5,5.5,0,0,0,1.364,2.6A4.274,4.274,0,0,0,5.874.264V2.222h1.32V.176A4.353,4.353,0,0,0,10.8-4.246,3.685,3.685,0,0,0,9.768-6.908a7.085,7.085,0,0,0-2.574-1.54v-4.884a1.839,1.839,0,0,1,.946.462,3.83,3.83,0,0,1,.836,1.1Zm-3.08,5.94a4.21,4.21,0,0,1,1.232.77,2.374,2.374,0,0,1,.7,1.738A2.874,2.874,0,0,1,7.194-1.364ZM5.874-9.042A4.059,4.059,0,0,1,4.62-9.834a1.731,1.731,0,0,1-.55-1.32,2.111,2.111,0,0,1,1.8-2.178Z" transform="translate(1233 3793)" fill="#fff"/>
+      <path id="Trazado_902" data-name="Trazado 902" d="M5,0V5H0" transform="translate(1259.592 3805.535) rotate(180)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+      <path id="Trazado_903" data-name="Trazado 903" d="M5,5V0H0" transform="translate(1222.593 3765.535) rotate(90)" fill="none" stroke="#4e5af9" stroke-width="1"/>
+    </g>
+  </g>
+</svg>
