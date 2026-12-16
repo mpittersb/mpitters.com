@@ -5,6 +5,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 import { tokens } from '../styles/tokens.generated';
+import faviconSvg from '../../public/favicon.svg?raw';
 import BottomBlur from '../components/layout/BottomBlur.astro';
 
 interface Props {
@@ -29,6 +30,18 @@ const {
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Saved accent (src/scripts/accent.ts): applied in <head>, before the first paint, on every page.
+const accentModes = Object.keys(tokens.accentModes);
+const accentKey = 'mpitters:accent';
+const accentDefault = tokens.accentDefault;
+// Favicon in each mode's accent: the same SVG with its fill swapped (the default mode keeps /favicon.svg).
+const faviconFill = faviconSvg.match(/fill="(#[0-9a-fA-F]{6})"/)![1];
+const favicons = Object.fromEntries(
+  Object.entries(tokens.accentModes).map(([mode, v]) => [
+    mode,
+    mode === accentDefault ? '/favicon.svg' : `data:image/svg+xml,${encodeURIComponent(faviconSvg.replaceAll(faviconFill, v.accent))}`,
+  ]),
+);
 const imageUrl = new URL(image, Astro.site);
 ---
 
@@ -36,6 +49,26 @@ const imageUrl = new URL(image, Astro.site);
 <html lang="en" data-accent={tokens.accentDefault}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ accentModes, accentKey, favicons }}>
+      // Applies a mode: <html data-accent> and the favicon. accent.ts calls it when the picker changes.
+      window.mpittersAccent = (mode) => {
+        if (!accentModes.includes(mode)) return;
+        document.documentElement.dataset.accent = mode;
+        const icon = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+        if (icon) icon.href = favicons[mode];
+      };
+      const applySaved = () => {
+        try {
+          const saved = localStorage.getItem(accentKey);
+          if (saved) window.mpittersAccent(saved);
+        } catch {}
+      };
+      // The icon <link> comes later in <head>: apply now (no flash of the default accent) and again once it exists.
+      applySaved();
+      document.addEventListener('DOMContentLoaded', applySaved);
+      // Back/forward cache: a page restored from it keeps its old state, so apply the saved one again.
+      addEventListener('pageshow', (e) => e.persisted && applySaved());
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
