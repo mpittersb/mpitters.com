@@ -8,6 +8,7 @@ import '../styles/global.css';
 import { tokens } from '../styles/tokens.generated';
 import faviconSvg from '../../public/favicon.svg?raw';
 import BottomBlur from '../components/layout/BottomBlur.astro';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title: string;
@@ -96,5 +97,6 @@ const imageUrl = new URL(image, Astro.site);
   <body class="min-h-dvh">
     <slot />
     <BottomBlur />
+    <Analytics />
   </body>
 </html>
