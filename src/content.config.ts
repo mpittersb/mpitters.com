@@ -16,7 +16,8 @@ const work = defineCollection({
     order: z.number(),
     /** Work name (upcoming cards show it in the meta row). */
     name: z.string().optional(),
-    status: z.enum(['published', 'upcoming']),
+    /** `hidden`: kept as data, not shown on the home (Social Radar and Appical since 2026-12-28). */
+    status: z.enum(['published', 'upcoming', 'hidden']),
     /** PENDIENTE (brief §3): final slugs. */
     href: z.string().optional(),
     releaseLabel: z.string().optional(),

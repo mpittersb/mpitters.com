@@ -1,7 +1,7 @@
 {
   "name": "Appical",
   "order": 3,
-  "status": "upcoming",
+  "status": "hidden",
   "releaseLabel": "Releasing dec 2026",
   "headline": "A marketing site, *built like a product.*",
   "summary": "HubSpot to Webflow migration for an employee journey platform.",
