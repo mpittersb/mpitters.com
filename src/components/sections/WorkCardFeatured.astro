@@ -23,6 +23,7 @@ import CollabAfter from '../art/CollabAfter.astro';
 import SettingLevels from '../art/SettingLevels.astro';
 import ColourTokens from '../art/ColourTokens.astro';
 import RadarListing from '../art/RadarListing.astro';
+import ReviewInbox from '../art/ReviewInbox.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
@@ -64,6 +65,7 @@ const { data } = Astro.props.entry;
             {data.art === 'collaboration' && <ArtScale scale={{ mobile: 0.8, tablet: 1 }}><div class="rounded-[--spacing(16)] bg-bg-surface p-28"><CollabAfter /></div></ArtScale>}
             {data.art === 'levels' && <ArtScale scale={{ mobile: 1.1, tablet: 1.4 }}><SettingLevels level="question" /></ArtScale>}
             {data.art === 'listing' && <div class="self-start pt-28 tablet:pt-40"><ArtScale scale={{ mobile: 0.72, tablet: 0.85 }}><div class="rounded-[--spacing(28)] shadow-[0_--spacing(8)_--spacing(24)_0_var(--color-shadow-drop)]"><RadarListing /></div></ArtScale></div>}
+            {data.art === 'inbox' && <div class="max-tablet:self-start max-tablet:pt-28"><ArtScale scale={{ mobile: 0.8, tablet: 0.9 }}><div class="rounded-[--spacing(16)] shadow-[0_--spacing(8)_--spacing(24)_0_var(--color-shadow-drop)]"><ReviewInbox /></div></ArtScale></div>}
             {data.art === 'tokens' && <div class="self-start pt-40"><ArtScale scale={{ mobile: 1, tablet: 1.4 }}><ColourTokens /></ArtScale></div>}
           </div>
         )

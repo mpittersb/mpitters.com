@@ -34,11 +34,11 @@ import { site } from '../../lib/site';
       class="hero-container relative mx-auto w-full max-w-(--layout-size-container-max) max-tablet:overflow-clip max-tablet:rounded-box max-tablet:rounded-tr-none tablet:rounded-br-box tablet:p-gap tablet:pt-13"
     >
       <!-- Content -->
-      <div class="relative flex max-tablet:flex-col max-tablet:pt-20 max-tablet:pb-240 tablet:px-header-padding tablet:pt-40 tablet:pb-80">
+      <div class="relative flex max-tablet:flex-col max-tablet:pt-20 max-tablet:pb-280 tablet:px-header-padding tablet:pt-40 tablet:pb-80">
         <!-- Text wraps on its own, balanced (text-balance), with a 302 minimum from Tablet up, so the photo stays in view. -->
         <div class="flex-1 max-tablet:px-content-inset tablet:min-w-302 text-balance">
-          <HeroHeader eyebrow="AI-First product design" subtitle="Independent & in-house." size="lg" tone="subtle">
-            Product design <em>beyond</em> a clean, and intuitive UI
+          <HeroHeader eyebrow={site.role} subtitle={site.intro} size="lg" tone="subtle">
+            Product design <em>beyond</em> a clean, intuitive UI
           </HeroHeader>
         </div>
 

@@ -73,6 +73,8 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | Componente | Nodo de Figma | Notas |
 |---|---|---|
 | `Nav` | Nav 352:7016 | — |
+| `HowIWorkWithAI` | Sin nodo en Figma (**PENDIENTE**) | Home, entre los casos y Selected work (2026-12-30). Cinco pasos; cada uno con su ejemplo en la bandeja de revisión de Social Radar. Textos en `src/data/home.ts` |
+| `Experience` | Sin nodo en Figma (**PENDIENTE**) | Home, después de Selected work (2026-12-30). Trayectoria del CV, CV en PDF (`public/Matias-Pitters-CV.pdf`) y email. Textos en `src/data/home.ts` |
 | `Hero` | Hero 352:6334 (Desktop / Tablet / Mobile) | Interpolación Mobile 390→640 con `clamp()` y unidades de contenedor |
 | `WorkCardFeatured` | Work card · Centiment 352:7249 | Horizontal solo ≥1440 (D4) |
 | `WorkCardUpcoming` | Work card · Social Radar / Appical 352:7299 / 352:7324 | Solo texto (2026-12-16): fila meta (nombre + Releasing) y titular. `half` solo cuando van 2 por fila |

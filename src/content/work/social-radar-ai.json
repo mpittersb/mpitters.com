@@ -1,0 +1,22 @@
+{
+  "name": "Social Radar · AI pipeline",
+  "order": 4,
+  "status": "published",
+  "href": "/case-studies/social-radar-ai",
+  "headline": "The AI decides. *Or it asks me.*",
+  "summary": "The pipeline behind Social Radar. 70% of events go in with no human touch. The rest wait for me in an inbox.",
+  "tools": [
+    {
+      "name": "Claude",
+      "logo": "claude",
+      "bg": "#d97757"
+    },
+    {
+      "name": "Convex",
+      "logo": "convex",
+      "bg": "#ee342f"
+    }
+  ],
+  "artLabel": "Review inbox",
+  "art": "inbox"
+}

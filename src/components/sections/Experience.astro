@@ -1,0 +1,42 @@
+---
+/**
+ * Home "Experience" (2026-12-30, no Figma node yet: PENDIENTE). Same content and row construction as the CV:
+ * dates + company on the left, role + one line on the right. Then CV and email.
+ * Row: stacked up to Tablet (gap 8), 1/3 · 2/3 from Tablet L (gap 28).
+ */
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+import { experience } from '../../data/home';
+import { site } from '../../lib/site';
+---
+
+<Section aria-label="Experience">
+  <Box>
+    <Container1920 class="flex flex-col gap-gap">
+      <SectionHeader eyebrow="Experience" headline="From web design *to product.*" />
+      <ol class="flex flex-col gap-gap">
+        {
+          experience.map((e) => (
+            <li class="flex flex-col gap-8 rounded-inner bg-bg-surface-raised px-20 py-16 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-28 tablet-l:py-20">
+              <div class="flex flex-col gap-8">
+                <p class="type-eyebrow text-text-accent">{e.dates}</p>
+                <h3 class="type-heading-md text-text-primary">{e.company}</h3>
+              </div>
+              <div class="flex flex-col gap-4 tablet-l:col-span-2">
+                <p class="type-title text-text-primary">{e.role}</p>
+                <p class="type-body-summary text-text-secondary">{e.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="flex flex-wrap gap-gap p-header-padding">
+        <Button label="View CV" href={site.cv} icon="arrow-up-right" external />
+        <Button label={site.email} href={`mailto:${site.email}`} variant="secondary" />
+      </div>
+    </Container1920>
+  </Box>
+</Section>

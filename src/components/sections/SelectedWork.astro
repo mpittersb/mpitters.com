@@ -11,7 +11,7 @@ import WorkCardUpcoming from './WorkCardUpcoming.astro';
 import WorkList from './WorkList.astro';
 import { works } from '../../data/works';
 
-/** Appical has a case study but no card of its own: it opens the list (four cards on the home, Matías 2026-12-30). */
+/** Appical has a case study but no card of its own: it opens the list (five cards on the home, Matías 2026-12-30). */
 const list = [{ name: 'Appical', href: '/case-studies/appical', role: ['Team lead', 'Webflow lead', 'Dev'], art: 'page' as const }, ...works];
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -30,6 +30,8 @@ const upcoming = work.filter((w) => w.data.status === 'upcoming');
       </div>
     )
   }
+  <!-- Between the case studies and the list: "How I work with AI" on the home. -->
+  <slot />
   <WorkList
     items={list}
     headline="Selected *work*"

@@ -1,0 +1,37 @@
+---
+/**
+ * Home "How I work with AI" (2026-12-30, no Figma node yet: PENDIENTE). Sits between the case studies and the works list.
+ * Section header + five steps, one raised row each: step · what I do · the same step in one real feature
+ * (Social Radar's review inbox). Copy from Matías's own answers in job applications.
+ * Row: stacked up to Tablet (gap 8), 3 columns from Tablet L (gap 28).
+ */
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+import { aiSteps } from '../../data/home';
+---
+
+<Box as="section" aria-label="How I work with AI">
+  <Container1920 class="flex flex-col gap-gap">
+    <SectionHeader
+      eyebrow="How I work with AI"
+      headline="Agentic design, agentic development, *human ownership.*"
+      description="Every feature goes through the same five steps. Here they are with a real one: the inbox where I review what Social Radar’s AI is not sure about."
+    />
+    <ol class="flex flex-col gap-gap">
+      {
+        aiSteps.map((s) => (
+          <li class="flex flex-col gap-8 rounded-inner bg-bg-surface-raised px-20 py-16 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-28 tablet-l:py-20">
+            <h3 class="type-heading-md text-text-primary">{s.title}</h3>
+            <p class="type-body-summary text-text-primary">{s.text}</p>
+            <p class="type-body-summary text-text-tertiary">{s.example}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="p-header-padding">
+      <Button label="See the AI pipeline" href="/case-studies/social-radar-ai" variant="secondary" />
+    </div>
+  </Container1920>
+</Box>

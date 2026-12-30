@@ -2,13 +2,18 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import SelectedWork from '../components/sections/SelectedWork.astro';
+import HowIWorkWithAI from '../components/sections/HowIWorkWithAI.astro';
+import Experience from '../components/sections/Experience.astro';
 import MapCard from '../components/sections/MapCard.astro';
 import WebflowCard from '../components/sections/WebflowCard.astro';
 ---
 
-<PageLayout title="Matías Pitters · End-to-end product designer">
+<PageLayout title="Matías Pitters · Senior product designer">
   <Hero />
-  <SelectedWork />
+  <SelectedWork>
+    <HowIWorkWithAI />
+  </SelectedWork>
+  <Experience />
   <MapCard />
   <WebflowCard />
 </PageLayout>
