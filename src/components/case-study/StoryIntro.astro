@@ -1,0 +1,41 @@
+---
+/**
+ * Intro of a case study in reading format (test, 2026-12-30, PENDIENTE Matías): H1, one sentence with the result, and the facts as a plain list.
+ * No box, no eyebrow. Text styles: Display/XL, Body/XL, Body/LG.
+ * Spacing (D15): top 28 / 40 / 80 · H1 → sentence 16 / 20 · sentence → facts 28 / 40. Facts: 1 column on Mobile, 2 from Tablet, 3 from Desktop.
+ */
+import Section from '../layout/Section.astro';
+import Container1920 from '../layout/Container1920.astro';
+import Headline from '../ui/Headline.astro';
+import AccentText from '../ui/AccentText.astro';
+
+interface Props {
+  /** \n = line break, *asterisks* = italic accent (only here: chapter headlines have none). */
+  headline: string;
+  subtitle: string;
+  facts: { label: string; value: string }[];
+}
+
+const { headline, subtitle, facts } = Astro.props;
+---
+
+<Section aria-label="Intro">
+  <Container1920 class="flex flex-col gap-28 pt-28 pb-20 tablet:gap-40 tablet:pt-40 desktop:pt-80">
+    <div class="flex flex-col gap-16 px-header-padding tablet:gap-20">
+      <Headline as="h1" style="display-xl">
+        {headline.split('\n').map((line, i) => <>{i > 0 && <br />}<AccentText text={line} /></>)}
+      </Headline>
+      <p class="type-body-xl max-w-563 text-text-secondary">{subtitle}</p>
+    </div>
+    <dl class="type-body-lg grid grid-cols-1 gap-x-28 px-header-padding tablet:grid-cols-2 desktop:grid-cols-3">
+      {
+        facts.map((f) => (
+          <div class="flex gap-16 border-t border-border-divider py-12 desktop:flex-col desktop:gap-4">
+            <dt class="w-88 shrink-0 text-text-tertiary">{f.label}</dt>
+            <dd class="min-w-0 text-text-primary">{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Container1920>
+</Section>

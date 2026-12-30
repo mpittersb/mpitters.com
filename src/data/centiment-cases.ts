@@ -162,63 +162,66 @@ export const surveyBuilder = {
     description:
       'How Centiment’s survey builder went from free add-on to a new subscription-based revenue line. A case study on designing depth for expert users.',
   },
+  /**
+   * Reading format (test, 2026-12-30): the chapter headlines alone tell the story, in order. One sentence each, no accent.
+   * Paragraphs are short, one idea each.
+   */
   intro: {
-    eyebrow: 'Case study · Centiment · Survey builder',
     headline: 'Once free.\nNow *a revenue line*',
-    subtitle: 'Researchers need depth. I redesigned the builder so they could reach all of it without getting lost.',
+    subtitle:
+      'Centiment gave its survey builder away. I led the redesign, and it became a new subscription-based revenue line.',
     facts: [
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Duration', value: 'Nov 2023 – Aug 2025' },
       { label: 'Worked with', value: 'CEO, project managers, engineering and the design team' },
-      { label: 'Result', value: 'A new subscription-based revenue line' },
     ],
   },
   problem: {
-    eyebrow: '01 · The problem',
-    headline: 'A profitable service. *A product given away.*',
-    description:
-      'Centiment made its money finding people to answer surveys. The survey builder came free with it. Many clients bought the audience and built their survey on another platform. The goal was a builder good enough to charge for, so each side of the business would feed the other.',
+    headline: 'Clients bought the audience and built the survey somewhere else.',
+    text: [
+      'Centiment made its money finding people to answer surveys. The builder came free with it, and many clients used another platform instead.',
+      'The goal was a builder good enough to charge for, so each side of the business would feed the other.',
+    ],
   },
   levels: {
-    header: {
-      eyebrow: '02 · Decision one',
-      headline: 'Every setting has *one of three homes.*',
-      description:
-        'Logic, quotas, randomising, minimum times. Researchers use all of it, so hiding it was not an option. I sorted control by what it affects. Once you know the level, you know where to look.',
-    },
-    cards: [
-      { level: 'survey' as const, title: 'Survey', text: 'What applies to everyone who answers. Quotas and survey settings.', alt: 'Survey level highlighted: the whole survey.' },
-      { level: 'question' as const, title: 'Question', text: 'What applies to one question. Its type, its options, its logic.', alt: 'Question level highlighted: one question inside the survey.' },
-      { level: 'item' as const, title: 'Item', text: 'What applies to a single answer inside a question.', alt: 'Item level highlighted: one answer inside a question.' },
+    headline: 'I gave every setting one of three homes.',
+    text: [
+      'Logic, quotas, randomising, minimum times. Researchers use all of it, so hiding it was not an option.',
+      'I sorted control by what it affects. Once you know the level, you know where to look.',
+    ],
+    list: [
+      { title: 'Survey', text: 'What applies to everyone who answers. Quotas and survey settings.' },
+      { title: 'Question', text: 'What applies to one question. Its type, its options, its logic.' },
+      { title: 'Item', text: 'What applies to a single answer inside a question.' },
     ],
   },
   types: {
-    header: {
-      eyebrow: '03 · Decision two',
-      headline: '15 question types *built on 5 bodies.*',
-      description:
-        'Designing 15 types one by one gives you 15 things to learn. I looked for what they share. New types now come from existing ones, and the side panel adapts to whichever is selected.',
-    },
+    headline: 'I designed 15 question types on 5 bodies.',
+    text: [
+      'Designing 15 types one by one gives you 15 things to learn. I looked for what they share.',
+      'New types now come from existing ones, and the side panel adapts to whichever is selected.',
+    ],
   },
   logic: {
-    header: {
-      eyebrow: '04 · Decision three',
-      headline: 'Every rule has *the same two halves.*',
-      description:
-        'Logic is where survey tools get hard. I described all of it with one structure. An evaluation asks if a condition is met. A result says what happens then. Change the parts below. The sentence keeps its shape.',
-    },
+    headline: 'I wrote every logic rule as the same sentence.',
+    text: [
+      'Logic is where survey tools get hard. I described all of it with one structure: if this is met, then that happens.',
+      'Change the parts below. The sentence keeps its shape.',
+    ],
   },
   others: {
-    eyebrow: '05 · Working with others',
-    headline: 'The people closest to clients *set the priorities.*',
-    description:
-      'I did not run user research myself. Project managers talked to clients every day, and twice a week they and the CEO brought me what they heard. I turned that into design priorities. When backend and design ran at different speeds, I sat between the two and helped the CEO decide what went first.',
+    headline: 'The people closest to clients set the priorities.',
+    text: [
+      'I did not run user research myself. Project managers talked to clients every day. Twice a week, they and the CEO brought me what they heard, and I turned it into design priorities.',
+      'When backend and design ran at different speeds, I sat between the two and helped the CEO decide what went first.',
+    ],
   },
   outcome: {
-    eyebrow: '06 · What changed',
-    headline: 'What was free *is now the product.*',
-    description:
-      'The redesign, and the dev team that built it, turned a free add-on into a new subscription-based revenue line. Having builder and audience in one place pulls in clients from competitors. For researchers, building the survey and buying the audience no longer means two platforms.',
+    headline: 'The free add-on became a subscription.',
+    text: [
+      'It took the redesign and the dev team that built it.',
+      'Having builder and audience in one place pulls in clients from competitors. For researchers, it no longer means two platforms.',
+    ],
   },
 };
 

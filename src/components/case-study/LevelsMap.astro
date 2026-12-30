@@ -1,0 +1,21 @@
+---
+/**
+ * The three levels of control of the survey builder in one drawing: survey › question › item, nested, each with what lives there.
+ * Real text (not aria-hidden): it is the content of the chapter.
+ */
+interface Props {
+  levels: { title: string; text: string }[];
+}
+
+const { levels: [survey, question, item] } = Astro.props;
+---
+
+<div class="type-body-lg rounded-box bg-bg-surface p-gap text-text-secondary">
+  <p class="p-12"><span class="block text-text-primary">{survey.title}</span>{survey.text}</p>
+  <div class="rounded-inner bg-bg-surface-raised p-gap">
+    <p class="p-12"><span class="block text-text-primary">{question.title}</span>{question.text}</p>
+    <div class="rounded-card bg-bg-surface p-12">
+      <p><span class="block text-text-primary">{item.title}</span>{item.text}</p>
+    </div>
+  </div>
+</div>
