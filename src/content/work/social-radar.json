@@ -2,8 +2,8 @@
   "name": "Social Radar",
   "order": 2,
   "status": "published",
-  "headline": "The AI decides. *Or it asks me.*",
-  "summary": "Social Radar finds Latin dance events on Instagram. This is how its AI pipeline works, and when it needs a person.",
+  "headline": "I asked 100 dancers. *Session time doubled.*",
+  "summary": "Social Radar lists Latin dance events across Spain. A survey decided what its listing shows first.",
   "tools": [
     {
       "name": "GitHub",
@@ -28,6 +28,6 @@
   ],
   "moreTools": 5,
   "href": "/case-studies/social-radar",
-  "artLabel": "Stories and posts",
-  "art": "posts"
+  "artLabel": "Event listing",
+  "art": "listing"
 }

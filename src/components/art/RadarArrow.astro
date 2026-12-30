@@ -1,0 +1,11 @@
+---
+/** Artwork · The same event of the Social Radar listing, without and with the arrow. Stacked; side by side from Tablet L. Simplified drawing. */
+import RadarRow from './RadarRow.astro';
+
+const event = { name: 'Bachata en la Azotea', venue: 'Candela', time: '22:00', styles: ['bachata' as const, 'kizomba' as const], distance: '3,1km' };
+---
+
+<div aria-hidden="true" class="flex flex-col gap-16 tablet-l:flex-row tablet-l:gap-28">
+  <div class="overflow-hidden rounded-[--spacing(12)]"><RadarRow {...event} first /></div>
+  <div class="overflow-hidden rounded-[--spacing(12)]"><RadarRow {...event} first arrow /></div>
+</div>

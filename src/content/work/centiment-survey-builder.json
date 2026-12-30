@@ -1,6 +1,6 @@
 {
   "name": "Centiment · Survey builder",
-  "order": 5,
+  "order": 1,
   "status": "published",
   "href": "/case-studies/centiment-survey-builder",
   "headline": "From free add-on to *revenue line.*",
@@ -17,6 +17,6 @@
       "bg": "#5e6ad2"
     }
   ],
-  "artLabel": "Levels of control",
-  "art": "levels"
+  "artLabel": "Survey builder",
+  "art": "builder"
 }

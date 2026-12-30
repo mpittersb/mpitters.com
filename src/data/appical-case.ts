@@ -16,10 +16,10 @@ export const appical = {
     headline: 'A marketing site,\n*built like a product*',
     subtitle: 'Our main user wasn’t the visitor. It was Appical’s marketing team. They built 10+ pages on their own before launch.',
     facts: [
+      { label: 'Result', value: '10+ pages built by the client, no developer' },
       { label: 'Role', value: 'Team lead, Webflow lead and developer' },
       { label: 'Timeline', value: 'Launched in 2023. Still live today' },
       { label: 'Client', value: 'Appical, an employee journey platform' },
-      { label: 'Result', value: '10+ pages built by the client, no developer' },
     ],
   },
   problem: {

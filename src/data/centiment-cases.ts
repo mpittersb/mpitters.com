@@ -51,10 +51,10 @@ export const collaboration = {
     headline: 'From shared surveys\nto *shared workspaces*',
     subtitle: 'Access was granted survey by survey. I led the design of the model that replaced it.',
     facts: [
+      { label: 'Result', value: 'Designed in 4 months. Live today' },
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Design phase', value: 'Feb – Jun 2025' },
       { label: 'Worked with', value: 'CEO, engineering leads and the design team' },
-      { label: 'Result', value: 'Designed in 4 months. Live today' },
     ],
   },
   problem: {
@@ -248,10 +248,10 @@ export const designSystem = {
     headline: 'A design system\n*a team can run*',
     subtitle: 'I built the library from zero. Then I wrote the rules that keep it standing without me.',
     facts: [
+      { label: 'Result', value: 'Still the base the product is built on' },
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Duration', value: 'Nov 2023 – Aug 2025' },
       { label: 'Worked with', value: '2 designers I helped hire, and the engineering team' },
-      { label: 'Result', value: 'Still the base the product is built on' },
     ],
   },
   problem: {

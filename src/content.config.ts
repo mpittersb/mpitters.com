@@ -27,7 +27,7 @@ const work = defineCollection({
     moreTools: z.number().optional(),
     artLabel: z.string().optional(),
     /** Illustration of the published card (WorkCardFeatured). */
-    art: z.enum(['builder', 'collaboration', 'levels', 'tokens', 'posts', 'page']).default('builder'),
+    art: z.enum(['builder', 'collaboration', 'levels', 'tokens', 'listing']).default('builder'),
   }),
 });
 

@@ -22,8 +22,7 @@ import WindowBuilder from '../art/WindowBuilder.astro';
 import CollabAfter from '../art/CollabAfter.astro';
 import SettingLevels from '../art/SettingLevels.astro';
 import ColourTokens from '../art/ColourTokens.astro';
-import PostsGrid from '../art/PostsGrid.astro';
-import PageStack from '../art/PageStack.astro';
+import RadarListing from '../art/RadarListing.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
@@ -64,8 +63,7 @@ const { data } = Astro.props.entry;
           <div role="img" aria-label={data.artLabel} class="flex size-full items-center justify-center pb-32">
             {data.art === 'collaboration' && <ArtScale scale={{ mobile: 0.8, tablet: 1 }}><div class="rounded-[--spacing(16)] bg-bg-surface p-28"><CollabAfter /></div></ArtScale>}
             {data.art === 'levels' && <ArtScale scale={{ mobile: 1.1, tablet: 1.4 }}><SettingLevels level="question" /></ArtScale>}
-            {data.art === 'posts' && <PostsGrid />}
-            {data.art === 'page' && <div class="self-start pt-28 tablet:pt-40"><ArtScale scale={{ mobile: 0.9, tablet: 1.2 }}><PageStack /></ArtScale></div>}
+            {data.art === 'listing' && <div class="self-start pt-28 tablet:pt-40"><ArtScale scale={{ mobile: 0.72, tablet: 0.85 }}><div class="rounded-[--spacing(28)] shadow-[0_--spacing(8)_--spacing(24)_0_var(--color-shadow-drop)]"><RadarListing /></div></ArtScale></div>}
             {data.art === 'tokens' && <div class="self-start pt-40"><ArtScale scale={{ mobile: 1, tablet: 1.4 }}><ColourTokens /></ArtScale></div>}
           </div>
         )

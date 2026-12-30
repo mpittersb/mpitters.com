@@ -1,7 +1,7 @@
 {
   "name": "Appical",
-  "order": 3,
-  "status": "published",
+  "order": 5,
+  "status": "hidden",
   "headline": "A marketing site, *built like a product.*",
   "summary": "HubSpot to Webflow for an employee journey platform. The client built 10+ pages without a developer.",
   "tools": [
@@ -23,6 +23,5 @@
   ],
   "moreTools": 3,
   "href": "/case-studies/appical",
-  "artLabel": "Component library",
-  "art": "page"
+  "artLabel": "Component library"
 }

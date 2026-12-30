@@ -22,7 +22,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `/` | `src/pages/index.astro` | Montada |
 | `/case-studies/centiment` | `src/pages/case-studies/centiment.astro` | Montada. Case studies viven en `/case-studies` |
 | `/case-studies/centiment-collaboration` · `/case-studies/centiment-survey-builder` · `/case-studies/centiment-design-system` | `src/pages/case-studies/centiment-*.astro` | Montadas en código, sin artboard en Figma. Textos en `src/data/centiment-cases.ts`. **PENDIENTE:** resultados tras el lanzamiento. Survey builder prueba un formato de lectura (`Story*`, 2026-12-30): titulares sin cursiva ni eyebrow que cuentan la historia solos, cuerpo en Body/XL sobre la página y caja solo para el dibujo. **PENDIENTE (Matías):** aprobarlo antes de llevarlo a los demás casos |
-| `/case-studies/social-radar` · `/case-studies/appical` | `src/pages/case-studies/{social-radar,appical}.astro` | Montadas en código, sin artboard en Figma. Un solo tema por caso (Matías, 2026-12-30): pipeline de IA con revisión humana · sistema que lleva el equipo del cliente. Textos en `src/data/{social-radar,appical}-case.ts`. **PENDIENTE:** resultados de Appical tras el lanzamiento |
+| `/case-studies/social-radar` · `/case-studies/appical` | `src/pages/case-studies/{social-radar,appical}.astro` | Montadas en código, sin artboard en Figma. Un solo tema por caso (Matías, 2026-12-30): user research (encuesta y rediseño del listado, en formato de lectura `Story*`) · sistema que lleva el equipo del cliente. El caso del pipeline de IA se conserva aparte en `/case-studies/social-radar-ai`. Textos en `src/data/{social-radar,social-radar-ai,appical}-case.ts`. **PENDIENTE:** resultados de Appical tras el lanzamiento |
 | `/work/sofar-ocean` · `/work/surveyhoney` · `/work/ebertech` · `/work/finsweet-scrollbar` · `/work/centiment` | `src/pages/work/[slug].astro` | Montadas (Single work 613:5719 / 613:6661 / 613:7603 / 613:8544; `docs/single-work-handoff`). Datos en `src/data/works.ts` + `src/data/works/encaje.json`. |
 | `/lab` | `src/pages/lab.astro` | Montada (`noindex`). **PENDIENTE:** publicar o solo dev |
 | `/404` | `src/pages/404.astro` | Provisional: no está diseñada |
@@ -94,7 +94,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `WindowCard` | Ventanas de UI de 1104: ancladas con `window-inset` y centradas por encima de `window-slot` |
 | `CaseIntro` · `Chapter` · `MoreCases` | Estructura de los casos a fondo: intro con 4 datos, capítulos con `SectionHeader` y enlaces a los otros casos |
 | `RoleRules` · `LogicRule` · `ApprovalChecks` | Pieza interactiva protagonista de cada caso (`src/scripts/case-interactions.ts`). `OptionPills`: radios en forma de pill |
-| `PipelineRun` · `PageBuilder` | Pieza interactiva de Social Radar (elegir un post) y de Appical (elegir bloques) |
+| `PipelineRun` · `PageBuilder` | Pieza interactiva de Social Radar IA (elegir un post) y de Appical (elegir bloques) |
 | `QuestionTypes` | Los 15 tipos de pregunta como `Tag` (también en `/case-studies/centiment`) |
 
 ---

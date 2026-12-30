@@ -1,0 +1,59 @@
+---
+/**
+ * Artwork · Social Radar listing on a phone: city, styles, days and the events of the day. 390 wide, cut at the bottom by its box.
+ * Source: ListingScreen "Con la distancia" of the product's own design system, with its sample data. Raw hex: Social Radar colours.
+ */
+import RadarRow, { type RadarEvent } from './RadarRow.astro';
+
+const bands: { name: string; events: RadarEvent[] }[] = [
+  {
+    name: 'Tarde',
+    events: [
+      { name: 'Práctica de salsa', venue: 'Candela', time: '17:00', styles: ['salsa'], distance: '850m', people: 6 },
+      { name: 'Tardeo latino en La Latina', venue: 'Sala Río', time: '19:30', styles: ['salsa', 'bachata'], distance: '5,6km', people: 14 },
+    ],
+  },
+  {
+    name: 'Noche',
+    events: [
+      { name: 'Salsa Clandestina', venue: 'Tempo', time: '21:00', styles: ['salsa'], distance: '850m', people: 9 },
+      { name: 'Bachata en la Azotea', venue: 'Candela', time: '22:00', styles: ['bachata', 'kizomba'], distance: '3,1km', people: 5 },
+      { name: 'Kizomba Fusion Night', venue: 'La Azotea', time: '22:00', styles: ['kizomba'], distance: '5,6km', people: 7 },
+    ],
+  },
+];
+const days = [['Hoy', '26sep', '21'], ['Dom', '27sep', '8'], ['Lun', '28sep', ''], ['Mar', '29sep', '']];
+const legend = [['Salsa', '<circle cx="5" cy="5" r="4.5"/>'], ['Bachata', '<path d="M5 .8 9.6 9H.4Z"/>'], ['Kizomba', '<rect x=".7" y=".7" width="8.6" height="8.6" rx="1"/>']];
+---
+
+<div aria-hidden="true" class="w-390 overflow-hidden rounded-[--spacing(28)] bg-[#f3f2f4] font-sans text-[#1d1823]">
+  <div class="flex h-52 items-center bg-[#000000] px-20 text-[length:--spacing(19)] leading-none text-[#ffffff]">
+    <span class="font-[900]">SOCIAL</span><span class="font-[300] italic">RADAR</span><span class="mb-14 size-6 rounded-full bg-[#00e04b]"></span>
+  </div>
+  <div class="flex flex-col gap-16 p-16">
+    <div class="flex flex-col gap-12">
+      <p class="text-[length:--spacing(36)] leading-none font-[900] tracking-tight uppercase">Madrid</p>
+      <div class="flex gap-12 text-[length:--spacing(12)] leading-none font-[800] uppercase">
+        {legend.map(([name, d]) => <span class="flex items-center gap-4"><svg class="size-10" viewBox="0 0 10 10" fill="currentColor" set:html={d} />{name}</span>)}
+      </div>
+    </div>
+    <div class="flex gap-6">
+      {
+        days.map(([day, date, n], i) => (
+          <div class:list={['flex h-50 w-88 shrink-0 items-end justify-between rounded-[--spacing(8)] px-10 py-8', i === 0 ? 'bg-[#000000] text-[#ffffff]' : 'bg-[#ffffff]']}>
+            <span class="flex flex-col text-[length:--spacing(15)] leading-[--spacing(16)] uppercase"><b class="font-[800]">{day}</b><i class="font-[300]">{date}</i></span>
+            <span class="font-mono text-[length:--spacing(13)] leading-[--spacing(16)]">{n}</span>
+          </div>
+        ))
+      }
+    </div>
+    {
+      bands.map((b) => (
+        <div class="flex flex-col gap-8">
+          <p class="px-4 text-[length:--spacing(16)] leading-none font-[900] uppercase">{b.name}</p>
+          <div class="overflow-hidden rounded-[--spacing(12)]">{b.events.map((e, i) => <RadarRow {...e} first={i === 0} />)}</div>
+        </div>
+      ))
+    }
+  </div>
+</div>
