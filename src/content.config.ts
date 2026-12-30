@@ -26,6 +26,8 @@ const work = defineCollection({
     tools: z.array(tool),
     moreTools: z.number().optional(),
     artLabel: z.string().optional(),
+    /** Card on the home: `large` with art, `compact` text only. */
+    size: z.enum(['large', 'compact']).default('large'),
     /** Illustration of the published card (WorkCardFeatured). */
     art: z.enum(['builder', 'collaboration', 'levels', 'tokens', 'listing', 'inbox']).default('builder'),
   }),

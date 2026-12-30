@@ -1,0 +1,22 @@
+---
+/**
+ * Home "Case studies" (product landing, 2026-12-30): published entries of the `work` collection.
+ * `size: large` → WorkCardFeatured, one per row. `size: compact` → WorkCardCompact, 2 per row from Desktop.
+ * The web work (Appical, Selected work, Webflow) is not on this page: it belongs to the web design landing.
+ */
+import { getCollection } from 'astro:content';
+import Section from '../layout/Section.astro';
+import WorkCardFeatured from './WorkCardFeatured.astro';
+import WorkCardCompact from './WorkCardCompact.astro';
+
+const work = (await getCollection('work', (w) => w.data.status === 'published')).sort((a, b) => a.data.order - b.data.order);
+const large = work.filter((w) => w.data.size === 'large');
+const compact = work.filter((w) => w.data.size === 'compact');
+---
+
+<Section aria-label="Case studies" class="flex flex-col gap-gap">
+  {large.map((entry) => <WorkCardFeatured entry={entry} />)}
+  <div class="grid grid-cols-1 gap-gap desktop:grid-cols-2">
+    {compact.map((entry, i) => <WorkCardCompact entry={entry} side={i % 2 === 0 ? 'left' : 'right'} />)}
+  </div>
+</Section>

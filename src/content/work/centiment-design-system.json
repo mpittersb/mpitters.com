@@ -18,5 +18,6 @@
     }
   ],
   "artLabel": "Color tokens",
-  "art": "tokens"
+  "art": "tokens",
+  "size": "compact"
 }

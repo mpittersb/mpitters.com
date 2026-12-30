@@ -1,19 +1,19 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import Hero from '../components/sections/Hero.astro';
-import SelectedWork from '../components/sections/SelectedWork.astro';
+import CaseStudies from '../components/sections/CaseStudies.astro';
 import HowIWorkWithAI from '../components/sections/HowIWorkWithAI.astro';
 import Experience from '../components/sections/Experience.astro';
 import MapCard from '../components/sections/MapCard.astro';
-import WebflowCard from '../components/sections/WebflowCard.astro';
 ---
 
-<PageLayout title="Matías Pitters · Senior product designer">
+<PageLayout 
+  title="Matías Pitters · Senior product designer · B2B SaaS & design systems"
+  description="Senior product designer for B2B SaaS and design systems. 15 years in design, 12 fully remote. Case studies on a survey builder, team permissions, user research, AI and design systems."
+>
   <Hero />
-  <SelectedWork>
-    <HowIWorkWithAI />
-  </SelectedWork>
+  <CaseStudies />
+  <HowIWorkWithAI />
   <Experience />
   <MapCard />
-  <WebflowCard />
 </PageLayout>

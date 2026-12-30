@@ -73,11 +73,12 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | Componente | Nodo de Figma | Notas |
 |---|---|---|
 | `Nav` | Nav 352:7016 | — |
-| `HowIWorkWithAI` | Sin nodo en Figma (**PENDIENTE**) | Home, entre los casos y Selected work (2026-12-30). Cuatro formas de trabajar con IA (ideas de Matías), cada una con una prueba. Textos en `src/data/home.ts` |
-| `Experience` | Sin nodo en Figma (**PENDIENTE**) | Home, después de Selected work (2026-12-30). Trayectoria del CV, CV en PDF (`public/Matias-Pitters-CV.pdf`) y email. Textos en `src/data/home.ts` |
+| `HowIWorkWithAI` | Sin nodo en Figma (**PENDIENTE**) | Home, después de los casos (2026-12-30). Cuatro formas de trabajar con IA (ideas de Matías), cada una con una prueba. Textos en `src/data/home.ts` |
+| `Experience` | Sin nodo en Figma (**PENDIENTE**) | Home, después de How I work with AI (2026-12-30). Trayectoria del CV, CV en PDF (`public/Matias-Pitters-CV.pdf`) y email. Textos en `src/data/home.ts` |
 | `Hero` | Hero 352:6334 (Desktop / Tablet / Mobile) | Interpolación Mobile 390→640 con `clamp()` y unidades de contenedor |
 | `WorkCardFeatured` | Work card · Centiment 352:7249 | Horizontal solo ≥1440 (D4) |
 | `WorkCardUpcoming` | Work card · Social Radar / Appical 352:7299 / 352:7324 | Solo texto (2026-12-16): fila meta (nombre + Releasing) y titular. `half` solo cuando van 2 por fila |
+| `CaseStudies` · `WorkCardCompact` | Sin nodo en Figma (**PENDIENTE**) | Home como landing de producto (2026-12-30): tres casos en grande y dos compactos (`size` en la colección `work`). Appical, Selected work y Webflow salen de la home y pasan a la landing de web design |
 | `SelectedWork` | Selected work | Lee la colección `work`; añade `WorkList` con los 5 trabajos de El Patio |
 | `WorkList` | Work card · Selected work 600:2507 / 600:2612 / 600:2716 / 600:2834 | Filas (Work item Row) desde Tablet L; grid de 2 con la cabecera en la primera celda por debajo |
 | `NextWork` | Next work 615:768 / 617:3638 | Row Surface=Surface desde Tablet L; `WorkList` (grid, sin número) por debajo |

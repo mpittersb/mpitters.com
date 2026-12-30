@@ -53,7 +53,7 @@ export const experience = [
     dates: 'May 2021 – Oct 2023',
     company: 'Masterflowmaker',
     role: 'Design systems & Webflow lead',
-    text: 'Enterprise Webflow builds for agencies and clients. Creator of The System.',
+    text: 'Enterprise Webflow builds for agencies and clients. Creator of The System. 2× Webflow Awards finalist.',
   },
   {
     dates: 'Feb 2019 – May 2021',

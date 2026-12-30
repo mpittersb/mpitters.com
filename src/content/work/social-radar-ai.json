@@ -18,5 +18,6 @@
     }
   ],
   "artLabel": "Review inbox",
-  "art": "inbox"
+  "art": "inbox",
+  "size": "compact"
 }
