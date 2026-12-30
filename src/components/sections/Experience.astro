@@ -18,9 +18,11 @@ interface Props {
   /** Headline with the *italic* fragment. */
   headline?: string;
   cv?: string;
+  /** Quiet link to the other landing. */
+  other?: { label: string; href: string };
 }
 
-const { items = experience, headline = 'From web design *to product.*', cv = site.cv } = Astro.props;
+const { items = experience, headline = 'From web design *to product.*', cv = site.cv, other = { label: 'Web work', href: '/work' } } = Astro.props;
 ---
 
 <Section aria-label="Experience">
@@ -46,7 +48,7 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
       <div class="flex flex-wrap gap-gap p-header-padding">
         <Button label="View CV" href={cv} icon="arrow-up-right" external />
         <Button label={site.email} href={`mailto:${site.email}`} variant="secondary" />
-        <Button label="Web work" href="/work" variant="secondary" />
+        <Button {...other} variant="secondary" />
       </div>
     </Container1920>
   </Box>

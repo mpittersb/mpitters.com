@@ -22,5 +22,5 @@ const appical = (await getEntry('work', 'appical'))!;
   </Section>
   <HowIWork {...webDesign.ways} items={ways} />
   <WebflowCard />
-  <Experience headline={webDesign.experience.headline} items={experience} cv={webDesign.cv} />
+  <Experience headline={webDesign.experience.headline} items={experience} cv={webDesign.cv} other={{ label: 'Product work', href: '/' }} />
 </PageLayout>
