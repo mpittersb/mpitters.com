@@ -22,6 +22,17 @@ import ColorTab from '../ui/ColorTab.astro';
 import TryMe from '../ui/TryMe.astro';
 import photo from '../../assets/photos/matt-hero.png';
 import { site } from '../../lib/site';
+
+/** Props for landings other than the home (/web-design). Without them: the home's content. H1 in the default slot. */
+interface Props {
+  eyebrow?: string;
+  /** \n = line break. */
+  subtitle?: string;
+  /** Eyebrow of the pill under the person (Desktop). */
+  pill?: string;
+}
+
+const { eyebrow = site.role, subtitle = site.intro, pill = 'Product designer' } = Astro.props;
 ---
 
 <Section aria-label="Introduction">
@@ -37,8 +48,8 @@ import { site } from '../../lib/site';
       <div class="relative flex max-tablet:flex-col max-tablet:pt-20 max-tablet:pb-280 tablet:px-header-padding tablet:pt-40 tablet:pb-80">
         <!-- Text wraps on its own, balanced (text-balance), with a 302 minimum from Tablet up, so the photo stays in view. -->
         <div class="flex-1 max-tablet:px-content-inset tablet:min-w-302 text-balance">
-          <HeroHeader eyebrow={site.role} subtitle={site.intro} size="lg" tone="subtle">
-            Product design and <em>design systems</em> for B2B SaaS
+          <HeroHeader eyebrow={eyebrow} subtitle={subtitle} size="lg" tone="subtle">
+            <slot>Product design and <em>design systems</em> for B2B SaaS</slot>
           </HeroHeader>
         </div>
 
@@ -47,7 +58,7 @@ import { site } from '../../lib/site';
           <!-- "Product designer" pill goes under the person: drawn before the photo.
                Anchored by its RIGHT edge at 213 from the area's left (Figma: left 43 + width 170), so it slides under the
                person as the viewport narrows, and a change in its width (text size) does not move that edge. -->
-          <InfoPill icon="pen-tool" eyebrow="Product designer" value={site.name} class="absolute top-27 left-213 hidden -translate-x-full desktop:flex" />
+          <InfoPill icon="pen-tool" eyebrow={pill} value={site.name} class="absolute top-27 left-213 hidden -translate-x-full desktop:flex" />
           <div class="hero-photo absolute -top-70 right-11 w-384 overflow-hidden">
             <Image src={photo} alt={site.name} widths={[400, 800]} sizes="384px" class="absolute top-0 left-0 w-full" loading="eager" />
           </div>

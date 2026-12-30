@@ -11,15 +11,25 @@ import SectionHeader from '../ui/SectionHeader.astro';
 import Button from '../ui/Button.astro';
 import { experience } from '../../data/home';
 import { site } from '../../lib/site';
+
+/** Props for landings other than the home (/web-design). Without them: the home's content. */
+interface Props {
+  items?: { dates: string; company: string; role: string; text: string }[];
+  /** Headline with the *italic* fragment. */
+  headline?: string;
+  cv?: string;
+}
+
+const { items = experience, headline = 'From web design *to product.*', cv = site.cv } = Astro.props;
 ---
 
 <Section aria-label="Experience">
   <Box>
     <Container1920 class="flex flex-col gap-gap">
-      <SectionHeader eyebrow="Experience" headline="From web design *to product.*" />
+      <SectionHeader eyebrow="Experience" headline={headline} />
       <ol class="flex flex-col gap-gap">
         {
-          experience.map((e) => (
+          items.map((e) => (
             <li class="flex flex-col gap-8 rounded-inner bg-bg-surface-raised px-20 py-16 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-28 tablet-l:py-20">
               <div class="flex flex-col gap-8">
                 <p class="type-eyebrow text-text-accent">{e.dates}</p>
@@ -34,7 +44,7 @@ import { site } from '../../lib/site';
         }
       </ol>
       <div class="flex flex-wrap gap-gap p-header-padding">
-        <Button label="View CV" href={site.cv} icon="arrow-up-right" external />
+        <Button label="View CV" href={cv} icon="arrow-up-right" external />
         <Button label={site.email} href={`mailto:${site.email}`} variant="secondary" />
       </div>
     </Container1920>

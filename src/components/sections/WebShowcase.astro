@@ -1,0 +1,56 @@
+---
+/**
+ * /web-design "Selected work" (2026-12-30, no Figma node yet: PENDIENTE). The marketing sites, shown big: for a web role
+ * the work itself is read first. Each card is one link to its single work page: first screen of the site, name, one line, arrow.
+ * Mobile: 1 column. From Tablet: 2 in the first row, 3 in the second. Image: 3:2, cropped from the top.
+ * Data: src/data/web-design.ts (which screen) + src/data/works.ts (name, line, link).
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import Button from '../ui/Button.astro';
+import { works } from '../../data/works';
+import { showcase, webDesign } from '../../data/web-design';
+
+const files = import.meta.glob<ImageMetadata>('../../assets/works/*/*.{png,jpg}', { eager: true, import: 'default' });
+const image = (key: string) => Object.entries(files).find(([p]) => p.split('/').pop()!.split('.')[0] === key)![1];
+const cards = showcase.map((s) => ({ ...s, work: works.find((w) => w.key === s.key)!, src: image(s.image) }));
+---
+
+<Section aria-label="Selected work">
+  <Box>
+    <Container1920 class="flex flex-col gap-gap">
+      <SectionHeader {...webDesign.showcase} />
+      <ul class="grid grid-cols-1 gap-gap tablet:grid-cols-6">
+        {
+          cards.map(({ work, src, alt }, i) => (
+            <li class:list={[i < 2 ? 'tablet:col-span-3' : 'tablet:col-span-2']}>
+              <a href={work.href} class="group flex h-full flex-col rounded-card bg-bg-surface-raised p-8">
+                <span class="block aspect-3/2 overflow-hidden rounded-inner bg-bg-surface">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    widths={[400, 700, 1000, 1400]}
+                    sizes={i < 2 ? '(min-width: 512px) 50vw, 100vw' : '(min-width: 512px) 33vw, 100vw'}
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    class="size-full object-cover object-top transition-transform duration-500 group-hover:scale-103 motion-reduce:transition-none"
+                  />
+                </span>
+                <span class="flex flex-1 items-end justify-between gap-16 px-8 pt-16 pb-8">
+                  <span class="flex flex-1 flex-col gap-4 self-start">
+                    <span class="type-heading-lg text-text-primary">{work.name}</span>
+                    <span class="type-body-summary text-text-tertiary">{work.description}</span>
+                  </span>
+                  <Button label="" iconOnly decorative />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Container1920>
+  </Box>
+</Section>

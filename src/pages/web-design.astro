@@ -1,0 +1,26 @@
+---
+/** Landing for web design and marketing site roles. The home is the product landing. Copy: src/data/web-design.ts. */
+import { getEntry } from 'astro:content';
+import PageLayout from '../layouts/PageLayout.astro';
+import Section from '../components/layout/Section.astro';
+import Hero from '../components/sections/Hero.astro';
+import WebShowcase from '../components/sections/WebShowcase.astro';
+import WorkCardFeatured from '../components/sections/WorkCardFeatured.astro';
+import HowIWork from '../components/sections/HowIWork.astro';
+import WebflowCard from '../components/sections/WebflowCard.astro';
+import Experience from '../components/sections/Experience.astro';
+import { webDesign, ways, experience } from '../data/web-design';
+
+const appical = (await getEntry('work', 'appical'))!;
+---
+
+<PageLayout {...webDesign.meta}>
+  <Hero {...webDesign.hero}>Marketing sites, designed and built <em>as products</em></Hero>
+  <WebShowcase />
+  <Section aria-label="Case study">
+    <WorkCardFeatured entry={appical} {...webDesign.appical} art="page" />
+  </Section>
+  <HowIWork {...webDesign.ways} items={ways} />
+  <WebflowCard />
+  <Experience headline={webDesign.experience.headline} items={experience} cv={webDesign.cv} />
+</PageLayout>

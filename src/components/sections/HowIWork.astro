@@ -1,0 +1,44 @@
+---
+/**
+ * /web-design "How I work" (2026-12-30, no Figma node yet: PENDIENTE). Same construction as HowIWorkWithAI:
+ * one raised row per way of working: title · what I do · proof (label, fact and optional link).
+ * Row: stacked up to Tablet (gap 12), 3 columns from Tablet L (gap 28).
+ */
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+import TextLink from '../ui/TextLink.astro';
+
+interface Props {
+  eyebrow: string;
+  /** Headline with the *italic* fragment. */
+  headline: string;
+  items: { title: string; text: string; proof: { label: string; text: string; link?: { label: string; href: string; external?: boolean } } }[];
+}
+
+const { eyebrow, headline, items } = Astro.props;
+---
+
+<Section aria-label={eyebrow}>
+  <Box>
+    <Container1920 class="flex flex-col gap-gap">
+      <SectionHeader eyebrow={eyebrow} headline={headline} />
+      <ul class="flex flex-col gap-gap">
+        {
+          items.map(({ title, text, proof }) => (
+            <li class="flex flex-col gap-12 rounded-inner bg-bg-surface-raised px-20 py-16 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-28 tablet-l:py-20">
+              <h3 class="type-heading-md text-text-primary">{title}</h3>
+              <p class="type-body-summary text-text-secondary">{text}</p>
+              <div class="flex flex-col items-start gap-8">
+                <p class="type-eyebrow text-text-accent">{proof.label}</p>
+                <p class="type-body-summary text-text-primary">{proof.text}</p>
+                {proof.link && <TextLink {...proof.link} />}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </Container1920>
+  </Box>
+</Section>
