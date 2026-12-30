@@ -139,3 +139,6 @@ export function pieces(work: Work): Piece[] {
 /** Stage (and thumb) background of a piece for a viewport. Fill pieces cover it, so they use the art muted grey. */
 export const pieceBackground = (p: Piece, vp: 'd' | 'm') =>
   p.cat === 'fill' ? 'var(--art-bg-muted)' : String((vp === 'd' ? p.desktop : p.mobile).bg || '#ffffff');
+
+/** Every web work, in list order. Appical has a case study and no page under /work: it opens the list. */
+export const workIndex = [{ name: 'Appical', href: '/case-studies/appical', role: ['Team lead', 'Webflow lead', 'Dev'], art: 'page' as const }, ...works];
