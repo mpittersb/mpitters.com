@@ -231,7 +231,7 @@ export const surveyBuilder = {
     eyebrow: '07 · What changed',
     headline: 'What was free *is now the product.*',
     description:
-      'For the business, the builder went from free add-on to a new subscription-based revenue line. Having builder and audience in one place pulls in clients from competitors. For researchers, building the survey and buying the audience no longer means two platforms.',
+      'The redesign, and the dev team that built it, turned a free add-on into a new subscription-based revenue line. Having builder and audience in one place pulls in clients from competitors. For researchers, building the survey and buying the audience no longer means two platforms.',
   },
 };
 
