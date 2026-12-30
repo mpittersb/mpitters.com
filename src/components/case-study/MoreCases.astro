@@ -1,0 +1,33 @@
+---
+/**
+ * Links to other case studies, as a 3-up row. `current` = key of the page that shows it.
+ * group: "centiment" (default) = the other Centiment pages · "work" = the case studies of the other clients and products.
+ */
+import Section from '../layout/Section.astro';
+import ThreeUpCard from './ThreeUpCard.astro';
+import Button from '../ui/Button.astro';
+import { caseLinks } from '../../data/centiment-cases';
+import { workLinks } from '../../data/case-links';
+
+interface Props {
+  current: string;
+  group?: 'centiment' | 'work';
+}
+
+const { current, group = 'centiment' } = Astro.props;
+const items = (group === 'work' ? workLinks : caseLinks).filter((c) => c.key !== current);
+---
+
+<Section aria-label={group === 'work' ? 'More case studies' : 'More about Centiment'}>
+  <div class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">
+    {
+      items.map((c) => (
+        <ThreeUpCard title={c.title} text={c.text}>
+          <div class="flex h-full items-end p-12 tablet:justify-end desktop:justify-start">
+            <Button label="Read case" href={c.href} variant="secondary" />
+          </div>
+        </ThreeUpCard>
+      ))
+    }
+  </div>
+</Section>

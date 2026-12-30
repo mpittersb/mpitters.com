@@ -1,0 +1,34 @@
+---
+/** Case study · Centiment · Survey builder. Reading format. Copy: src/data/centiment-cases.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryIntro from '../../components/case-study/StoryIntro.astro';
+import StoryChapter from '../../components/case-study/StoryChapter.astro';
+import StoryNext from '../../components/case-study/StoryNext.astro';
+import WindowCard from '../../components/case-study/WindowCard.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
+import LevelsMap from '../../components/case-study/LevelsMap.astro';
+import QuestionTypesGrid from '../../components/case-study/QuestionTypesGrid.astro';
+import LogicRule from '../../components/case-study/LogicRule.astro';
+import WindowBuilder from '../../components/art/WindowBuilder.astro';
+import WindowRespondent from '../../components/art/WindowRespondent.astro';
+import { surveyBuilder as cs } from '../../data/centiment-cases';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <StoryIntro {...cs.intro} />
+  <WindowCard alt="Survey builder with the question side panel." label="Survey builder"><WindowBuilder /></WindowCard>
+
+  <StoryChapter {...cs.problem} />
+  <StoryChapter {...cs.users} />
+  <StoryChapter {...cs.entities} />
+  <StoryChapter headline={cs.levels.headline} text={cs.levels.text}><LevelsMap levels={cs.levels.list} /></StoryChapter>
+  <StoryChapter {...cs.types}><QuestionTypesGrid /></StoryChapter>
+  <StoryChapter {...cs.logic}><div class="rounded-box bg-bg-surface p-gap"><LogicRule /></div></StoryChapter>
+  <StoryChapter headline={cs.cases.headline} text={cs.cases.text}><StoryList items={cs.cases.list} /></StoryChapter>
+  <StoryChapter {...cs.others} />
+  <StoryChapter {...cs.release} />
+  <StoryChapter {...cs.outcome} />
+  <WindowCard alt="Respondent view of a survey question: NPS scale 0–10 with 7 selected, a follow-up text box and a Next button." label="Respondent view"><WindowRespondent /></WindowCard>
+
+  <StoryNext current="survey-builder" />
+</PageLayout>

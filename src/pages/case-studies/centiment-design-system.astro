@@ -1,0 +1,39 @@
+---
+/** Case study · Centiment · Design system. Reading format. Copy: src/data/centiment-cases.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryIntro from '../../components/case-study/StoryIntro.astro';
+import StoryChapter from '../../components/case-study/StoryChapter.astro';
+import StoryNext from '../../components/case-study/StoryNext.astro';
+import Section from '../../components/layout/Section.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
+import ApprovalChecks from '../../components/case-study/ApprovalChecks.astro';
+import ColourTokens from '../../components/art/ColourTokens.astro';
+import ChipComponent from '../../components/art/ChipComponent.astro';
+import FileStructure from '../../components/art/FileStructure.astro';
+import { designSystem as cs } from '../../data/centiment-cases';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <StoryIntro {...cs.intro} />
+  <Section aria-label="Color tokens">
+    <ArtPanel alt="Colour tokens: primitive, semantic and component tiers." label="Color tokens" surface="gray" height="h-295 tablet:h-536" artClass="self-start mt-64" scale={{ mobile: 1, tablet: 1.4, desktop: 1.7 }} fade><ColourTokens /></ArtPanel>
+  </Section>
+
+  <StoryChapter {...cs.problem} />
+  <StoryChapter {...cs.library}>
+    <ArtPanel alt="Label component: icon, text and icon + text variants in six tones." label="Label component" surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><ChipComponent /></ArtPanel>
+  </StoryChapter>
+  <StoryChapter headline={cs.tokens.headline} text={cs.tokens.text}><StoryList items={cs.tokens.list} /></StoryChapter>
+  <StoryChapter {...cs.requests} />
+  <StoryChapter {...cs.approval}><div class="rounded-box bg-bg-surface p-gap"><ApprovalChecks /></div></StoryChapter>
+  <StoryChapter headline={cs.files.headline} text={cs.files.text}>
+    <ArtPanel alt={cs.files.alt} surface="gray" height="h-295 tablet:h-536" align={{ mobile: 'start', desktop: 'center' }}><FileStructure scale={{ mobile: 0.5625, tablet: 1 }} centredDesktop /></ArtPanel>
+  </StoryChapter>
+  <StoryChapter {...cs.ready} />
+  <StoryChapter headline={cs.process.headline} text={cs.process.text}><StoryList items={cs.process.list} ordered /></StoryChapter>
+  <StoryChapter {...cs.team} />
+  <StoryChapter {...cs.outcome} />
+
+  <StoryNext current="design-system" />
+</PageLayout>

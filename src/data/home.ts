@@ -1,0 +1,70 @@
+/** Home sections that are not part of a case study. Facts come from the CV (v3.0, Dec 2026). */
+
+/**
+ * "How I work with AI": four ways of working, each with something the reader can check. Ideas by Matías (2026-12-30).
+ * AI inside the product (Social Radar's pipeline) is not here: it has its own case study card on the same page.
+ * 25 specs and 1,600+ commits: counted in the Social Radar repo on 2026-12-30 (1,629 on main).
+ */
+export const aiWays = [
+  {
+    title: 'I explore wide before I choose.',
+    text: 'I ask Claude for seven screens with the same brief. Side by side, the visual direction shows up early. Then I refine it in Figma.',
+    proof: { label: 'With', text: 'Claude and Figma' },
+  },
+  {
+    title: 'One design system, in Figma and in code.',
+    text: 'Agents keep the two in sync. When the system changes, they sweep the Figma file and update every screen.',
+    proof: {
+      label: 'This website',
+      text: 'Same tokens and text styles on both sides.',
+      link: { label: 'See the repo', href: 'https://github.com/mpittersb/mpitters.com', external: true },
+    },
+  },
+  {
+    title: 'Every feature starts with a spec.',
+    text: 'It begins as a conversation about the problem. GitHub Spec Kit turns it into a spec, a plan and tasks. Agents build from there.',
+    proof: { label: 'Social Radar', text: '25 specs and 1,600+ commits.' },
+  },
+  {
+    title: 'I take it to production.',
+    text: 'Prototypes and real products, built with Claude Code on shadcn/ui components. I review them in the browser and in the code. I decide what ships.',
+    proof: {
+      label: 'Social Radar',
+      text: 'Live. 3,500+ visitors a month.',
+      link: { label: 'Visit the product', href: 'https://socialradar.dance', external: true },
+    },
+  },
+];
+
+export const experience = [
+  {
+    dates: 'Nov 2025 – now',
+    company: 'Social Radar',
+    role: 'End-to-end product designer',
+    text: 'My own product. A mobile-first web app designed and built with AI agents. 3,500+ monthly visitors.',
+  },
+  {
+    dates: 'Nov 2023 – Aug 2025',
+    company: 'Centiment',
+    role: 'Product design lead',
+    text: 'B2B SaaS for surveys. Survey builder, collaboration model and a design system from zero. Helped hire, onboard and lead 2 designers.',
+  },
+  {
+    dates: 'May 2021 – Oct 2023',
+    company: 'Masterflowmaker',
+    role: 'Design systems & Webflow lead',
+    text: 'Enterprise Webflow builds for agencies and clients. Creator of The System. 2× Webflow Awards finalist.',
+  },
+  {
+    dates: 'Feb 2019 – May 2021',
+    company: 'Finsweet',
+    role: 'UI designer, Webflow dev & project lead',
+    text: 'Owned client projects end to end. Built Centiment’s marketing site, and its CEO then hired me to lead product design.',
+  },
+  {
+    dates: '2011 – 2021',
+    company: 'Earlier',
+    role: 'UI/UX and digital designer',
+    text: 'Freelance through Toptal and Upwork, NV Interactive in New Zealand and jobandtalent in Spain.',
+  },
+];

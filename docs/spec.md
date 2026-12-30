@@ -21,6 +21,8 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 |---|---|---|
 | `/` | `src/pages/index.astro` | Montada |
 | `/case-studies/centiment` | `src/pages/case-studies/centiment.astro` | Montada. Case studies viven en `/case-studies` |
+| `/case-studies/centiment-collaboration` · `/case-studies/centiment-survey-builder` · `/case-studies/centiment-design-system` | `src/pages/case-studies/centiment-*.astro` | Montadas en código, sin artboard en Figma. Textos en `src/data/centiment-cases.ts`. **PENDIENTE:** resultados tras el lanzamiento. Formato de lectura en todos los casos (`Story*`, aprobado por Matías 2026-12-30): titulares en Display/MD, sin cursiva ni eyebrow, que cuentan la historia solos; cuerpo en Body/XL sobre la página y caja solo para el dibujo, la lista o la interacción |
+| `/case-studies/social-radar` · `/case-studies/appical` | `src/pages/case-studies/{social-radar,appical}.astro` | Montadas en código, sin artboard en Figma. Un solo tema por caso (Matías, 2026-12-30): user research (encuesta y rediseño del listado) · sistema que lleva el equipo del cliente. El caso del pipeline de IA se conserva aparte en `/case-studies/social-radar-ai`. Textos en `src/data/{social-radar,social-radar-ai,appical}-case.ts`. **PENDIENTE:** resultados de Appical tras el lanzamiento |
 | `/work/sofar-ocean` · `/work/surveyhoney` · `/work/ebertech` · `/work/finsweet-scrollbar` · `/work/centiment` | `src/pages/work/[slug].astro` | Montadas (Single work 613:5719 / 613:6661 / 613:7603 / 613:8544; `docs/single-work-handoff`). Datos en `src/data/works.ts` + `src/data/works/encaje.json`. |
 | `/lab` | `src/pages/lab.astro` | Montada (`noindex`). **PENDIENTE:** publicar o solo dev |
 | `/404` | `src/pages/404.astro` | Provisional: no está diseñada |
@@ -71,9 +73,13 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | Componente | Nodo de Figma | Notas |
 |---|---|---|
 | `Nav` | Nav 352:7016 | — |
+| `HowIWorkWithAI` | Sin nodo en Figma (**PENDIENTE**) | Home, después de los casos (2026-12-30). Cuatro formas de trabajar con IA (ideas de Matías), cada una con una prueba. Textos en `src/data/home.ts` |
+| `Experience` | Sin nodo en Figma (**PENDIENTE**) | Home, después de How I work with AI (2026-12-30). Trayectoria del CV, CV en PDF (`public/Matias-Pitters-CV.pdf`) y email. Textos en `src/data/home.ts` |
 | `Hero` | Hero 352:6334 (Desktop / Tablet / Mobile) | Interpolación Mobile 390→640 con `clamp()` y unidades de contenedor |
 | `WorkCardFeatured` | Work card · Centiment 352:7249 | Horizontal solo ≥1440 (D4) |
 | `WorkCardUpcoming` | Work card · Social Radar / Appical 352:7299 / 352:7324 | Solo texto (2026-12-16): fila meta (nombre + Releasing) y titular. `half` solo cuando van 2 por fila |
+| `CaseStudies` · `WorkCardCompact` | Sin nodo en Figma (**PENDIENTE**) | Home como landing de producto (2026-12-30): tres casos en grande y dos compactos (`size` en la colección `work`). Appical, Selected work y Webflow salen de la home y pasan a la landing de web design |
+| Página `/work` | Sin nodo en Figma (**PENDIENTE**) | Índice del trabajo web (`WorkList` + `WebflowCard`) fuera de la home (2026-12-30). Se enlaza desde Experience. Revisar al publicar la landing de web design |
 | `SelectedWork` | Selected work | Lee la colección `work`; añade `WorkList` con los 5 trabajos de El Patio |
 | `WorkList` | Work card · Selected work 600:2507 / 600:2612 / 600:2716 / 600:2834 | Filas (Work item Row) desde Tablet L; grid de 2 con la cabecera en la primera celda por debajo |
 | `NextWork` | Next work 615:768 / 617:3638 | Row Surface=Surface desde Tablet L; `WorkList` (grid, sin número) por debajo |
@@ -90,6 +96,10 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `ArtPanel` | Ilustración centrada y recortada, con `BlockLabel` opcional y degradado inferior |
 | `ThreeUpCard` | Cards de 3 columnas: verticales en Desktop, horizontales (texto 30 % · arte) en Tablet y Tablet L, apiladas en Mobile |
 | `WindowCard` | Ventanas de UI de 1104: ancladas con `window-inset` y centradas por encima de `window-slot` |
+| `StoryIntro` · `StoryChapter` · `StoryList` · `StoryNext` | Estructura de los casos a fondo (formato de lectura): intro con 3 datos, capítulos, listas cortas y enlaces a los otros casos. `MoreCases` queda solo en la página general de Centiment |
+| `RoleRules` · `LogicRule` · `ApprovalChecks` | Pieza interactiva protagonista de cada caso (`src/scripts/case-interactions.ts`). `OptionPills`: radios en forma de pill |
+| `PipelineRun` · `PageBuilder` | Pieza interactiva de Social Radar IA (elegir un post) y de Appical (elegir bloques) |
+| `QuestionTypes` | Los 15 tipos de pregunta como `Tag` (también en `/case-studies/centiment`) |
 
 ---
 

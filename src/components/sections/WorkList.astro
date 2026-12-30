@@ -14,10 +14,15 @@ import Container1920 from '../layout/Container1920.astro';
 import Headline from '../ui/Headline.astro';
 import AccentText from '../ui/AccentText.astro';
 import WorkItem from '../ui/WorkItem.astro';
+import ArtScale from '../art/ArtScale.astro';
+import PageStack from '../art/PageStack.astro';
 import type { Work } from '../../data/works';
 
+/** A work of the list. `art`: cover drawn in code, for works without a cover image. */
+type Item = Pick<Work, 'name' | 'role' | 'href' | 'cover'> & { art?: 'page' };
+
 interface Props {
-  items: Work[];
+  items: Item[];
   /** Headline with the *italic* fragment. */
   headline: string;
   /** Eyebrow above the headline (same text in the row layout and in the grid header). */
@@ -43,7 +48,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
           </div>
           <ul class="hidden flex-col gap-12 tablet-l:flex">
             {items.map((w, i) => (
-              <li><WorkItem variant="row" number={number(i)} showNumber={showNumber} name={w.name} roles={w.role} href={w.href} cover={w.cover} /></li>
+              <li><WorkItem variant="row" number={number(i)} showNumber={showNumber} name={w.name} roles={w.role} href={w.href} cover={w.cover}>{w.art === 'page' && <ArtScale slot="cover" scale={0.28}><PageStack /></ArtScale>}</WorkItem></li>
             ))}
           </ul>
         </>
@@ -55,7 +60,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
         <Headline style="heading-xl"><AccentText text={headline} /></Headline>
       </div>
       {items.map((w) => (
-        <WorkItem variant="card" name={w.name} roles={w.role} href={w.href} cover={w.cover} />
+        <WorkItem variant="card" name={w.name} roles={w.role} href={w.href} cover={w.cover}>{w.art === 'page' && <ArtScale slot="cover" scale={0.46}><PageStack /></ArtScale>}</WorkItem>
       ))}
     </div>
   </Container1920>

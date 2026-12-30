@@ -1,0 +1,38 @@
+---
+/** Case study · Centiment · Collaboration. Reading format. Copy: src/data/centiment-cases.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryIntro from '../../components/case-study/StoryIntro.astro';
+import StoryChapter from '../../components/case-study/StoryChapter.astro';
+import StoryNext from '../../components/case-study/StoryNext.astro';
+import Section from '../../components/layout/Section.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
+import RoleRules from '../../components/case-study/RoleRules.astro';
+import CollabBefore from '../../components/art/CollabBefore.astro';
+import CollabAfter from '../../components/art/CollabAfter.astro';
+import { collaboration as cs } from '../../data/centiment-cases';
+import { centiment } from '../../data/centiment';
+
+const { before, after } = centiment.collaboration;
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <StoryIntro {...cs.intro} />
+  <Section aria-label={after.label}>
+    <ArtPanel alt={after.alt} label={after.label} surface="gray" height="h-295 tablet:h-536" artClass="pb-32" scale={{ mobile: 0.9, tablet: 1.4, desktop: 1.7 }}><CollabAfter /></ArtPanel>
+  </Section>
+
+  <StoryChapter {...cs.problem}>
+    <ArtPanel alt={before.alt} label={before.label} surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><CollabBefore /></ArtPanel>
+  </StoryChapter>
+  <StoryChapter headline={cs.approach.headline} text={cs.approach.text}><StoryList items={cs.approach.list} ordered /></StoryChapter>
+  <StoryChapter headline={cs.statements.headline} text={cs.statements.text}><StoryList items={cs.statements.list} /></StoryChapter>
+  <StoryChapter {...cs.model} />
+  <StoryChapter headline={cs.levels.headline} text={cs.levels.text}><StoryList items={cs.levels.list} /></StoryChapter>
+  <StoryChapter {...cs.roles}><div class="rounded-box bg-bg-surface p-gap"><RoleRules /></div></StoryChapter>
+  <StoryChapter headline={cs.edges.headline} text={cs.edges.text}><StoryList items={cs.edges.list} /></StoryChapter>
+  <StoryChapter {...cs.others} />
+  <StoryChapter {...cs.outcome} />
+
+  <StoryNext current="collaboration" />
+</PageLayout>

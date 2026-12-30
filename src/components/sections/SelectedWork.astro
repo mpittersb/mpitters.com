@@ -9,7 +9,7 @@ import Section from '../layout/Section.astro';
 import WorkCardFeatured from './WorkCardFeatured.astro';
 import WorkCardUpcoming from './WorkCardUpcoming.astro';
 import WorkList from './WorkList.astro';
-import { works } from '../../data/works';
+import { workIndex } from '../../data/works';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const published = work.filter((w) => w.data.status === 'published');
@@ -27,9 +27,11 @@ const upcoming = work.filter((w) => w.data.status === 'upcoming');
       </div>
     )
   }
+  <!-- Between the case studies and the list: "How I work with AI" on the home. -->
+  <slot />
   <WorkList
-    items={works}
+    items={workIndex}
     headline="Selected *work*"
-    eyebrow={`${works.length} projects`}
+    eyebrow={`${workIndex.length} projects`}
   />
 </Section>

@@ -1,0 +1,8 @@
+---
+/** Artwork · A page made of library blocks, for the Appical work card. 300 wide. */
+import PageBlock from './PageBlock.astro';
+---
+
+<div aria-hidden="true" class="flex w-300 flex-col gap-8">
+  {(['hero', 'logos', 'features', 'quote', 'cta'] as const).map((type) => <PageBlock type={type} />)}
+</div>

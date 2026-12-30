@@ -1,0 +1,44 @@
+---
+/** Case study · Social Radar · User research. Reading format. Copy: src/data/social-radar-case.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryIntro from '../../components/case-study/StoryIntro.astro';
+import StoryChapter from '../../components/case-study/StoryChapter.astro';
+import StoryNext from '../../components/case-study/StoryNext.astro';
+import Section from '../../components/layout/Section.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
+import PostsGrid from '../../components/art/PostsGrid.astro';
+import RadarListing from '../../components/art/RadarListing.astro';
+import RadarRow from '../../components/art/RadarRow.astro';
+import RadarArrow from '../../components/art/RadarArrow.astro';
+import { socialRadar as cs } from '../../data/social-radar-case';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <StoryIntro {...cs.intro} />
+  <Section aria-label={cs.listing.label}>
+    <ArtPanel alt={cs.listing.alt} label={cs.listing.label} surface="gray" height="h-429 tablet:h-670" artClass="self-start pt-28 tablet:pt-64" scale={{ mobile: 0.8, tablet: 1.1 }}><RadarListing /></ArtPanel>
+  </Section>
+
+  <StoryChapter headline={cs.problem.headline} text={cs.problem.text}>
+    <ArtPanel alt={cs.problem.alt} surface="gray" height="h-295 tablet:h-402"><PostsGrid /></ArtPanel>
+  </StoryChapter>
+  <StoryChapter {...cs.first} />
+  <StoryChapter {...cs.survey} />
+  <StoryChapter headline={cs.design.headline} text={cs.design.text}>
+    <ArtPanel alt={cs.design.alt} surface="gray" height="h-268 tablet:h-351" scale={{ mobile: 0.88, tablet: 1.2 }}>
+      <div class="overflow-hidden rounded-[--spacing(12)]">
+        <RadarRow name="Salsa Clandestina" venue="Tempo" time="21:00" styles={['salsa']} distance="850m" first />
+        <RadarRow name="Bachata en la Azotea" venue="Candela" time="22:00" styles={['bachata', 'kizomba']} distance="3,1km" />
+      </div>
+    </ArtPanel>
+  </StoryChapter>
+  <StoryChapter {...cs.result} />
+  <StoryChapter headline={cs.arrow.headline} text={cs.arrow.text}>
+    <ArtPanel alt={cs.arrow.alt} surface="gray" height="h-268 tablet:h-295" scale={{ mobile: 0.88, tablet: 1 }}><RadarArrow /></ArtPanel>
+  </StoryChapter>
+  <StoryChapter headline={cs.organisers.headline} text={cs.organisers.text}><StoryList items={cs.organisers.list} /></StoryChapter>
+  <StoryChapter {...cs.today} />
+
+  <StoryNext current="social-radar" group="work" />
+</PageLayout>

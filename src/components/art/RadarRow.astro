@@ -1,0 +1,44 @@
+---
+/**
+ * Artwork · One event of the Social Radar listing. 358 wide (its real width on a 390 phone).
+ * Source: the product's own design system (SocialRow, StyleTags and Distance), sample data of its catalogue. Spanish, like the product.
+ * Geist Mono → JetBrains Mono (art README rule 4). Raw hex: Social Radar colours.
+ * `arrow` = the arrow added in December 2026 (PENDIENTE Matías: its real place and shape; drawn from his description).
+ */
+export interface RadarEvent {
+  name: string;
+  venue: string;
+  time: string;
+  styles: ('salsa' | 'bachata' | 'kizomba')[];
+  distance?: string;
+  people?: number;
+}
+interface Props extends RadarEvent {
+  arrow?: boolean;
+  first?: boolean;
+}
+
+const { name, venue, time, styles, distance, people, arrow = false, first = false } = Astro.props;
+const initials = name.split(' ').filter((w) => w.length > 2).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+const shape = { salsa: '<circle cx="5" cy="5" r="4.5"/>', bachata: '<path d="M5 .8 9.6 9H.4Z"/>', kizomba: '<rect x=".7" y=".7" width="8.6" height="8.6" rx="1"/>' };
+const mono = 'font-mono text-[length:--spacing(13)] leading-[--spacing(20)] uppercase';
+---
+
+<div aria-hidden="true" class:list={['flex w-358 gap-14 bg-[#ffffff] p-16 text-[#1d1823]', !first && 'border-t border-[#ecebed]']}>
+  <span class="flex size-40 shrink-0 items-center justify-center rounded-full bg-[#ecebed] font-sans text-[length:--spacing(13)] leading-none">{initials}</span>
+  <div class="flex min-w-0 flex-1 flex-col">
+    <div class="flex justify-between gap-12">
+      <p class="font-sans text-[length:--spacing(17)] leading-[--spacing(22)] font-[700]">{name}</p>
+      <p class={mono}>{time}</p>
+    </div>
+    <p class:list={[mono, 'text-[#1d1823]/65']}>{venue}</p>
+    <div class="mt-6 flex items-center justify-between">
+      <span class="flex gap-6">{styles.map((s) => <svg class="size-10" viewBox="0 0 10 10" fill="currentColor" set:html={shape[s]} />)}</span>
+      <span class:list={['flex items-center gap-10', mono]}>
+        {distance && <span class="flex items-center gap-3"><svg class="size-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 22 2l-9 19-2-8z" /></svg>{distance}</span>}
+        {people && <span class="flex items-center gap-3"><svg class="size-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4" /><path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2" /></svg>{people}</span>}
+      </span>
+    </div>
+  </div>
+  {arrow && <svg class="size-18 shrink-0 self-center" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>}
+</div>

@@ -16,7 +16,7 @@ const work = defineCollection({
     order: z.number(),
     /** Work name (upcoming cards show it in the meta row). */
     name: z.string().optional(),
-    /** `hidden`: kept as data, not shown on the home (Social Radar and Appical since 2026-12-28). */
+    /** `hidden`: kept as data, not shown on the home. */
     status: z.enum(['published', 'upcoming', 'hidden']),
     /** PENDIENTE (brief §3): final slugs. */
     href: z.string().optional(),
@@ -26,6 +26,10 @@ const work = defineCollection({
     tools: z.array(tool),
     moreTools: z.number().optional(),
     artLabel: z.string().optional(),
+    /** Card on the home: `large` with art, `compact` text only. */
+    size: z.enum(['large', 'compact']).default('large'),
+    /** Illustration of the published card (WorkCardFeatured). */
+    art: z.enum(['builder', 'collaboration', 'levels', 'tokens', 'listing', 'inbox']).default('builder'),
   }),
 });
 

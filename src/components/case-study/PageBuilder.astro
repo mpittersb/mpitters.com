@@ -1,0 +1,25 @@
+---
+/**
+ * Protagonist interaction of the Appical case: tick blocks, the page builds itself.
+ * Native checkboxes; src/scripts/case-interactions.ts shows the matching blocks and updates the sentence.
+ */
+import OptionPills from './OptionPills.astro';
+import PageBlock from '../art/PageBlock.astro';
+import { pageBlocks } from '../../data/appical-case';
+
+const initial = pageBlocks.flatMap((b, i) => (b.on ? [i] : []));
+---
+
+<div class="flex flex-col gap-20 rounded-inner bg-bg-surface-raised p-20 tablet-l:flex-row tablet-l:gap-40" data-page-builder>
+  <div class="flex flex-1 flex-col justify-between gap-20">
+    <OptionPills legend="Pick your blocks" name="block" type="checkbox" options={pageBlocks.map((b) => b.name)} checked={initial} />
+    <p class="type-heading-md text-text-primary" role="status" data-page-status>{initial.length} blocks. 0 developers.</p>
+  </div>
+  <div role="img" aria-label="A page made of the chosen blocks." class="flex min-h-351 flex-1 flex-col gap-8 rounded-inner border border-border-divider p-12">
+    {pageBlocks.map((b, i) => <div data-page-block={i} hidden={!b.on}><PageBlock type={b.type} /></div>)}
+  </div>
+</div>
+
+<script>
+  import '../../scripts/case-interactions';
+</script>

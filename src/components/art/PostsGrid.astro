@@ -1,0 +1,19 @@
+---
+/**
+ * Artwork · Wall of Instagram posts, a few in focus (Matías's artboard "Grid focus", 2026-12-11). 12 columns, 1140 wide.
+ * Centre it in a box that crops the sides. 4 rows on Mobile, 3 from Tablet.
+ */
+import InstagramPost from './InstagramPost.astro';
+
+const focus = new Set(['0-2', '0-6', '1-4', '1-8', '2-7', '2-10', '3-5']);
+---
+
+<div aria-hidden="true" class="flex w-1140 shrink-0 flex-col gap-12">
+  {
+    [0, 1, 2, 3].map((row) => (
+      <div class:list={['flex gap-12', row === 3 && 'tablet:hidden']}>
+        {Array.from({ length: 12 }, (_, col) => <InstagramPost focus={focus.has(`${row}-${col}`)} />)}
+      </div>
+    ))
+  }
+</div>

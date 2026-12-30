@@ -1,0 +1,22 @@
+{
+  "name": "Centiment · Collaboration",
+  "order": 3,
+  "status": "published",
+  "href": "/case-studies/centiment-collaboration",
+  "headline": "From shared surveys to *shared workspaces.*",
+  "summary": "The collaboration model behind Centiment. Organisations, workspaces, roles and permissions.",
+  "tools": [
+    {
+      "name": "Figma",
+      "logo": "figma",
+      "bg": "#1e1e1e"
+    },
+    {
+      "name": "Linear",
+      "logo": "linear",
+      "bg": "#5e6ad2"
+    }
+  ],
+  "artLabel": "Collaboration model",
+  "art": "collaboration"
+}

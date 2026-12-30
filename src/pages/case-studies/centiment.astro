@@ -1,7 +1,7 @@
 ---
 /**
  * Case study · Centiment (brief §4). PENDIENTE (brief §3): final slug.
- * Sections: Intro → Process · OOUX → Design system → Collaboration → Survey builder → (Let's talk, Footer from the layout).
+ * Sections: Intro → Process · OOUX → Design system → Collaboration → Survey builder → More cases → (Let's talk, Footer from the layout).
  */
 import PageLayout from '../../layouts/PageLayout.astro';
 import Section from '../../components/layout/Section.astro';
@@ -16,6 +16,8 @@ import FactCard from '../../components/ui/FactCard.astro';
 import Chip from '../../components/ui/Chip.astro';
 import MetricGrid from '../../components/ui/MetricGrid.astro';
 import Tag from '../../components/ui/Tag.astro';
+import QuestionTypes from '../../components/case-study/QuestionTypes.astro';
+import MoreCases from '../../components/case-study/MoreCases.astro';
 import ArtPanel from '../../components/case-study/ArtPanel.astro';
 import WindowCard from '../../components/case-study/WindowCard.astro';
 import ThreeUpCard from '../../components/case-study/ThreeUpCard.astro';
@@ -36,12 +38,6 @@ import WindowRespondent from '../../components/art/WindowRespondent.astro';
 import WaysTooling from '../../components/art/WaysTooling.astro';
 import WaysReadyForDev from '../../components/art/WaysReadyForDev.astro';
 import WaysOwnership from '../../components/art/WaysOwnership.astro';
-
-const questionIcons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>(
-  '../../assets/icons/question-types/*.svg',
-  { eager: true },
-);
-const qIcon = (slug: string) => questionIcons[`../../assets/icons/question-types/${slug}.svg`]?.default;
 
 const atomicArt = { atom: AtomicAtom, molecules: AtomicMolecules, organisms: AtomicOrganisms };
 const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysOwnership };
@@ -162,19 +158,7 @@ const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysO
     <Box>
       <Container1920 class="flex flex-col gap-gap">
         <SectionHeader {...cs.surveyBuilder.header} />
-        <!-- Question types: wrap (gap 8) on Mobile and Tablet, 4 columns on Tablet L, 5 on Desktop (gap 12). -->
-        <ul class="flex flex-wrap gap-8 tablet-l:grid tablet-l:grid-cols-4 tablet-l:gap-gap desktop:grid-cols-5" aria-label="Question types">
-          {
-            cs.surveyBuilder.questionTypes.map((q) => {
-              const Icon = qIcon(q.icon);
-              return (
-                <li>
-                  <Tag label={q.label}>{Icon && <Icon slot="icon" aria-hidden="true" />}</Tag>
-                </li>
-              );
-            })
-          }
-        </ul>
+        <QuestionTypes />
       </Container1920>
     </Box>
   </Section>
@@ -194,4 +178,6 @@ const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysO
     </div>
   </Section>
   <WindowCard alt="Respondent view of a survey question: NPS scale 0–10 with 7 selected, a follow-up text box and a Next button." label="Respondent view"><WindowRespondent /></WindowCard>
+
+  <MoreCases current="overview" />
 </PageLayout>

@@ -1,0 +1,21 @@
+---
+/** Survey builder question types as Tags: wrap (gap 8) on Mobile and Tablet, 4 columns on Tablet L, 5 on Desktop (gap 12). */
+import Tag from '../ui/Tag.astro';
+import { centiment } from '../../data/centiment';
+
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>('../../assets/icons/question-types/*.svg', { eager: true });
+const icon = (slug: string) => icons[`../../assets/icons/question-types/${slug}.svg`]?.default;
+---
+
+<ul class="flex flex-wrap gap-8 tablet-l:grid tablet-l:grid-cols-4 tablet-l:gap-gap desktop:grid-cols-5" aria-label="Question types">
+  {
+    centiment.surveyBuilder.questionTypes.map((q) => {
+      const Icon = icon(q.icon);
+      return (
+        <li>
+          <Tag label={q.label}>{Icon && <Icon slot="icon" aria-hidden="true" />}</Tag>
+        </li>
+      );
+    })
+  }
+</ul>

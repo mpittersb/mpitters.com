@@ -1,0 +1,29 @@
+---
+/**
+ * Artwork · One Instagram post, drawn flat. 84 wide, 126 tall. `focus` = sharp, with a story ring; without it, faded.
+ * Source: Matías's artboards "Social Radar · The problem", Grid focus (2026-12-11). Raw hex: Instagram's story ring only.
+ */
+interface Props {
+  focus?: boolean;
+}
+
+const { focus = false } = Astro.props;
+---
+
+<div aria-hidden="true" class:list={['relative h-126 w-84 shrink-0 rounded-[--spacing(3)] bg-bg-surface-raised', focus ? 'shadow-[0_--spacing(4)_--spacing(10)_0_var(--color-shadow-drop)]' : 'opacity-50']}>
+  <div class="flex h-20 items-center gap-6 px-6">
+    <span class="flex size-16 shrink-0 items-center justify-center rounded-pill" style={focus ? 'background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4)' : undefined}>
+      <span class:list={['rounded-pill bg-border-divider', focus ? 'size-13 border-[length:--spacing(2)] border-bg-surface-raised' : 'size-13']}></span>
+    </span>
+    <span class="h-4 w-30 rounded-[--spacing(2)] bg-border-divider"></span>
+  </div>
+  <div class="h-84 bg-(--art-bg-muted)"></div>
+  <div class="flex h-22 items-center justify-between px-6 text-icon-default">
+    <svg class="h-10 w-40" viewBox="0 0 44 11" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M6 10C2.2 7.2 1.2 5.6 1.2 4.1 1.2 2.6 2.3 1.6 3.6 1.6c1 0 1.8.6 2.4 1.4.6-.8 1.4-1.4 2.4-1.4 1.3 0 2.4 1 2.4 2.5 0 1.5-1 3.1-4.8 5.9z" />
+      <path d="M17.4 8.4A4.2 4.2 0 1 1 18.9 9.4L16.1 10.2Z" />
+      <path d="M41 1.2L30.6 4.5 34.7 6.5 36.9 10.4ZM34.7 6.5L41 1.2" />
+    </svg>
+    <svg class="h-10 w-8" viewBox="0 0 8 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"><path d="M1 1h6v8L4 6.6 1 9z" /></svg>
+  </div>
+</div>

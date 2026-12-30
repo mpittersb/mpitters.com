@@ -1,15 +1,33 @@
 {
   "name": "Social Radar",
   "order": 2,
-  "status": "hidden",
-  "releaseLabel": "Releasing dec 2026",
-  "headline": "Started as a note. Became *a product.*",
-  "summary": "Salsa, bachata and kizomba events across Spain. Found by AI on Instagram.",
+  "status": "published",
+  "headline": "I asked 100 dancers. *Session time doubled.*",
+  "summary": "Social Radar lists Latin dance events across Spain. A survey decided what its listing shows first.",
   "tools": [
-    { "name": "GitHub", "logo": "github", "bg": "#6e6e6a" },
-    { "name": "Vercel", "logo": "vercel-15", "bg": "#6e6e6a" },
-    { "name": "Convex", "logo": "convex", "bg": "#6e6e6a" },
-    { "name": "Cloudflare", "logo": "cloudflare", "bg": "#6e6e6a" }
+    {
+      "name": "GitHub",
+      "logo": "github",
+      "bg": "#181717"
+    },
+    {
+      "name": "Vercel",
+      "logo": "vercel-15",
+      "bg": "#000000"
+    },
+    {
+      "name": "Convex",
+      "logo": "convex",
+      "bg": "#ee342f"
+    },
+    {
+      "name": "Cloudflare",
+      "logo": "cloudflare",
+      "bg": "#f38020"
+    }
   ],
-  "moreTools": 5
+  "moreTools": 5,
+  "href": "/case-studies/social-radar",
+  "artLabel": "Event listing",
+  "art": "listing"
 }

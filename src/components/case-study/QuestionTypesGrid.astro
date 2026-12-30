@@ -1,0 +1,21 @@
+---
+/** The 15 question types as a quiet grid in one box: icon over name. 3 columns, 5 from Tablet. Same data as QuestionTypes. */
+import { centiment } from '../../data/centiment';
+
+const icons = import.meta.glob<{ default: (props: Record<string, unknown>) => unknown }>('../../assets/icons/question-types/*.svg', { eager: true });
+const icon = (slug: string) => icons[`../../assets/icons/question-types/${slug}.svg`]?.default;
+---
+
+<ul class="type-body-lg grid grid-cols-3 gap-x-8 gap-y-28 rounded-box bg-bg-surface px-12 py-28 text-center text-text-secondary tablet:grid-cols-5 tablet:py-40" aria-label="Question types">
+  {
+    centiment.surveyBuilder.questionTypes.map((q) => {
+      const Icon = icon(q.icon);
+      return (
+        <li class="flex min-w-0 flex-col items-center gap-8">
+          {Icon && <span class="flex size-20 text-text-primary [&>svg]:size-full" aria-hidden="true"><Icon /></span>}
+          {q.label}
+        </li>
+      );
+    })
+  }
+</ul>

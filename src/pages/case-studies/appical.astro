@@ -1,0 +1,30 @@
+---
+/** Case study · Appical · A system the client runs. Reading format. Copy: src/data/appical-case.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import StoryIntro from '../../components/case-study/StoryIntro.astro';
+import StoryChapter from '../../components/case-study/StoryChapter.astro';
+import StoryNext from '../../components/case-study/StoryNext.astro';
+import Section from '../../components/layout/Section.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
+import PageBuilder from '../../components/case-study/PageBuilder.astro';
+import PageStack from '../../components/art/PageStack.astro';
+import { appical as cs } from '../../data/appical-case';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <StoryIntro {...cs.intro} />
+  <Section aria-label="Cover">
+    <ArtPanel alt={cs.cover.alt} surface="gray" height="h-351 tablet:h-670" artClass="self-start pt-28 tablet:pt-64" scale={{ mobile: 0.9, tablet: 1.6 }}><PageStack /></ArtPanel>
+  </Section>
+
+  <StoryChapter {...cs.problem} />
+  <StoryChapter {...cs.user} />
+  <StoryChapter {...cs.library}><div class="rounded-box bg-bg-surface p-gap"><PageBuilder /></div></StoryChapter>
+  <StoryChapter {...cs.forms} />
+  <StoryChapter headline={cs.tools.headline} text={cs.tools.text}><StoryList items={cs.tools.list} /></StoryChapter>
+  <StoryChapter {...cs.team} />
+  <StoryChapter {...cs.outcome} />
+
+  <StoryNext current="appical" group="work" />
+</PageLayout>

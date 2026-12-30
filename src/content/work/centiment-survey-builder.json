@@ -1,0 +1,22 @@
+{
+  "name": "Centiment · Survey builder",
+  "order": 1,
+  "status": "published",
+  "href": "/case-studies/centiment-survey-builder",
+  "headline": "From free add-on to *revenue line.*",
+  "summary": "How I gave researchers all the depth they need without losing them in it.",
+  "tools": [
+    {
+      "name": "Figma",
+      "logo": "figma",
+      "bg": "#1e1e1e"
+    },
+    {
+      "name": "Linear",
+      "logo": "linear",
+      "bg": "#5e6ad2"
+    }
+  ],
+  "artLabel": "Survey builder",
+  "art": "builder"
+}
