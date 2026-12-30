@@ -23,6 +23,7 @@ import { socialRadar as cs } from '../../data/social-radar-case';
   <StoryChapter headline={cs.problem.headline} text={cs.problem.text}>
     <ArtPanel alt={cs.problem.alt} surface="gray" height="h-295 tablet:h-402"><PostsGrid /></ArtPanel>
   </StoryChapter>
+  <StoryChapter {...cs.first} />
   <StoryChapter {...cs.survey} />
   <StoryChapter headline={cs.design.headline} text={cs.design.text}>
     <ArtPanel alt={cs.design.alt} surface="gray" height="h-268 tablet:h-351" scale={{ mobile: 0.88, tablet: 1.2 }}>

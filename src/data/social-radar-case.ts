@@ -4,6 +4,7 @@
  * In his tracker, 37 of the 87 Dream and OK offers with text ask for user research and 40 mention measuring. No other case covers it.
  * Sources: his notes "Social Radar: historias" (B, C, D, E), his doc "mpitters.com — contenido" and his CV figures (Dec 2026).
  * Session time was measured before and after, no A/B test (Matías, 2026-12-30). PENDIENTE (Matías): the dates compared, the exact question of the survey, the arrow's real place in the row.
+ * Version 1 (cards with too much information, very deep filters) and why it was dropped: told by Matías, 2026-12-30. PENDIENTE: a screenshot of version 1.
  * Reading format: the headlines alone tell the story, in order.
  */
 export const socialRadar = {
@@ -14,7 +15,7 @@ export const socialRadar = {
   },
   intro: {
     headline: 'I asked 100 dancers.\n*Session time doubled*',
-    subtitle: 'Social Radar lists Latin dance events across Spain. I surveyed the people who use it, built the listing around their answers and measured what changed.',
+    subtitle: 'Social Radar lists Latin dance events across Spain. My first listing showed too much. I asked the people who use it what matters, removed the rest and measured what changed.',
     facts: [
       { label: 'Role', value: 'Founder and product designer. End to end' },
       { label: 'Timeline', value: 'Nov 2025 – today' },
@@ -23,28 +24,35 @@ export const socialRadar = {
   },
   listing: { label: 'Event listing', alt: 'Social Radar listing on a phone. Each event shows its music style as a shape and its distance.' },
   problem: {
-    headline: 'I lived the problem. I still had to ask.',
+    headline: 'I built it because I needed it.',
     text: [
       'I dance. Finding where to dance was an endless search on Instagram, account by account. Only to find out the great event was yesterday.',
       'So I started a list of accounts in a note. The note became an Instagram account, and then a web app where dancers could search for themselves.',
-      'I was my own first user, but one dancer is not a sample. Before launching the second version, I wanted to hear from others.',
     ],
     alt: 'A wall of Instagram posts. A few stand out.',
+  },
+  first: {
+    headline: 'My first version showed everything.',
+    text: [
+      'I wanted dancers to have all the information. So I put a lot of it on every card of the list, and built very deep filters on top.',
+      'It felt generous. In practice, all it did was overload the list and make it hard to move around.',
+      'It had to be much simpler. But I could not tell what to remove. I was one dancer, and everything looked useful to me. So before designing the second version, I asked.',
+    ],
   },
   survey: {
     headline: 'Two things decide where people go to dance.',
     text: [
       'What really matters when choosing where to go? I asked it in a survey made with Tally. I shared it on Instagram, because that is where dancers already look. About 100 answered.',
       'Two answers stood out. Music style. And distance from home.',
-      'Neither was easy to see in the product. You had to open each event to find out.',
+      'That gave me a rule for the list. If it doesn’t help you choose, it doesn’t go on the card.',
     ],
   },
   design: {
-    headline: 'So I put both answers in the list.',
+    headline: 'So I kept those two and removed the rest.',
     text: [
-      'Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, how far away it is.',
-      'You no longer open an event just to rule it out.',
-      'I also made the filters much simpler, and gave each event an avatar, like on Instagram, that links it to its account. Nine out of ten visits come from a phone, so it all had to work on a small screen first.',
+      'I dropped the idea of having everything in the list. Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, how far away it is. The rest waits inside the event.',
+      'The deep filters became a few simple ones.',
+      'Each event also has an avatar, like on Instagram, that links it to its account. Nine out of ten visits come from a phone, so it all had to work on a small screen first.',
     ],
     alt: 'Two events of the listing, enlarged. The shapes show the music style and the number shows the distance.',
   },
