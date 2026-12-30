@@ -6,6 +6,7 @@ import StoryChapter from '../../components/case-study/StoryChapter.astro';
 import StoryNext from '../../components/case-study/StoryNext.astro';
 import Section from '../../components/layout/Section.astro';
 import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
 import PostsGrid from '../../components/art/PostsGrid.astro';
 import RadarListing from '../../components/art/RadarListing.astro';
 import RadarRow from '../../components/art/RadarRow.astro';
@@ -35,7 +36,7 @@ import { socialRadar as cs } from '../../data/social-radar-case';
   <StoryChapter headline={cs.arrow.headline} text={cs.arrow.text}>
     <ArtPanel alt={cs.arrow.alt} surface="gray" height="h-268 tablet:h-295" scale={{ mobile: 0.88, tablet: 1 }}><RadarArrow /></ArtPanel>
   </StoryChapter>
-  <StoryChapter {...cs.organisers} />
+  <StoryChapter headline={cs.organisers.headline} text={cs.organisers.text}><StoryList items={cs.organisers.list} /></StoryChapter>
   <StoryChapter {...cs.today} />
 
   <StoryNext current="social-radar" group="work" />

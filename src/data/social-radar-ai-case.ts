@@ -27,7 +27,7 @@ export const socialRadarAi = {
   problem: {
     headline: 'Someone had to read hundreds of accounts every day.',
     text: [
-      'Latin dance events are scattered across Instagram. I dance, and I kept finding the perfect event the day after.',
+      'Latin dance events don’t live in a database. They live in posters and stories, across more than 300 Instagram accounts. I dance, and I kept finding the perfect event the day after.',
       'One agenda solves it. But only if someone reads all those accounts, and only if what it says is right.',
     ],
   },
@@ -36,6 +36,7 @@ export const socialRadarAi = {
     text: [
       'I didn’t ask the AI to “find events”. Each step has one clear answer.',
       'The cheap question goes first. Three out of four posts stop there and never pay for a full reading.',
+      'I chose Claude Haiku for both readings. It gives the quality I need at the lowest cost.',
     ],
     list: [
       { title: 'Is it a poster?', text: 'It looks at the image and the caption.' },
@@ -43,17 +44,38 @@ export const socialRadarAi = {
       { title: 'Is everything clear?', text: 'Date, time, venue and which event it belongs to.' },
     ],
   },
+  timing: {
+    headline: 'It only looks when a poster is likely.',
+    text: [
+      'Reading 300 accounts all day is expensive, and most of the time there is nothing new.',
+      'So the system learns each account. When it posts, in which format and how long before the event. Every morning it plans who to check.',
+      'If an event is close and there is still no poster, it looks wider. That is how it catches the last-minute ones.',
+    ],
+  },
+  day: {
+    headline: 'This is what it does every day.',
+    text: [
+      'The day has an order. Plan first, then posts, then stories, because stories are where last-minute events show up.',
+    ],
+    list: [
+      { title: '04:45', text: 'It plans. For each recurring event, the next expected date and who usually posts the poster.' },
+      { title: '05:00 and 14:00', text: 'It checks posts, only from accounts with a poster expected.' },
+      { title: '15:00', text: 'It checks stories, and looks for the events that should be on today and have no poster yet.' },
+      { title: '16:00', text: 'It sends me a summary by email.' },
+    ],
+  },
   ask: {
     headline: 'When in doubt, it asks me.',
     text: [
-      'A wrong event sends people to a closed door. So the pipeline has three exits, not two. It publishes, it discards or it asks.',
+      'A wrong event sends people to a closed door. That is the mistake I designed against.',
+      'So the pipeline has three exits, not two. It publishes, it discards or it asks.',
       'Try it yourself. The posts are samples, the steps are real.',
     ],
   },
   inbox: {
     headline: 'Every correction teaches it something.',
     text: [
-      'What the AI isn’t sure about lands in an inbox. I see the poster next to what it understood, and I approve, correct or discard it in a few taps.',
+      'What the AI isn’t sure about lands in an inbox. I see the poster next to what it understood, with the doubt marked. I approve, correct or discard it in a few taps.',
       'The correction is saved with that recurring event. The next time it reads one of its posters, it takes it into account.',
     ],
     alt: 'Review inbox, simplified: a poster next to the data the AI read. The venue is missing and highlighted, with buttons to approve or discard.',
@@ -69,10 +91,17 @@ export const socialRadarAi = {
       { title: 'It shows its bill', text: 'Every AI and scan call is logged with its cost.' },
     ],
   },
+  build: {
+    headline: 'I design it, and coding agents build it.',
+    text: [
+      'I am a designer, not a developer. Every feature starts with a written spec. Then agents write the code, and I check the result in the product.',
+      'It runs as a real web app, with its own admin and its own design system. Agents make it faster to build. Deciding what to build is still my job.',
+    ],
+  },
   outcome: {
     headline: 'Now the agenda fills itself.',
     text: [
-      'At the start, 57% of events went in without me. Then 65%. Now 70%, and it keeps growing.',
+      'At the start, 57% of events went in without me. Then 65%. Now 70%, and it keeps growing. The rest still goes through me.',
       'Dancers get one place to look, in more than 20 cities. 3,500+ people visit it every month. Figures from December 2026.',
     ],
   },

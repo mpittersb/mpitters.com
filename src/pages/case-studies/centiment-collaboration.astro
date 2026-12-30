@@ -25,9 +25,12 @@ const { before, after } = centiment.collaboration;
   <StoryChapter {...cs.problem}>
     <ArtPanel alt={before.alt} label={before.label} surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><CollabBefore /></ArtPanel>
   </StoryChapter>
+  <StoryChapter headline={cs.approach.headline} text={cs.approach.text}><StoryList items={cs.approach.list} ordered /></StoryChapter>
   <StoryChapter headline={cs.statements.headline} text={cs.statements.text}><StoryList items={cs.statements.list} /></StoryChapter>
   <StoryChapter {...cs.model} />
+  <StoryChapter headline={cs.levels.headline} text={cs.levels.text}><StoryList items={cs.levels.list} /></StoryChapter>
   <StoryChapter {...cs.roles}><div class="rounded-box bg-bg-surface p-gap"><RoleRules /></div></StoryChapter>
+  <StoryChapter headline={cs.edges.headline} text={cs.edges.text}><StoryList items={cs.edges.list} /></StoryChapter>
   <StoryChapter {...cs.others} />
   <StoryChapter {...cs.outcome} />
 
