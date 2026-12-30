@@ -5,7 +5,7 @@
  * - Reading: short paragraphs in a single text style (Body/XL, 17).
  * The text sits on the page, without a box. Only the visual (default slot, one per chapter at most) gets one.
  * Headline and text side by side from Desktop, stacked below.
- * Spacing (D15): above 40 / 56 / 80 · headline → text 16 · between paragraphs 16 · text → visual 28 / 40.
+ * Spacing (D15): above 40 / 56 / 80 · below 12 / 28 · headline → text 16 · between paragraphs 16 · text → visual 28 / 40.
  */
 import Section from '../layout/Section.astro';
 import Container1920 from '../layout/Container1920.astro';
@@ -20,7 +20,7 @@ const { headline, text } = Astro.props;
 ---
 
 <Section aria-label={headline}>
-  <Container1920 class="flex flex-col gap-28 pt-40 tablet:gap-40 tablet:pt-56 desktop:pt-80">
+  <Container1920 class="flex flex-col gap-28 pt-40 tablet:gap-40 tablet:pt-56 tablet:pb-28 desktop:pt-80">
     <div class="flex flex-col gap-16 px-header-padding desktop:grid desktop:grid-cols-2 desktop:gap-28">
       <Headline style="heading-xl" class="max-w-480 text-text-primary">{headline}</Headline>
       <div class="type-body-xl flex max-w-563 flex-col gap-16 text-text-secondary">

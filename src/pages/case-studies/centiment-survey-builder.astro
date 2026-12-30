@@ -9,6 +9,7 @@ import LevelsMap from '../../components/case-study/LevelsMap.astro';
 import QuestionTypesGrid from '../../components/case-study/QuestionTypesGrid.astro';
 import LogicRule from '../../components/case-study/LogicRule.astro';
 import WindowBuilder from '../../components/art/WindowBuilder.astro';
+import WindowRespondent from '../../components/art/WindowRespondent.astro';
 import { surveyBuilder as cs } from '../../data/centiment-cases';
 ---
 
@@ -22,6 +23,7 @@ import { surveyBuilder as cs } from '../../data/centiment-cases';
   <StoryChapter {...cs.logic}><div class="rounded-box bg-bg-surface p-gap"><LogicRule /></div></StoryChapter>
   <StoryChapter {...cs.others} />
   <StoryChapter {...cs.outcome} />
+  <WindowCard alt="Respondent view of a survey question: NPS scale 0–10 with 7 selected, a follow-up text box and a Next button." label="Respondent view"><WindowRespondent /></WindowCard>
 
   <StoryNext current="survey-builder" />
 </PageLayout>
