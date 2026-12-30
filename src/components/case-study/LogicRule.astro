@@ -1,0 +1,28 @@
+---
+/**
+ * Protagonist interaction of the survey builder case: change the parts of a logic set, the sentence keeps its shape
+ * (doc "Anatomy of logic sets", Feb 2025; values are samples). Behaviour: src/scripts/case-interactions.ts.
+ */
+import { logicSources, logicActions } from '../../data/centiment-cases';
+import OptionPills from './OptionPills.astro';
+
+const s = logicSources[0];
+const token = 'rounded-card bg-bg-accent-subtle px-8 text-text-accent';
+---
+
+<div class="flex flex-col gap-28 rounded-inner bg-bg-surface-raised p-20" data-logic={JSON.stringify({ logicSources, logicActions })}>
+  <div class="flex flex-col gap-20 tablet-l:flex-row tablet-l:gap-40">
+    <OptionPills legend="Evaluation · Source" name="logic-source" options={logicSources.map((x) => x.source)} />
+    <OptionPills legend="Result · Action" name="logic-action" options={logicActions.map((x) => x.action)} />
+  </div>
+  <p class="type-heading-lg text-text-primary" aria-live="polite">
+    If <span class={token} data-part="subject">{s.subject}</span>{' '}
+    <span data-part="operator">{s.operator}</span>{' '}
+    <span class={token} data-part="value">{s.value}</span>, then{' '}
+    <span class={token} data-part="result">{logicActions[0].result}</span>.
+  </p>
+</div>
+
+<script>
+  import '../../scripts/case-interactions';
+</script>

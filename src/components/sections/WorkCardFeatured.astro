@@ -7,6 +7,7 @@
  * The art (WindowBuilder, the survey builder UI window built in code — D12) sits inside a raised card with a
  * "Block label" in its bottom corner. The window keeps its native 1104 width, scaled (ArtScale) and anchored top-left at
  * a 48 inset (28 on Mobile); the panel crops it right and bottom.
+ * `art` (work collection): the builder window, or a small illustration centred in the panel (Centiment deep dives, 2026-12-30).
  */
 import type { CollectionEntry } from 'astro:content';
 import Box from '../layout/Box.astro';
@@ -18,6 +19,9 @@ import ToolStack from '../ui/ToolStack.astro';
 import BlockLabel from '../ui/BlockLabel.astro';
 import ArtScale from '../art/ArtScale.astro';
 import WindowBuilder from '../art/WindowBuilder.astro';
+import CollabAfter from '../art/CollabAfter.astro';
+import SettingLevels from '../art/SettingLevels.astro';
+import ColourTokens from '../art/ColourTokens.astro';
 
 interface Props {
   entry: CollectionEntry<'work'>;
@@ -45,13 +49,23 @@ const { data } = Astro.props.entry;
     <div
       class="relative h-351 overflow-hidden rounded-inner rounded-bl-none bg-bg-surface-raised tablet:h-402 tablet:rounded-bl-inner tablet:rounded-br-none tablet-l:flex-1"
     >
-      <div
-        role="img"
-        aria-label="Survey builder with the question side panel."
-        class="absolute top-28 left-28 w-max max-w-none tablet:top-48 tablet:left-48"
-      >
-        <ArtScale scale={{ mobile: 0.5, tablet: 0.6 }}><div class="w-1104"><WindowBuilder /></div></ArtScale>
-      </div>
+      {
+        data.art === 'builder' ? (
+          <div
+            role="img"
+            aria-label="Survey builder with the question side panel."
+            class="absolute top-28 left-28 w-max max-w-none tablet:top-48 tablet:left-48"
+          >
+            <ArtScale scale={{ mobile: 0.5, tablet: 0.6 }}><div class="w-1104"><WindowBuilder /></div></ArtScale>
+          </div>
+        ) : (
+          <div role="img" aria-label={data.artLabel} class="flex size-full items-center justify-center pb-32">
+            {data.art === 'collaboration' && <ArtScale scale={{ mobile: 0.8, tablet: 1 }}><div class="rounded-[--spacing(16)] bg-bg-surface p-28"><CollabAfter /></div></ArtScale>}
+            {data.art === 'levels' && <ArtScale scale={{ mobile: 1.1, tablet: 1.4 }}><SettingLevels level="question" /></ArtScale>}
+            {data.art === 'tokens' && <div class="self-start pt-40"><ArtScale scale={{ mobile: 1, tablet: 1.4 }}><ColourTokens /></ArtScale></div>}
+          </div>
+        )
+      }
       {
         data.artLabel && (
           <BlockLabel

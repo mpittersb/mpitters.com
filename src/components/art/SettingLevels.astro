@@ -1,0 +1,33 @@
+---
+/**
+ * Artwork · Levels of control in the survey builder: survey › question › item, nested. `level` = the highlighted one. 240 × 148.
+ * No Figma node: drawn in code for the survey builder case study (2026-12-30).
+ */
+interface Props {
+  level: 'survey' | 'question' | 'item';
+}
+
+const { level } = Astro.props;
+const on = 'border-border-accent bg-bg-accent-subtle';
+const off = 'border-border-divider';
+const label = (active: boolean) => ['whitespace-nowrap art-type-mono-caps', active ? 'text-text-accent' : 'text-text-tertiary'];
+---
+
+<div aria-hidden="true" class:list={['flex h-148 w-240 flex-col gap-10 rounded-[--spacing(12)] border p-12', level === 'survey' ? on : off]}>
+  <p class:list={label(level === 'survey')}>Survey</p>
+  <div class:list={['flex flex-1 flex-col gap-10 rounded-[--spacing(8)] border bg-bg-surface-raised p-12', level === 'question' ? on : off]}>
+    <p class:list={label(level === 'question')}>Question</p>
+    <div class="flex flex-1 gap-8">
+      {
+        [0, 1, 2].map((i) => {
+          const active = level === 'item' && i === 0;
+          return (
+            <div class:list={['flex flex-1 items-center justify-center rounded-[--spacing(6)] border bg-bg-surface-raised', active ? on : off]}>
+              <p class:list={label(active)}>Item</p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</div>

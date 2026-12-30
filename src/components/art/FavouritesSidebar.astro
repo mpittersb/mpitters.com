@@ -1,0 +1,40 @@
+---
+/**
+ * Artwork · Workspaces sidebar before / after favourites lost their own group. 200 wide.
+ * No Figma node: redrawn in code from the summary of Centiment's Linear, with sample workspace names (2026-12-30).
+ */
+interface Props {
+  variant: 'before' | 'after';
+}
+
+type Item = { name: string; favourite?: boolean };
+const groups: Record<Props['variant'], { title: string; items: Item[] }[]> = {
+  before: [
+    { title: 'Favourite', items: [{ name: 'Design', favourite: true }] },
+    { title: 'Shared', items: [{ name: 'Brand tracker' }, { name: 'Customer panel' }] },
+    { title: 'Private', items: [{ name: 'Drafts' }] },
+  ],
+  after: [
+    { title: 'Shared', items: [{ name: 'Design', favourite: true }, { name: 'Brand tracker' }, { name: 'Customer panel' }] },
+    { title: 'Private', items: [{ name: 'Drafts' }] },
+  ],
+};
+---
+
+<div aria-hidden="true" class="flex w-200 flex-col gap-14 rounded-[--spacing(12)] bg-bg-surface-raised p-14">
+  {
+    groups[Astro.props.variant].map((g) => (
+      <div class="flex flex-col gap-4">
+        <p class="pb-2 whitespace-nowrap text-text-tertiary art-type-mono-caps">{g.title}</p>
+        {g.items.map((i) => (
+          <div class:list={['flex items-center justify-between rounded-[--spacing(6)] px-8 py-6', i.favourite ? 'bg-bg-accent-subtle' : 'bg-bg-surface']}>
+            <p class="whitespace-nowrap text-text-primary art-type-ui-12">{i.name}</p>
+            {i.favourite && (
+              <svg class="size-11 text-icon-accent" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.5 3 1.2-6-4.5-4.2 6.1-.7z" /></svg>
+            )}
+          </div>
+        ))}
+      </div>
+    ))
+  }
+</div>

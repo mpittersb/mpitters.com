@@ -1,0 +1,22 @@
+{
+  "name": "Centiment · Design system",
+  "order": 6,
+  "status": "published",
+  "href": "/case-studies/centiment-design-system",
+  "headline": "A design system *a team can run.*",
+  "summary": "Built from zero, with the checks, files and process that keep it standing.",
+  "tools": [
+    {
+      "name": "Figma",
+      "logo": "figma",
+      "bg": "#1e1e1e"
+    },
+    {
+      "name": "Linear",
+      "logo": "linear",
+      "bg": "#5e6ad2"
+    }
+  ],
+  "artLabel": "Color tokens",
+  "art": "tokens"
+}

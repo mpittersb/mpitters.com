@@ -1,0 +1,40 @@
+---
+/**
+ * Protagonist interaction of the collaboration case: pick a role, read its rules (doc "Org roles in themes and contacts", May 2025).
+ * Native radios; src/scripts/case-interactions.ts shows the matching list.
+ */
+import { roles, roleActions } from '../../data/centiment-cases';
+import OptionPills from './OptionPills.astro';
+
+const mark = { yes: 'text-icon-success', limited: 'text-icon-accent', no: 'text-icon-default' };
+const path = { yes: 'M10 3 4.5 8.5 2 6', limited: 'M2.5 6h7', no: 'M3 3l6 6M9 3l-6 6' };
+const initial = 2;
+---
+
+<div class="flex flex-col gap-20 rounded-inner bg-bg-surface-raised p-20" data-options="role">
+  <OptionPills legend="Role" name="role" options={roles.map((r) => r.name)} checked={initial} />
+  <div aria-live="polite">
+    {
+      roles.map((r, i) => (
+        <div data-option-panel={i} hidden={i !== initial}>
+          <h3 class="type-heading-md pb-8 text-text-primary">{r.name}</h3>
+          <dl>
+            {r.rules.map((rule, j) => (
+              <div class="flex items-center justify-between gap-16 border-t border-border-divider py-12">
+                <dt class="type-body-lg text-text-secondary">{roleActions[j]}</dt>
+                <dd class="type-body-lg flex items-center gap-8 text-end text-text-primary">
+                  {rule.note}
+                  <svg class:list={['size-12 shrink-0', mark[rule.access]]} viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path[rule.access]} /></svg>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '../../scripts/case-interactions';
+</script>

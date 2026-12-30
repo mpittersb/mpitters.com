@@ -1,0 +1,73 @@
+---
+/** Case study · Centiment · Design system and process. Copy: src/data/centiment-cases.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import CaseIntro from '../../components/case-study/CaseIntro.astro';
+import Chapter from '../../components/case-study/Chapter.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import ThreeUpCard from '../../components/case-study/ThreeUpCard.astro';
+import ApprovalChecks from '../../components/case-study/ApprovalChecks.astro';
+import MoreCases from '../../components/case-study/MoreCases.astro';
+import FactCard from '../../components/ui/FactCard.astro';
+import MetricCard from '../../components/ui/MetricCard.astro';
+import MetricGrid from '../../components/ui/MetricGrid.astro';
+import ColourTokens from '../../components/art/ColourTokens.astro';
+import ChipComponent from '../../components/art/ChipComponent.astro';
+import FileStructure from '../../components/art/FileStructure.astro';
+import WaysTooling from '../../components/art/WaysTooling.astro';
+import WaysReadyForDev from '../../components/art/WaysReadyForDev.astro';
+import WaysOwnership from '../../components/art/WaysOwnership.astro';
+import { designSystem as cs } from '../../data/centiment-cases';
+
+const outcomeArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysOwnership };
+const { wording } = cs.approval;
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <CaseIntro {...cs.intro} />
+
+  <Chapter {...cs.problem} />
+
+  <Chapter {...cs.library.header}>
+    <MetricGrid>{cs.library.stats.map((s) => <MetricCard {...s} />)}</MetricGrid>
+    <div slot="panels" class="grid grid-cols-1 gap-gap tablet-l:grid-cols-2">
+      <ArtPanel alt="Colour tokens: primitive, semantic and component tiers." label="Color tokens" surface="gray" half="end" height="h-295 tablet:h-402" artClass="self-start mt-64" scale={{ mobile: 1, tablet: 1.4 }} fade><ColourTokens /></ArtPanel>
+      <ArtPanel alt="Label component: icon, text and icon + text variants in six tones." label="Label component" surface="gray" half="start" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><ChipComponent /></ArtPanel>
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.approval.header}>
+    <ApprovalChecks />
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-3">
+      <FactCard label="First wording" value={wording.before} />
+      <FactCard label="Final wording" value={wording.after} />
+      <FactCard label={wording.eyebrow} after={wording.text} />
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.files.header}>
+    <ArtPanel slot="panels" alt={cs.files.alt} surface="gray" height="h-295 tablet:h-536" align={{ mobile: 'start', desktop: 'center' }}><FileStructure scale={{ mobile: 0.5625, tablet: 1 }} centredDesktop /></ArtPanel>
+  </Chapter>
+
+  <Chapter {...cs.process.header}>
+    <ol class="grid grid-cols-1 gap-gap tablet:grid-cols-2 tablet-l:grid-cols-4">
+      {cs.process.steps.map((s) => <li class="flex"><FactCard {...s} /></li>)}
+    </ol>
+  </Chapter>
+
+  <Chapter {...cs.outcome.header}>
+    <div slot="panels" class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">
+      {
+        cs.outcome.cards.map((card) => {
+          const Art = outcomeArt[card.art];
+          return (
+            <ThreeUpCard title={card.title} text={card.text}>
+              <ArtPanel alt={card.alt} artClass={card.art === 'ownership' ? 'max-tablet:self-start max-tablet:pt-28 tablet:max-desktop:pl-80 tablet:max-desktop:pt-80 desktop:self-start desktop:pt-64' : undefined}><Art /></ArtPanel>
+            </ThreeUpCard>
+          );
+        })
+      }
+    </div>
+  </Chapter>
+
+  <MoreCases current="design-system" />
+</PageLayout>

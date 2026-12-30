@@ -1,0 +1,27 @@
+---
+/** Links to the other Centiment pages (overview and deep dives), as a 3-up row. `current` = key of the page that shows it. */
+import Section from '../layout/Section.astro';
+import ThreeUpCard from './ThreeUpCard.astro';
+import Button from '../ui/Button.astro';
+import { caseLinks } from '../../data/centiment-cases';
+
+interface Props {
+  current: string;
+}
+
+const items = caseLinks.filter((c) => c.key !== Astro.props.current);
+---
+
+<Section aria-label="More about Centiment">
+  <div class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">
+    {
+      items.map((c) => (
+        <ThreeUpCard title={c.title} text={c.text}>
+          <div class="flex h-full items-end p-12 tablet:justify-end desktop:justify-start">
+            <Button label="Read case" href={c.href} variant="secondary" />
+          </div>
+        </ThreeUpCard>
+      ))
+    }
+  </div>
+</Section>

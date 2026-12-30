@@ -1,0 +1,50 @@
+---
+/** Case study · Centiment · Survey builder. Copy: src/data/centiment-cases.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import CaseIntro from '../../components/case-study/CaseIntro.astro';
+import Chapter from '../../components/case-study/Chapter.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import WindowCard from '../../components/case-study/WindowCard.astro';
+import ThreeUpCard from '../../components/case-study/ThreeUpCard.astro';
+import LogicRule from '../../components/case-study/LogicRule.astro';
+import QuestionTypes from '../../components/case-study/QuestionTypes.astro';
+import MoreCases from '../../components/case-study/MoreCases.astro';
+import FactCard from '../../components/ui/FactCard.astro';
+import SettingLevels from '../../components/art/SettingLevels.astro';
+import WindowBuilder from '../../components/art/WindowBuilder.astro';
+import { surveyBuilder as cs } from '../../data/centiment-cases';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <CaseIntro {...cs.intro} />
+
+  <Chapter {...cs.problem} />
+  <WindowCard alt="Survey builder with the question side panel." label="Survey builder"><WindowBuilder /></WindowCard>
+
+  <Chapter {...cs.levels.header}>
+    <div slot="panels" class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">
+      {
+        cs.levels.cards.map((c) => (
+          <ThreeUpCard title={c.title} text={c.text}>
+            <ArtPanel alt={c.alt}><SettingLevels level={c.level} /></ArtPanel>
+          </ThreeUpCard>
+        ))
+      }
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.types.header}><QuestionTypes /></Chapter>
+
+  <Chapter {...cs.logic.header}><LogicRule /></Chapter>
+
+  <Chapter {...cs.audience.header}>
+    <ol class="grid grid-cols-1 gap-gap tablet:grid-cols-2 tablet-l:grid-cols-4">
+      {cs.audience.phases.map((p) => <li class="flex"><FactCard {...p} /></li>)}
+    </ol>
+  </Chapter>
+
+  <Chapter {...cs.others} />
+  <Chapter {...cs.outcome} />
+
+  <MoreCases current="survey-builder" />
+</PageLayout>
