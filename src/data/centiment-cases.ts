@@ -163,7 +163,7 @@ export const surveyBuilder = {
   },
   intro: {
     eyebrow: 'Case study · Centiment · Survey builder',
-    headline: 'From free add-on\nto *revenue line*',
+    headline: 'Once free.\nNow *a revenue line*',
     subtitle: 'Researchers need depth. I redesigned the builder so they could reach all of it without getting lost.',
     facts: [
       { label: 'Role', value: 'Product Design Lead' },
