@@ -7,7 +7,7 @@ const base = process.argv[2] ?? 'http://localhost:4321';
 const out = process.argv[3] ?? 'screens';
 // Figma artboards (Centiment 1440 · Home 1327 · 768 · 512 · 390) and the last pixel before each breakpoint (D13).
 const widths = [1920, 1440, 1327, 960, 959, 768, 767, 512, 511, 390];
-const pages = ['/', '/work/centiment', '/lab'];
+const pages = ['/', '/case-studies/centiment', '/lab'];
 mkdirSync(out, { recursive: true });
 
 // Uses the installed Google Chrome (no Playwright browser download needed).

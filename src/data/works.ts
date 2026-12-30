@@ -37,8 +37,8 @@ const cover = (key: WorkKey) => Object.entries(coverFiles).find(([p]) => p.split
 export const works: Work[] = (
   [
     // Descriptions by Matías (2026-12-16). PENDIENTE: Finsweet's is still Claude's draft.
-    // The Centiment case study is /case-studies/centiment.
-    { key: 'centiment', description: 'Enterprise survey platform with an audience panel built in.', name: 'Centiment', href: '/work/centiment', role: ['Design direction', 'UI/UX', 'Dev'] },
+    // The Centiment case study is /case-studies/centiment; /work/centiment redirects there (astro.config.mjs).
+    { key: 'centiment', description: 'Enterprise survey platform with an audience panel built in.', name: 'Centiment', href: '/work/centiment-website', role: ['Design direction', 'UI/UX', 'Dev'] },
     { key: 'surveyhoney', description: 'Share your opinion on brands and products, get paid.', name: 'SurveyHoney', href: '/work/surveyhoney', role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
     { key: 'finsweet', description: 'A Chrome extension to design custom scrollbars for Webflow sites without writing code.', name: 'Finsweet Scrollbar', href: '/work/finsweet-scrollbar', hideFacts: ['Year'], role: ['Visual identity', 'Design direction', 'UI/UX', 'Dev'] },
     { key: 'sofar', description: 'Democratization of ocean data.', name: 'Sofar Ocean', href: '/work/sofar-ocean', link: 'https://www.sofarocean.com', role: ['Design direction', 'UI/UX', 'Dev'] },
