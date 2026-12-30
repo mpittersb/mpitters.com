@@ -1,5 +1,5 @@
 ---
-/** End of a case study in reading format (test, 2026-12-30): a plain list of links. `current` = key of this page.
+/** End of a case study in reading format (approved by Matías, 2026-12-30): a plain list of links. `current` = key of this page.
  * group: "centiment" (default) = the other Centiment pages · "work" = the case studies of the other clients and products. */
 import Section from '../layout/Section.astro';
 import Container1920 from '../layout/Container1920.astro';
@@ -21,7 +21,7 @@ const title = group === 'work' ? 'More case studies' : 'More from Centiment';
 <Section aria-label={title}>
   <Container1920 class="pt-40 pb-40 tablet:pt-56 desktop:pt-80 desktop:pb-80">
     <div class="flex flex-col gap-16 px-header-padding desktop:grid desktop:grid-cols-2 desktop:gap-28">
-      <Headline style="heading-xl" class="text-text-primary">{title}</Headline>
+      <Headline style="display-md" class="text-text-primary">{title}</Headline>
       <ul>
         {
           items.map((c) => (

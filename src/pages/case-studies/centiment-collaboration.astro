@@ -1,15 +1,15 @@
 ---
-/** Case study · Centiment · Collaboration. Copy: src/data/centiment-cases.ts. */
+/** Case study · Centiment · Collaboration. Reading format. Copy: src/data/centiment-cases.ts. */
 import PageLayout from '../../layouts/PageLayout.astro';
-import CaseIntro from '../../components/case-study/CaseIntro.astro';
-import Chapter from '../../components/case-study/Chapter.astro';
+import StoryIntro from '../../components/case-study/StoryIntro.astro';
+import StoryChapter from '../../components/case-study/StoryChapter.astro';
+import StoryNext from '../../components/case-study/StoryNext.astro';
+import Section from '../../components/layout/Section.astro';
 import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
 import RoleRules from '../../components/case-study/RoleRules.astro';
-import MoreCases from '../../components/case-study/MoreCases.astro';
-import FactCard from '../../components/ui/FactCard.astro';
 import CollabBefore from '../../components/art/CollabBefore.astro';
 import CollabAfter from '../../components/art/CollabAfter.astro';
-import FavouritesSidebar from '../../components/art/FavouritesSidebar.astro';
 import { collaboration as cs } from '../../data/centiment-cases';
 import { centiment } from '../../data/centiment';
 
@@ -17,38 +17,19 @@ const { before, after } = centiment.collaboration;
 ---
 
 <PageLayout {...cs.meta} ogType="article">
-  <CaseIntro {...cs.intro} />
+  <StoryIntro {...cs.intro} />
+  <Section aria-label={after.label}>
+    <ArtPanel alt={after.alt} label={after.label} surface="gray" height="h-295 tablet:h-536" artClass="pb-32" scale={{ mobile: 0.9, tablet: 1.4, desktop: 1.7 }}><CollabAfter /></ArtPanel>
+  </Section>
 
-  <Chapter {...cs.problem}>
-    <ArtPanel slot="panels" alt={before.alt} label={before.label} surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><CollabBefore /></ArtPanel>
-  </Chapter>
+  <StoryChapter {...cs.problem}>
+    <ArtPanel alt={before.alt} label={before.label} surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.4 }}><CollabBefore /></ArtPanel>
+  </StoryChapter>
+  <StoryChapter headline={cs.statements.headline} text={cs.statements.text}><StoryList items={cs.statements.list} /></StoryChapter>
+  <StoryChapter {...cs.model} />
+  <StoryChapter {...cs.roles}><div class="rounded-box bg-bg-surface p-gap"><RoleRules /></div></StoryChapter>
+  <StoryChapter {...cs.others} />
+  <StoryChapter {...cs.outcome} />
 
-  <Chapter {...cs.statements.header}>
-    <ol class="grid grid-cols-1 gap-gap tablet:grid-cols-2 tablet-l:grid-cols-3">
-      {cs.statements.list.map((s, i) => <li class="flex"><FactCard label={String(i + 1).padStart(2, '0')} value={s} /></li>)}
-    </ol>
-  </Chapter>
-
-  <Chapter {...cs.model.header}>
-    <ArtPanel slot="panels" alt={after.alt} label={after.label} surface="gray" height="h-295 tablet:h-402" artClass="pb-32" scale={{ mobile: 0.9, tablet: 1.4 }}><CollabAfter /></ArtPanel>
-  </Chapter>
-
-  <Chapter {...cs.roles.header}><RoleRules /></Chapter>
-
-  <Chapter {...cs.favourites.header}>
-    <div slot="panels" class="grid grid-cols-1 gap-gap tablet-l:grid-cols-2">
-      <ArtPanel {...cs.favourites.before} surface="gray" half="end" height="h-351 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.2 }}><FavouritesSidebar variant="before" /></ArtPanel>
-      <ArtPanel {...cs.favourites.after} surface="gray" half="start" height="h-351 tablet:h-402" artClass="pb-32" scale={{ mobile: 1, tablet: 1.2 }}><FavouritesSidebar variant="after" /></ArtPanel>
-    </div>
-  </Chapter>
-
-  <Chapter {...cs.others} />
-
-  <Chapter {...cs.outcome.header}>
-    <div class="grid grid-cols-1 gap-gap tablet:grid-cols-2 tablet-l:grid-cols-4">
-      {cs.outcome.timeline.map((t) => <FactCard {...t} />)}
-    </div>
-  </Chapter>
-
-  <MoreCases current="collaboration" />
+  <StoryNext current="collaboration" />
 </PageLayout>

@@ -47,82 +47,62 @@ export const collaboration = {
       'How Centiment went from sharing surveys one by one to organisations, workspaces and roles. A case study on permissions and information architecture.',
   },
   intro: {
-    eyebrow: 'Case study · Centiment · Collaboration',
     headline: 'From shared surveys\nto *shared workspaces*',
-    subtitle: 'Access was granted survey by survey. I led the design of the model that replaced it.',
+    subtitle: 'Access was granted survey by survey. I led the design of the model that replaced it. We designed it in four months, and it is live today.',
     facts: [
-      { label: 'Result', value: 'Designed in 4 months. Live today' },
       { label: 'Role', value: 'Product Design Lead' },
-      { label: 'Design phase', value: 'Feb – Jun 2025' },
+      { label: 'Duration', value: 'Feb – Jun 2025' },
       { label: 'Worked with', value: 'CEO, engineering leads and the design team' },
     ],
   },
   problem: {
-    eyebrow: '01 · The problem',
-    headline: 'The product knew surveys. *It didn’t know teams.*',
-    description:
-      'Collaboration was a thin layer on top of surveys. You could share one with someone, and that was it. There was no place for a team, and no way to say who could do what. It also closed a door for growth, because inviting people is how a product like this spreads.',
+    headline: 'The product knew surveys. It didn’t know teams.',
+    text: [
+      'You could share a survey with someone, and that was it. There was no place for a team, and no way to say who could do what.',
+      'It also closed a door for growth. Inviting people is how a product like this spreads.',
+    ],
   },
   statements: {
-    header: {
-      eyebrow: '02 · Decision one',
-      headline: 'I wrote sentences *before drawing screens.*',
-      description:
-        'A screen hides its assumptions. A sentence doesn’t. I wrote the model as plain statements anyone on the team could reject. A teammate then drew each one as a diagram.',
-    },
+    headline: 'I wrote sentences before I drew screens.',
+    text: [
+      'A screen hides its assumptions. A sentence doesn’t. I wrote the model as plain statements anyone on the team could reject.',
+      'A teammate then drew each one as a diagram.',
+    ],
     list: [
-      'Workspaces belong to an organisation.',
-      'Any user can create a workspace.',
-      'The creator can invite others to it.',
-      'Collaborators can be editors or viewers.',
-      'A collaborator can be inside the organisation or outside it.',
-      'A workspace is visible only to its collaborators.',
+      { text: 'Workspaces belong to an organisation.' },
+      { text: 'Any user can create a workspace.' },
+      { text: 'The creator can invite others to it.' },
+      { text: 'Collaborators can be editors or viewers.' },
+      { text: 'A collaborator can be inside the organisation or outside it.' },
+      { text: 'A workspace is visible only to its collaborators.' },
     ],
   },
   model: {
-    header: {
-      eyebrow: '03 · Decision two',
-      headline: 'The hierarchy was easy. *The people were not.*',
-      description:
-        'An organisation holds workspaces, and workspaces hold surveys. That part took little time. The work was in how each person relates to each layer, and in what happens when someone from outside joins just one workspace.',
-    },
+    headline: 'The hierarchy was easy. The people were not.',
+    text: [
+      'An organisation holds workspaces, and workspaces hold surveys. That part took little time.',
+      'The work was in how each person relates to each layer. And in what happens when someone from outside joins just one workspace.',
+    ],
   },
   roles: {
-    header: {
-      eyebrow: '04 · Decision three',
-      headline: 'Four roles. *One plain rule for each action.*',
-      description:
-        'First I defined the verbs. What “edit a theme” means. Why duplicating counts as creating. Then I wrote what every role can do with them. Pick a role to see its rules for themes and contacts.',
-    },
-  },
-  favourites: {
-    header: {
-      eyebrow: '05 · Decision four',
-      headline: 'Favourites *lost their own group.*',
-      description:
-        'An early version listed favourites in a group of their own, away from the group each workspace belonged to. I removed it. A favourite now stays where it belongs and moves to the top.',
-    },
-    before: { label: 'Before', alt: 'Before: the sidebar lists a favourite workspace in its own group, apart from Shared and Private.' },
-    after: { label: 'After', alt: 'After: the sidebar has only Shared and Private. The favourite stays in its group, first in the list.' },
+    headline: 'I gave each role one plain rule per action.',
+    text: [
+      'First I defined the verbs. What “edit a theme” means. Why duplicating counts as creating.',
+      'Then I wrote what each of the four roles can do with them. Pick a role to see its rules.',
+    ],
   },
   others: {
-    eyebrow: '06 · Working with others',
-    headline: 'The hard part *was not design.*',
-    description:
-      'The product already had its own access logic, and the new model had to replace it. That was a technical problem more than a design one. The structure was a shared call with the engineering leads. I drove those conversations, pushed back when a new feature request bent the model, and brought clear decisions so nobody had to guess what a role meant.',
+    headline: 'The hard part was not design.',
+    text: [
+      'The product already had its own access logic, and the new model had to replace it. The structure was a shared call with the engineering leads.',
+      'I drove those conversations. I pushed back when a new feature request bent the model, and brought clear decisions so nobody had to guess what a role meant.',
+    ],
   },
   outcome: {
-    header: {
-      eyebrow: '07 · What changed',
-      headline: 'From six sentences *to a live product.*',
-      description:
-        'I completed the design with the team in June 2025. It was in staging when I left in August, and today organisations and workspaces are live. I wasn’t there to measure the launch. What I left behind is one written model for product, design and engineering, and the design built on top of it.',
-    },
-    timeline: [
-      { label: '19 Feb', value: 'Statements about users and workspaces' },
-      { label: '19 Mar', value: '22 issues in one day split the model into flows and components' },
-      { label: 'Apr – Jun', value: 'Naming, sorting, icons and permissions refined with the team' },
-      { label: '26 Jun', value: 'Design completed. I wrote 59 of its issues' },
+    headline: 'Six sentences became a live product.',
+    text: [
+      'We completed the design in June 2025. It was in staging when I left in August. Today organisations and workspaces are live.',
+      'I wasn’t there to measure the launch. I left one written model for product, design and engineering, and the design built on top of it.',
     ],
   },
 };
@@ -163,7 +143,7 @@ export const surveyBuilder = {
       'How Centiment’s survey builder went from free add-on to a new subscription-based revenue line. A case study on designing depth for expert users.',
   },
   /**
-   * Reading format (test, 2026-12-30): the chapter headlines alone tell the story, in order. One sentence each, no accent.
+   * Reading format, as in every case: the chapter headlines alone tell the story, in order. One sentence each, no accent.
    * Paragraphs are short, one idea each.
    */
   intro: {
@@ -244,78 +224,55 @@ export const designSystem = {
       'A design system built from zero at Centiment, and the approval checks, file structure and workflow that let a team run it.',
   },
   intro: {
-    eyebrow: 'Case study · Centiment · Design system',
     headline: 'A design system\n*a team can run*',
-    subtitle: 'I built the library from zero. Then I wrote the rules that keep it standing without me.',
+    subtitle: 'I built the library from zero. Then I wrote the rules that keep it standing without me. The product is still built on it.',
     facts: [
-      { label: 'Result', value: 'Still the base the product is built on' },
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Duration', value: 'Nov 2023 – Aug 2025' },
       { label: 'Worked with', value: '2 designers I helped hire, and the engineering team' },
     ],
   },
   problem: {
-    eyebrow: '01 · The problem',
-    headline: 'They asked for *a UI refresh.*',
-    description:
-      'The product had been built by its developers, with contract design now and then. It had no visual line and nobody had written down how its parts related. A new coat of paint would have lasted until the next feature.',
+    headline: 'They asked for a UI refresh.',
+    text: [
+      'The product had been built by its developers, with contract design now and then. Nobody had written down how its parts related.',
+      'A new coat of paint would have lasted until the next feature.',
+    ],
   },
   library: {
-    header: {
-      eyebrow: '02 · Decision one',
-      headline: 'Two users. *Two related systems.*',
-      description:
-        'A researcher builds the survey. A respondent answers it, and that survey can wear someone else’s brand. I did not want one library trying to serve both. They share foundations, and the respondent side has its own token layer for themes.',
-    },
-    stats: [
-      { label: 'Components', value: '~180' },
-      { label: 'Variants', value: '1,500+' },
-      { label: 'Tokens in three tiers', value: '~500' },
-      { label: 'Designers I led', value: '2' },
+    headline: 'I built two related systems, not one.',
+    text: [
+      'A researcher builds the survey. A respondent answers it, and that survey can wear someone else’s brand. One library could not serve both.',
+      'They share foundations, and the respondent side has its own tokens for themes. In total, about 180 components, 1,500+ variants and 500 tokens.',
     ],
   },
   approval: {
-    header: {
-      eyebrow: '03 · Decision two',
-      headline: 'Six checks decide. *Not opinions.*',
-      description:
-        'Development and product each sign off on three things. My first draft had eight open questions, and open questions get open answers. The final version has six short checks. Tick them to approve a component.',
-    },
-    wording: {
-      eyebrow: 'One line I fought for',
-      before: 'Design system conventions',
-      after: 'Expected use cases and states',
-      text: 'This is what the completeness check asks about. The first wording checks the design against a document. The second makes a developer check it against everything they expect the component to do.',
-    },
+    headline: 'Six checks decide, not opinions.',
+    text: [
+      'My first draft had eight open questions, and open questions get open answers. The final version has six short checks. Tick them to approve a component.',
+      'I fought for one line. “Design system conventions” became “expected use cases and states”. The first checks a design against a document. The second checks it against real use.',
+    ],
   },
   files: {
-    header: {
-      eyebrow: '04 · Decision three',
-      headline: 'You know what a file is *before you open it.*',
-      description:
-        'The name says where it belongs. The cover colour says what it is for. Inside, every file follows the same page order, from research to finished flows.',
-    },
+    headline: 'You know what a file is before you open it.',
+    text: [
+      'The name says where it belongs. The cover colour says what it is for.',
+      'Inside, every file follows the same page order, from research to finished flows.',
+    ],
     alt: 'Figma file structure: foundations, component libraries, a handoff kit and the feature files that use them.',
   },
   process: {
-    header: {
-      eyebrow: '05 · Working with others',
-      headline: 'Agree on the direction *before polishing it.*',
-      description:
-        'Rough designs go to the whole team first. Components and final screens come after the direction is approved. Nobody polishes a design the team hasn’t agreed to. I put it in writing in August 2025, before handing over to the next design lead.',
-    },
+    headline: 'We agreed on the direction before polishing it.',
+    text: [
+      'Rough designs go to the whole team first. Components and final screens come after the direction is approved.',
+      'I put it in writing in August 2025, before handing over to the next design lead.',
+    ],
   },
   outcome: {
-    header: {
-      eyebrow: '06 · What changed',
-      headline: 'Other people *picked it up.*',
-      description:
-        'That is the test for a system. I started alone and left a team working with it, a new design lead and a product still growing on the same base.',
-    },
-    cards: [
-      { title: 'Engineering adopted Storybook.', text: 'Higher design standards made the team want a place to check the UI against them.', art: 'ready' as const, alt: 'A row of checked criteria.' },
-      { title: 'Design, product and dev in Linear.', text: 'I drove the move from Jira. No status changes without a comment saying why.', art: 'tooling' as const, alt: 'From Jira to Linear.' },
-      { title: 'Every component has owners.', text: 'Product, design and dev, named in its Figma header.', art: 'ownership' as const, alt: 'Product, design and dev owners linked to a component.' },
+    headline: 'Other people picked it up.',
+    text: [
+      'That is the test for a system. I started alone. I left a team working with it and a new design lead.',
+      'Engineering adopted Storybook to check the UI against the designs. Design, product and dev moved from Jira to Linear. Every component has named owners.',
     ],
   },
 };

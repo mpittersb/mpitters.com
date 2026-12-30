@@ -6,7 +6,7 @@
  * Sources: Matías's docs "Case study Social Radar" (2026-12-11, flow checked against the product's repo) and "mpitters.com — contenido",
  * his "Grid focus" artboards and his CV figures (Dec 2026).
  * PENDIENTE (Matías): time saved per week, a real screenshot of the inbox to compare the drawing with.
- * Headlines use *asterisks* around the italic accent fragment; \n = line break.
+ * Reading format: the headlines alone tell the story, in order. Only the H1 uses *asterisks* for the italic accent.
  */
 export const socialRadarAi = {
   meta: {
@@ -15,98 +15,65 @@ export const socialRadarAi = {
       'How Matías Pitters designed the AI pipeline behind Social Radar: what it decides alone, when it asks a person and how it learns from the answer.',
   },
   intro: {
-    eyebrow: 'Case study · Social Radar · AI pipeline',
     headline: 'The AI decides.\n*Or it asks me*',
-    subtitle: 'Social Radar lists Latin dance events across Spain. An AI finds them on Instagram. I designed what it can do alone and when it needs a person.',
+    subtitle: 'Social Radar lists Latin dance events across Spain. An AI finds them on Instagram, and 70% go in with no human touch. I designed what it can do alone and when it needs a person.',
     facts: [
-      { label: 'Result', value: '70% of events go in with no human touch' },
       { label: 'Role', value: 'Founder and product designer. End to end' },
       { label: 'Timeline', value: 'Nov 2025 – today' },
       { label: 'Built with', value: 'Claude Code, Claude Haiku, Apify and Convex' },
     ],
   },
+  posts: { alt: 'A wall of Instagram posts. A few stand out.' },
   problem: {
-    header: {
-      eyebrow: '01 · The problem',
-      headline: 'Latin dance events scattered across hundreds of *Instagram accounts.*',
-      description:
-        'I dance, and I lived these three problems. One agenda solves them, but only if someone reads hundreds of accounts every day. And only if what it says is right.',
-    },
-    list: [
-      'Spending too much time looking for the right event.',
-      'Finding the perfect event, only to realise it was yesterday.',
-      'Missing details, or accounts sharing unreliable information.',
+    headline: 'Someone had to read hundreds of accounts every day.',
+    text: [
+      'Latin dance events are scattered across Instagram. I dance, and I kept finding the perfect event the day after.',
+      'One agenda solves it. But only if someone reads all those accounts, and only if what it says is right.',
     ],
   },
   questions: {
-    header: {
-      eyebrow: '02 · Decision one',
-      headline: 'One big question *became three small ones.*',
-      description:
-        'I didn’t ask the AI to “find events”. I split the job into small steps, each with one clear answer. The cheap question goes first, so three out of four posts stop there and never pay for a full reading.',
-    },
+    headline: 'I split one big question into three small ones.',
+    text: [
+      'I didn’t ask the AI to “find events”. Each step has one clear answer.',
+      'The cheap question goes first. Three out of four posts stop there and never pay for a full reading.',
+    ],
     list: [
-      { label: 'Question 1', value: 'Is it a poster?', after: 'It looks at the image and the caption.' },
-      { label: 'Question 2', value: 'What is it?', after: 'A social, a class or a memory of last night.' },
-      { label: 'Question 3', value: 'Is everything clear?', after: 'Date, time, venue and which event it belongs to.' },
+      { title: 'Is it a poster?', text: 'It looks at the image and the caption.' },
+      { title: 'What is it?', text: 'A social, a class or a memory of last night.' },
+      { title: 'Is everything clear?', text: 'Date, time, venue and which event it belongs to.' },
     ],
   },
   ask: {
-    header: {
-      eyebrow: '03 · Decision two',
-      headline: 'When in doubt, *it asks.*',
-      description:
-        'A wrong event sends people to a closed door. So the pipeline has three exits, not two. It publishes, it discards or it asks me. Try it yourself. The posts are samples, the steps are real.',
-    },
+    headline: 'When in doubt, it asks me.',
+    text: [
+      'A wrong event sends people to a closed door. So the pipeline has three exits, not two. It publishes, it discards or it asks.',
+      'Try it yourself. The posts are samples, the steps are real.',
+    ],
   },
   inbox: {
-    header: {
-      eyebrow: '04 · Decision three',
-      headline: 'Every correction *is a lesson.*',
-      description:
-        'What the AI isn’t sure about lands in an inbox. I see the poster next to what it understood, and I approve, correct or discard it in a few taps. The correction is saved with that recurring event. The next time it reads one of its posters, it takes it into account.',
-    },
+    headline: 'Every correction teaches it something.',
+    text: [
+      'What the AI isn’t sure about lands in an inbox. I see the poster next to what it understood, and I approve, correct or discard it in a few taps.',
+      'The correction is saved with that recurring event. The next time it reads one of its posters, it takes it into account.',
+    ],
     alt: 'Review inbox, simplified: a poster next to the data the AI read. The venue is missing and highlighted, with buttons to approve or discard.',
     label: 'Review inbox',
   },
   trust: {
-    header: {
-      eyebrow: '05 · Decision four',
-      headline: 'Trust *has an off switch.*',
-      description: 'I can’t check every event, so the system has to show me when to worry. These are the four signals I rely on.',
-    },
+    headline: 'It tells me when to worry.',
+    text: ['I can’t check every event, so the system has to show me when something is off. I rely on four signals.'],
     list: [
-      { label: 'It explains itself', value: 'Each decision quotes the words behind it' },
-      { label: 'It stops itself', value: 'If accuracy drops, auto-publishing turns off and tells me' },
-      { label: 'It notices silence', value: 'Two expected dates without a poster, and it flags the event' },
-      { label: 'It shows its bill', value: 'Every AI and scan call is logged with its cost' },
-    ],
-  },
-  organisers: {
-    header: {
-      eyebrow: '06 · Working with others',
-      headline: 'Behind every poster *there is a person.*',
-      description:
-        'I design and build this alone, with coding agents. But organisers write what the AI reads. I met 10 to 12 of them in Madrid and Barcelona to learn what makes their work hard. I went from a logo in their DMs to a person they trust.',
-    },
-    list: [
-      { label: 'Promotion comes last', after: 'It takes time, and it arrives after all the work of organising the night.' },
-      { label: 'Promoters don’t deliver', after: 'They ask for a lot and share little. Organisers have to chase them.' },
-      { label: 'Fierce competition', after: 'In big cities they always have to find new ways to bring people in.' },
+      { title: 'It explains itself', text: 'Each decision quotes the words behind it.' },
+      { title: 'It stops itself', text: 'If accuracy drops, auto-publishing turns off and tells me.' },
+      { title: 'It notices silence', text: 'Two expected dates without a poster, and it flags the event.' },
+      { title: 'It shows its bill', text: 'Every AI and scan call is logged with its cost.' },
     ],
   },
   outcome: {
-    header: {
-      eyebrow: '07 · What changed',
-      headline: 'The agenda *fills itself.*',
-      description:
-        'At the start, 57% of events went in without me. Then 65%. Now 70%, and it keeps growing. Dancers get one place to look, in more than 20 cities. Figures from December 2026.',
-    },
-    metrics: [
-      { label: 'No human touch, at the start', value: '57%' },
-      { label: 'No human touch, today', value: '70%' },
-      { label: 'Unique visitors a month', value: '3,500+' },
-      { label: 'Visits from mobile', value: '90%' },
+    headline: 'Now the agenda fills itself.',
+    text: [
+      'At the start, 57% of events went in without me. Then 65%. Now 70%, and it keeps growing.',
+      'Dancers get one place to look, in more than 20 cities. 3,500+ people visit it every month. Figures from December 2026.',
     ],
   },
 };
