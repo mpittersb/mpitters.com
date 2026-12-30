@@ -26,22 +26,25 @@ export const socialRadar = {
     headline: 'I lived the problem. I still had to ask.',
     text: [
       'I dance. Finding where to dance was an endless search on Instagram, account by account. Only to find out the great event was yesterday.',
-      'That is how Social Radar started. Before launching its second version, I wanted to hear from other dancers.',
+      'So I started a list of accounts in a note. The note became an Instagram account, and then a web app where dancers could search for themselves.',
+      'I was my own first user, but one dancer is not a sample. Before launching the second version, I wanted to hear from others.',
     ],
     alt: 'A wall of Instagram posts. A few stand out.',
   },
   survey: {
     headline: 'Two things decide where people go to dance.',
     text: [
-      'I ran a survey with Tally and shared it where dancers already are, on Instagram. About 100 answered. What really matters when choosing where to go?',
-      'Music style. And distance from home.',
+      'What really matters when choosing where to go? I asked it in a survey made with Tally. I shared it on Instagram, because that is where dancers already look. About 100 answered.',
+      'Two answers stood out. Music style. And distance from home.',
+      'Neither was easy to see in the product. You had to open each event to find out.',
     ],
   },
   design: {
     headline: 'So I put both answers in the list.',
     text: [
       'Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, how far away it is.',
-      'You no longer open an event just to rule it out. I also made the filters much simpler.',
+      'You no longer open an event just to rule it out.',
+      'I also made the filters much simpler, and gave each event an avatar, like on Instagram, that links it to its account. Nine out of ten visits come from a phone, so it all had to work on a small screen first.',
     ],
     alt: 'Two events of the listing, enlarged. The shapes show the music style and the number shows the distance.',
   },
@@ -49,28 +52,35 @@ export const socialRadar = {
     headline: 'People stayed twice as long.',
     text: [
       'Session time doubled. Bounce rate fell by more than half. Page views per visitor went up.',
-      'This compares before and after the new listing.',
+      'I compared before and after the new listing. It was not an A/B test, and several things changed at once. I can say the redesign worked. I can’t say how much each part did.',
     ],
   },
   arrow: {
     headline: 'Then I looked at what people actually did.',
     text: [
-      'PostHog showed that few people opened an event from the list. My guess was that the rows didn’t look clickable.',
-      'I added an arrow to each one. Events opened per person went from 1.37 to 1.66. That is 21% more.',
+      'A survey tells you what people say. PostHog showed me what they do. Few people opened an event from the list.',
+      'My guess was that the rows didn’t look clickable. I tried the smallest change I could think of, an arrow on each one.',
+      'Events opened per person went from 1.37 to 1.66. That is 21% more.',
     ],
     alt: 'The same event twice, simplified. The second one has an arrow.',
   },
   organisers: {
     headline: 'I also went to meet the organisers.',
     text: [
-      'I talked to 10 to 12 of them in Madrid and Barcelona. Promotion takes time, and it comes after all the work of setting up the night. Promoters ask for a lot and share little.',
-      'Now I am a person they trust, not a logo in their DMs.',
+      'Dancers are half of the story. I talked to 10 to 12 organisers in Madrid and Barcelona, in person, to learn what makes their work hard.',
+      'Now I am a person they trust, not a logo in their DMs. And I keep talking to them.',
+    ],
+    list: [
+      { title: 'Promotion comes last', text: 'It takes time, and it arrives after all the work of setting up the night.' },
+      { title: 'Promoters don’t deliver', text: 'They ask for a lot and share little. Organisers have to chase them.' },
+      { title: 'Fierce competition', text: 'In big cities they always need new ways to bring people in.' },
+      { title: 'Tight margins', text: 'Dancers don’t spend at the bar, so the ticket has to pay for the night. And everyone wants it cheap.' },
     ],
   },
   today: {
     headline: 'Today it gets 3,500+ visitors a month.',
     text: [
-      '90% of the visits come from a phone.',
+      'It covers more than 20 cities. In October 2026 I rebuilt it in code, with coding agents, and my own admin replaced the no-code tools behind it.',
       'An AI pipeline I designed reads the posters on Instagram. It adds 70% of the events with no human touch. When it isn’t sure, it asks me.',
     ],
   },

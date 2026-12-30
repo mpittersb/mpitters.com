@@ -21,11 +21,14 @@ import { socialRadarAi as cs } from '../../data/social-radar-ai-case';
 
   <StoryChapter {...cs.problem} />
   <StoryChapter headline={cs.questions.headline} text={cs.questions.text}><StoryList items={cs.questions.list} ordered /></StoryChapter>
+  <StoryChapter {...cs.timing} />
+  <StoryChapter headline={cs.day.headline} text={cs.day.text}><StoryList items={cs.day.list} ordered /></StoryChapter>
   <StoryChapter {...cs.ask}><div class="rounded-box bg-bg-surface p-gap"><PipelineRun /></div></StoryChapter>
   <StoryChapter headline={cs.inbox.headline} text={cs.inbox.text}>
     <ArtPanel alt={cs.inbox.alt} label={cs.inbox.label} surface="gray" height="h-536 tablet:h-402" artClass="pb-32 tablet:pb-0" scale={{ mobile: 1, tablet: 1, tabletL: 1.2 }}><ReviewInbox /></ArtPanel>
   </StoryChapter>
   <StoryChapter headline={cs.trust.headline} text={cs.trust.text}><StoryList items={cs.trust.list} /></StoryChapter>
+  <StoryChapter {...cs.build} />
   <StoryChapter {...cs.outcome} />
 
   <StoryNext current="social-radar-ai" group="work" />

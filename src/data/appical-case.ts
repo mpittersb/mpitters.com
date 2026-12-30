@@ -24,36 +24,49 @@ export const appical = {
   problem: {
     headline: 'On paper, it was just a migration.',
     text: [
-      'Appical’s site lived on HubSpot. It was complex to manage and didn’t speak the brand. It had 18 CMS collections, 200+ posts and 3 languages.',
-      'Moving it to Webflow was the easy sentence. The real question was who would run it the day we left.',
+      'Appical’s site lived on HubSpot. It was complex to manage, left little room to customise and didn’t speak the brand. They wanted a site that felt like theirs, with room to grow.',
+      'Moving it to Webflow was the easy sentence. Behind it there were 18 CMS collections, 200+ blog posts, forms and three languages.',
+    ],
+  },
+  user: {
+    headline: 'The real user was the marketing team.',
+    text: [
+      'A visitor spends a few minutes on a page. The marketing team lives with the site every week.',
+      'So the question that led the project wasn’t how it would look on launch day. It was who would run it the day we left.',
     ],
   },
   library: {
     headline: 'We delivered a system, not pages.',
     text: [
       'If we handed over pages, every new one would need us. So we handed over the pieces.',
-      'A component library built on The System, the Webflow framework I created. Build a page yourself. The blocks are a simplified version.',
+      'A custom component library built on The System, the Webflow framework I created. Modular, so the team can combine it. Coherent, so whatever they build still looks like Appical. White space does most of the work for readability.',
+      'Build a page yourself. The blocks are a simplified version.',
     ],
   },
   forms: {
     headline: 'We took the developer out of the forms.',
     text: [
+      'The site left HubSpot, but the forms stayed there. We just took the developer out of the middle.',
       'Appical’s team creates the form in HubSpot, pastes its ID in Webflow, and it’s done.',
-      'Lead magnet and success pages run from the CMS too.',
+      'The pages around a form work the same way. Lead magnets and success pages run from the CMS.',
     ],
   },
   tools: {
     headline: 'I asked before making the two big calls.',
     text: [
-      'Three languages and 200+ posts could turn into work that never ends. I talked to the partners behind each tool before choosing.',
-      'Weglot handles English, Dutch and German, with a language switcher we built. Whalesync moved the posts through Airtable. An import, not a copy and paste.',
+      'Three languages and 200+ posts could turn into work that never ends.',
+      'I talked to the partners behind each tool before choosing.',
+    ],
+    list: [
+      { title: 'Three languages', text: 'Weglot, with a language switcher we built. English, Dutch and German.' },
+      { title: '200+ posts', text: 'Whalesync, through Airtable. An import, not a copy and paste.' },
     ],
   },
   team: {
     headline: 'I put the team together and led it.',
     text: [
-      'A project manager, two designers, a Webflow developer, a coder and me.',
-      'On the other side, four people from Appical: project owner, designer, content marketing and marketing ops. They were the ones who would run the site.',
+      'A project like this needs more than one pair of hands. A project manager, two designers, a Webflow developer, a coder and me, as team lead and Webflow lead.',
+      'On the other side, four people from Appical. Project owner, designer, content marketing and marketing ops. They were the ones who would run the site.',
     ],
   },
   outcome: {

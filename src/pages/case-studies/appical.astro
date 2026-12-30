@@ -6,6 +6,7 @@ import StoryChapter from '../../components/case-study/StoryChapter.astro';
 import StoryNext from '../../components/case-study/StoryNext.astro';
 import Section from '../../components/layout/Section.astro';
 import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import StoryList from '../../components/case-study/StoryList.astro';
 import PageBuilder from '../../components/case-study/PageBuilder.astro';
 import PageStack from '../../components/art/PageStack.astro';
 import { appical as cs } from '../../data/appical-case';
@@ -18,9 +19,10 @@ import { appical as cs } from '../../data/appical-case';
   </Section>
 
   <StoryChapter {...cs.problem} />
+  <StoryChapter {...cs.user} />
   <StoryChapter {...cs.library}><div class="rounded-box bg-bg-surface p-gap"><PageBuilder /></div></StoryChapter>
   <StoryChapter {...cs.forms} />
-  <StoryChapter {...cs.tools} />
+  <StoryChapter headline={cs.tools.headline} text={cs.tools.text}><StoryList items={cs.tools.list} /></StoryChapter>
   <StoryChapter {...cs.team} />
   <StoryChapter {...cs.outcome} />
 
