@@ -1,0 +1,45 @@
+---
+/** Case study · Appical · A system the client runs. Copy: src/data/appical-case.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import CaseIntro from '../../components/case-study/CaseIntro.astro';
+import Chapter from '../../components/case-study/Chapter.astro';
+import PageBuilder from '../../components/case-study/PageBuilder.astro';
+import MoreCases from '../../components/case-study/MoreCases.astro';
+import FactCard from '../../components/ui/FactCard.astro';
+import MetricCard from '../../components/ui/MetricCard.astro';
+import { appical as cs } from '../../data/appical-case';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <CaseIntro {...cs.intro} />
+
+  <Chapter {...cs.problem.header}>
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-3">
+      {cs.problem.metrics.map((m) => <MetricCard {...m} />)}
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.library.header}><PageBuilder /></Chapter>
+
+  <Chapter {...cs.forms.header}>
+    <ol class="grid grid-cols-1 gap-gap tablet-l:grid-cols-3">
+      {cs.forms.steps.map((s) => <li class="flex"><FactCard {...s} /></li>)}
+    </ol>
+  </Chapter>
+
+  <Chapter {...cs.tools.header}>
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-2">
+      {cs.tools.list.map((t) => <FactCard {...t} />)}
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.team.header}>
+    <div class="grid grid-cols-1 gap-gap tablet:grid-cols-2">
+      {cs.team.groups.map((g) => <FactCard {...g} />)}
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.outcome} />
+
+  <MoreCases current="appical" group="work" />
+</PageLayout>

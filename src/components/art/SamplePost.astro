@@ -1,0 +1,26 @@
+---
+/** Artwork · Sample Instagram post for "Run the pipeline" (Social Radar case). 180 × 225. Invented events. `lines` empty = a photo without text. */
+interface Props {
+  title?: string;
+  lines: string[];
+}
+
+const { title, lines } = Astro.props;
+---
+
+<div aria-hidden="true" class:list={['flex h-225 w-180 flex-col justify-between overflow-hidden rounded-[--spacing(12)] p-16', title ? 'bg-bg-inverse text-text-on-accent' : 'bg-(--art-bg-muted) text-icon-default']}>
+  {
+    title ? (
+      <>
+        <p class="font-serif text-[length:--spacing(28)] leading-[--spacing(29)] font-[300] italic">{title}</p>
+        <div class="flex flex-col gap-6">{lines.map((l) => <p class="font-mono text-[length:--spacing(10)] leading-[--spacing(12)] uppercase">{l}</p>)}</div>
+      </>
+    ) : (
+      <svg class="m-auto w-120" viewBox="0 0 120 90" fill="currentColor">
+        <circle cx="30" cy="34" r="11" /><path d="M10 90V66a20 20 0 0 1 40 0v24z" />
+        <circle cx="62" cy="24" r="11" /><path d="M42 90V56a20 20 0 0 1 40 0v34z" opacity=".7" />
+        <circle cx="93" cy="36" r="11" /><path d="M73 90V68a20 20 0 0 1 40 0v22z" />
+      </svg>
+    )
+  }
+</div>

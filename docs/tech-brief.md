@@ -177,7 +177,7 @@ La página funciona sin JavaScript: sin JS, el selector queda en azul, el time z
 
 - **Case study de Centiment:** una página `.astro` que compone los componentes de sección, porque el diseño es muy específico. Sus **textos y datos** están en `src/data/centiment.ts` (tipado), separados de los componentes, así que cambiar textos no obliga a tocar la maquetación.
 - **Teasers:** colección `work` (`src/content/work/*.json`, esquema en `src/content.config.ts`). Añadir Social Radar y Appical a la home es rellenar datos.
-- **Teasers de la home:** salen de la misma collection, con un campo `status: 'published' | 'upcoming' | 'hidden'`. Social Radar y Appical están en `hidden` desde 2026-12-28 (no salen en la home).
+- **Teasers de la home:** salen de la misma collection, con un campo `status: 'published' | 'upcoming' | 'hidden'`. Social Radar y Appical estuvieron en `hidden` del 2026-12-28 al 2026-12-30; ahora están en `published` con su case study.
 
 ---
 

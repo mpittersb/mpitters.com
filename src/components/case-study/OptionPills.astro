@@ -1,13 +1,16 @@
 ---
-/** Radio group drawn as pills (same anatomy as Tag). Used by the interactive pieces of the case studies. */
+/** Radio group (or checkboxes, `type`) drawn as pills (same anatomy as Tag). Used by the interactive pieces of the case studies. */
 interface Props {
   legend: string;
   name: string;
   options: string[];
-  checked?: number;
+  type?: 'radio' | 'checkbox';
+  /** Index of the checked option; a list with checkboxes. */
+  checked?: number | number[];
 }
 
-const { legend, name, options, checked = 0 } = Astro.props;
+const { legend, name, options, type = 'radio', checked = 0 } = Astro.props;
+const on = [checked].flat();
 ---
 
 <fieldset class="flex min-w-0 flex-col gap-8">
@@ -16,7 +19,7 @@ const { legend, name, options, checked = 0 } = Astro.props;
     {
       options.map((o, i) => (
         <label class="cursor-pointer">
-          <input type="radio" name={name} value={i} checked={i === checked} class="peer sr-only" />
+          <input type={type} name={name} value={i} checked={on.includes(i)} class="peer sr-only" />
           <span class="type-eyebrow block rounded-card bg-bg-surface px-16 py-12 whitespace-nowrap text-text-primary transition-opacity hover:opacity-85 peer-checked:bg-bg-inverse peer-checked:text-text-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-border-accent">{o}</span>
         </label>
       ))

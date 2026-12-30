@@ -48,11 +48,7 @@ const { wording } = cs.approval;
     <ArtPanel slot="panels" alt={cs.files.alt} surface="gray" height="h-295 tablet:h-536" align={{ mobile: 'start', desktop: 'center' }}><FileStructure scale={{ mobile: 0.5625, tablet: 1 }} centredDesktop /></ArtPanel>
   </Chapter>
 
-  <Chapter {...cs.process.header}>
-    <ol class="grid grid-cols-1 gap-gap tablet:grid-cols-2 tablet-l:grid-cols-4">
-      {cs.process.steps.map((s) => <li class="flex"><FactCard {...s} /></li>)}
-    </ol>
-  </Chapter>
+  <Chapter {...cs.process.header} />
 
   <Chapter {...cs.outcome.header}>
     <div slot="panels" class="flex flex-col gap-gap tablet:flex-row tablet:flex-wrap">

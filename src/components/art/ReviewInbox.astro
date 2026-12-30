@@ -1,0 +1,33 @@
+---
+/**
+ * Artwork · One piece in Social Radar's review inbox, simplified: the poster next to what the AI read. 440 × 253; stacked on Mobile (212 wide).
+ * No Figma node and not a copy of the live admin. Sample data.
+ */
+import SamplePost from './SamplePost.astro';
+
+const fields = [
+  { label: 'Event', value: 'Salsa Night' },
+  { label: 'Date', value: 'Friday, 23:00' },
+  { label: 'Venue', value: 'Not found', missing: true },
+];
+---
+
+<div aria-hidden="true" class="flex w-208 flex-col gap-16 rounded-[--spacing(16)] bg-bg-surface-raised p-14 tablet:w-440 tablet:flex-row">
+  <SamplePost title="Salsa Night" lines={['Fri 23:00', 'Venue soon']} />
+  <div class="flex flex-1 flex-col justify-between gap-16">
+    <div class="flex flex-col gap-8">
+      {
+        fields.map((f) => (
+          <div class:list={['flex flex-col gap-4 rounded-[--spacing(8)] border px-12 py-8', f.missing ? 'border-border-accent bg-bg-accent-subtle' : 'border-border-divider']}>
+            <p class:list={['art-type-mono-caps', f.missing ? 'text-text-accent' : 'text-text-tertiary']}>{f.label}</p>
+            <p class:list={['font-sans text-[length:--spacing(13)] leading-[--spacing(16)]', f.missing ? 'text-text-accent' : 'text-text-primary']}>{f.value}</p>
+          </div>
+        ))
+      }
+    </div>
+    <div class="flex gap-8 font-sans text-[length:--spacing(12)] leading-[--spacing(14)] font-[500]">
+      <p class="flex-1 rounded-pill bg-bg-inverse py-8 text-center text-text-on-accent">Approve</p>
+      <p class="flex-1 rounded-pill bg-bg-surface py-8 text-center text-text-primary">Discard</p>
+    </div>
+  </div>
+</div>

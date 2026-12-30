@@ -1,6 +1,6 @@
-/** Interactive pieces of the Centiment deep dives: role rules, logic rule and component approval. */
+/** Interactive pieces of the case studies: option panels (roles, sample posts), logic rule, component approval and page builder. */
 
-// Role rules: show the list of the chosen role.
+// Option panels: show the panel of the chosen option (role rules, sample posts).
 for (const root of document.querySelectorAll<HTMLElement>('[data-options]')) {
   const panels = root.querySelectorAll<HTMLElement>('[data-option-panel]');
   const show = () => {
@@ -35,6 +35,19 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-approval]')) {
     const ready = done === boxes.length;
     status.toggleAttribute('data-ready', ready);
     status.textContent = ready ? 'Ready to build. Both teams signed off.' : `Not ready. ${done} of ${boxes.length} checks.`;
+  };
+  root.addEventListener('change', update);
+  update();
+}
+
+// Page builder: show the chosen blocks.
+for (const root of document.querySelectorAll<HTMLElement>('[data-page-builder]')) {
+  const boxes = [...root.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
+  const status = root.querySelector<HTMLElement>('[data-page-status]')!;
+  const update = () => {
+    root.querySelectorAll<HTMLElement>('[data-page-block]').forEach((b) => (b.hidden = !boxes[Number(b.dataset.pageBlock)].checked));
+    const n = boxes.filter((b) => b.checked).length;
+    status.textContent = `${n} ${n === 1 ? 'block' : 'blocks'}. 0 developers.`;
   };
   root.addEventListener('change', update);
   update();

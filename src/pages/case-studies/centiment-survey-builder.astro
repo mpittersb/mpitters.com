@@ -9,7 +9,6 @@ import ThreeUpCard from '../../components/case-study/ThreeUpCard.astro';
 import LogicRule from '../../components/case-study/LogicRule.astro';
 import QuestionTypes from '../../components/case-study/QuestionTypes.astro';
 import MoreCases from '../../components/case-study/MoreCases.astro';
-import FactCard from '../../components/ui/FactCard.astro';
 import SettingLevels from '../../components/art/SettingLevels.astro';
 import WindowBuilder from '../../components/art/WindowBuilder.astro';
 import { surveyBuilder as cs } from '../../data/centiment-cases';
@@ -36,12 +35,6 @@ import { surveyBuilder as cs } from '../../data/centiment-cases';
   <Chapter {...cs.types.header}><QuestionTypes /></Chapter>
 
   <Chapter {...cs.logic.header}><LogicRule /></Chapter>
-
-  <Chapter {...cs.audience.header}>
-    <ol class="grid grid-cols-1 gap-gap tablet:grid-cols-2 tablet-l:grid-cols-4">
-      {cs.audience.phases.map((p) => <li class="flex"><FactCard {...p} /></li>)}
-    </ol>
-  </Chapter>
 
   <Chapter {...cs.others} />
   <Chapter {...cs.outcome} />

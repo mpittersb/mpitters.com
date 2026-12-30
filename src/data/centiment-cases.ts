@@ -1,6 +1,7 @@
 /**
  * The three Centiment deep dives (/case-studies/centiment-*). Each one takes a single achievement and tells it as a story in chapters.
  * Sources: Matías's Linear documents (Jan–Aug 2025), the summary Centiment prepared from its Linear, and his own notes.
+ * One subject per case, chosen by what the job offers ask for (Matías, 2026-12-30): permissions · depth for expert users · running a design system.
  * Every case answers three questions (Matías, 2026-12-30): what I decided, how I worked with others, what changed after.
  * PENDIENTE (Matías): results after launch. Collaboration is live (Matías, 2026-12-30), without usage data; the builder became a new subscription line (Matías, 2026-12-30), without figures yet.
  * Headlines use *asterisks* around the italic accent fragment (brief §11.1.2); \n = line break.
@@ -33,7 +34,7 @@ export const caseLinks: CaseLink[] = [
   },
   {
     key: 'design-system',
-    title: 'Design system and process',
+    title: 'Design system',
     text: 'A design system from zero, and the rules that let a team run it.',
     href: '/case-studies/centiment-design-system',
   },
@@ -207,28 +208,14 @@ export const surveyBuilder = {
         'Logic is where survey tools get hard. I described all of it with one structure. An evaluation asks if a condition is met. A result says what happens then. Change the parts below. The sentence keeps its shape.',
     },
   },
-  audience: {
-    header: {
-      eyebrow: '05 · Decision four',
-      headline: 'Buying an audience *in the same place.*',
-      description:
-        'The survey can live in our builder, on another platform, or not exist yet. The flow had to work for all three, and inside the limits of the payment and contract tools we depended on. We settled on four phases.',
-    },
-    phases: [
-      { label: 'Request', value: 'Define the audience', after: 'Responses, targeting, and where the survey lives.' },
-      { label: 'Sign', value: 'Sign the proposal', after: 'Handled with PandaDoc.' },
-      { label: 'Submit', value: 'Hand over the survey', after: 'Connect it from the builder, or share a link.' },
-      { label: 'Collect', value: 'Follow the study', after: 'Who has answered, and when the data is ready.' },
-    ],
-  },
   others: {
-    eyebrow: '06 · Working with others',
+    eyebrow: '05 · Working with others',
     headline: 'The people closest to clients *set the priorities.*',
     description:
       'I did not run user research myself. Project managers talked to clients every day, and twice a week they and the CEO brought me what they heard. I turned that into design priorities. When backend and design ran at different speeds, I sat between the two and helped the CEO decide what went first.',
   },
   outcome: {
-    eyebrow: '07 · What changed',
+    eyebrow: '06 · What changed',
     headline: 'What was free *is now the product.*',
     description:
       'The redesign, and the dev team that built it, turned a free add-on into a new subscription-based revenue line. Having builder and audience in one place pulls in clients from competitors. For researchers, building the survey and buying the audience no longer means two platforms.',
@@ -249,7 +236,7 @@ export const logicActions = [
 
 export const designSystem = {
   meta: {
-    title: 'Centiment: design system and process · Matías Pitters',
+    title: 'Centiment: a design system a team can run · Matías Pitters',
     description:
       'A design system built from zero at Centiment, and the approval checks, file structure and workflow that let a team run it.',
   },
@@ -314,16 +301,6 @@ export const designSystem = {
       description:
         'Rough designs go to the whole team first. Components and final screens come after the direction is approved. Nobody polishes a design the team hasn’t agreed to. I put it in writing in August 2025, before handing over to the next design lead.',
     },
-    steps: [
-      { label: 'Step 1', value: 'Ask', after: 'Priority and people are already confirmed.' },
-      { label: 'Step 2', value: 'Alignment', after: 'Everyone reads the ask the same way.' },
-      { label: 'Step 3', value: 'Research', after: 'References set a base for the direction.' },
-      { label: 'Step 4', value: 'Exploratory design', after: 'Rough designs, until the UX holds.' },
-      { label: 'Milestone', value: 'Team approval', after: 'The direction is locked.' },
-      { label: 'Step 6', value: 'Design system', after: 'New components are created or changed.' },
-      { label: 'Step 7', value: 'Final design', after: 'Every flow a developer needs.' },
-      { label: 'Milestone', value: 'Final blessing', after: 'Approved for development.' },
-    ],
   },
   outcome: {
     header: {

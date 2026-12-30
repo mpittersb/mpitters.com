@@ -1,0 +1,59 @@
+---
+/** Case study · Social Radar · AI pipeline. Copy: src/data/social-radar-case.ts. */
+import PageLayout from '../../layouts/PageLayout.astro';
+import CaseIntro from '../../components/case-study/CaseIntro.astro';
+import Chapter from '../../components/case-study/Chapter.astro';
+import ArtPanel from '../../components/case-study/ArtPanel.astro';
+import PipelineRun from '../../components/case-study/PipelineRun.astro';
+import MoreCases from '../../components/case-study/MoreCases.astro';
+import FactCard from '../../components/ui/FactCard.astro';
+import MetricCard from '../../components/ui/MetricCard.astro';
+import MetricGrid from '../../components/ui/MetricGrid.astro';
+import PostsGrid from '../../components/art/PostsGrid.astro';
+import ReviewInbox from '../../components/art/ReviewInbox.astro';
+import { socialRadar as cs } from '../../data/social-radar-case';
+---
+
+<PageLayout {...cs.meta} ogType="article">
+  <CaseIntro {...cs.intro} />
+
+  <Chapter {...cs.problem.header}>
+    <!-- Full bleed inside the box: the posts are cut by its sides (Matías's artboard) -->
+    <div class="-mx-gap flex justify-center overflow-hidden py-28" role="img" aria-label="A wall of Instagram posts. A few stand out.">
+      <PostsGrid />
+    </div>
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-3">
+      {cs.problem.list.map((text, i) => <MetricCard label={`Problem ${i + 1}`}><p class="type-body-xl text-text-primary">{text}</p></MetricCard>)}
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.questions.header}>
+    <ol class="grid grid-cols-1 gap-gap tablet-l:grid-cols-3">
+      {cs.questions.list.map((q) => <li class="flex"><FactCard {...q} /></li>)}
+    </ol>
+  </Chapter>
+
+  <Chapter {...cs.ask.header}><PipelineRun /></Chapter>
+
+  <Chapter {...cs.inbox.header}>
+    <ArtPanel slot="panels" alt={cs.inbox.alt} label={cs.inbox.label} surface="gray" height="h-536 tablet:h-402" artClass="pb-32 tablet:pb-0" scale={{ mobile: 1, tablet: 1, tabletL: 1.2 }}><ReviewInbox /></ArtPanel>
+  </Chapter>
+
+  <Chapter {...cs.trust.header}>
+    <div class="grid grid-cols-1 gap-gap tablet:grid-cols-2 desktop:grid-cols-4">
+      {cs.trust.list.map((t) => <FactCard {...t} />)}
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.organisers.header}>
+    <div class="grid grid-cols-1 gap-gap tablet-l:grid-cols-3">
+      {cs.organisers.list.map((p) => <MetricCard label={p.label}><p class="type-body-xl text-text-primary">{p.after}</p></MetricCard>)}
+    </div>
+  </Chapter>
+
+  <Chapter {...cs.outcome.header}>
+    <MetricGrid>{cs.outcome.metrics.map((m) => <MetricCard {...m} />)}</MetricGrid>
+  </Chapter>
+
+  <MoreCases current="social-radar" group="work" />
+</PageLayout>

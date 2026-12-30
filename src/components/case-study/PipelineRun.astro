@@ -1,0 +1,42 @@
+---
+/**
+ * Protagonist interaction of the Social Radar case ("try it yourself"): pick a post, see what the pipeline does with it.
+ * Native radios; src/scripts/case-interactions.ts shows the matching panel.
+ */
+import OptionPills from './OptionPills.astro';
+import SamplePost from '../art/SamplePost.astro';
+import { samplePosts } from '../../data/social-radar-case';
+
+const tone = { published: 'text-text-success', inbox: 'text-text-accent', discarded: 'text-text-tertiary' };
+---
+
+<div class="flex flex-col gap-20 rounded-inner bg-bg-surface-raised p-20" data-options="post">
+  <OptionPills legend="Pick a post" name="post" options={samplePosts.map((p) => p.name)} />
+  <div aria-live="polite">
+    {
+      samplePosts.map((p, i) => (
+        <div class="flex flex-col gap-20 tablet-l:flex-row tablet-l:gap-40" data-option-panel={i} hidden={i !== 0}>
+          <div role="img" aria-label={p.alt} class="flex shrink-0 items-center justify-center rounded-inner bg-bg-surface p-28"><SamplePost title={p.title} lines={p.lines} /></div>
+          <div class="flex flex-1 flex-col justify-between gap-20">
+            <dl>
+              {p.steps.map((s) => (
+                <div class="flex items-baseline justify-between gap-16 border-t border-border-divider py-12">
+                  <dt class="type-body-lg text-text-secondary">{s.question}</dt>
+                  <dd class="type-body-lg text-end text-text-primary">{s.answer}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="flex flex-col gap-8">
+              <p class:list={['type-heading-md', tone[p.result]]}>{p.outcome}</p>
+              <p class="type-body-lg text-text-secondary">{p.why}</p>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import '../../scripts/case-interactions';
+</script>
