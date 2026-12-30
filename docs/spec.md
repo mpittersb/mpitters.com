@@ -79,6 +79,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `WorkCardFeatured` | Work card · Centiment 352:7249 | Horizontal solo ≥1440 (D4) |
 | `WorkCardUpcoming` | Work card · Social Radar / Appical 352:7299 / 352:7324 | Solo texto (2026-12-16): fila meta (nombre + Releasing) y titular. `half` solo cuando van 2 por fila |
 | `CaseStudies` · `WorkCardCompact` | Sin nodo en Figma (**PENDIENTE**) | Home como landing de producto (2026-12-30): tres casos en grande y dos compactos (`size` en la colección `work`). Appical, Selected work y Webflow salen de la home y pasan a la landing de web design |
+| Página `/work` | Sin nodo en Figma (**PENDIENTE**) | Índice del trabajo web (`WorkList` + `WebflowCard`) fuera de la home (2026-12-30). Se enlaza desde Experience. Revisar al publicar la landing de web design |
 | `SelectedWork` | Selected work | Lee la colección `work`; añade `WorkList` con los 5 trabajos de El Patio |
 | `WorkList` | Work card · Selected work 600:2507 / 600:2612 / 600:2716 / 600:2834 | Filas (Work item Row) desde Tablet L; grid de 2 con la cabecera en la primera celda por debajo |
 | `NextWork` | Next work 615:768 / 617:3638 | Row Surface=Surface desde Tablet L; `WorkList` (grid, sin número) por debajo |
