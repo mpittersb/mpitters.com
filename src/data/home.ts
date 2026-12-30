@@ -1,31 +1,38 @@
 /** Home sections that are not part of a case study. Facts come from the CV (v3.0, Dec 2026). */
 
-/** "How I work with AI": the five steps and the same step in Social Radar's review inbox. */
-export const aiSteps = [
+/**
+ * "How I work with AI": four ways of working, each with something the reader can check. Ideas by Matías (2026-12-30).
+ * AI inside the product (Social Radar's pipeline) is not here: it has its own case study card on the same page.
+ * 18 specs and 1,000+ commits: counted in the Social Radar repo in October 2026.
+ */
+export const aiWays = [
   {
-    title: 'Define',
-    text: 'It starts as a conversation with Claude. I define the problem and the use cases.',
-    example: 'The AI is not always sure about an event. What happens then?',
+    title: 'I explore wide before I choose.',
+    text: 'I ask Claude for seven screens with the same brief. Side by side, the visual direction shows up early. Then I refine it in Figma.',
+    proof: { label: 'With', text: 'Claude and Figma' },
   },
   {
-    title: 'Specify',
-    text: 'I launch GitHub Spec Kit. Spec, plan and tasks.',
-    example: 'Three exits, not two. It publishes, it discards or it asks me.',
+    title: 'One design system, in Figma and in code.',
+    text: 'Agents keep the two in sync. When the system changes, they sweep the Figma file and update every screen.',
+    proof: {
+      label: 'This website',
+      text: 'Same tokens and text styles on both sides.',
+      link: { label: 'See the repo', href: 'https://github.com/mpittersb/mpitters.com', external: true },
+    },
   },
   {
-    title: 'Explore',
-    text: 'I use Claude artifacts to explore ideas fast. Once the direction is clear, I consolidate it in Figma.',
-    example: 'The poster next to what the AI understood, so I can compare them at a glance.',
+    title: 'Every feature starts with a spec.',
+    text: 'It begins as a conversation about the problem. GitHub Spec Kit turns it into a spec, a plan and tasks. Agents build from there.',
+    proof: { label: 'Social Radar', text: '18 specs and 1,000+ commits.' },
   },
   {
-    title: 'Build',
-    text: 'Agents build it with Claude Code.',
-    example: 'Approve, correct or discard in a few taps. Each correction is saved for the next time.',
-  },
-  {
-    title: 'Own',
-    text: 'I review it in the browser and in the code. I decide what ships.',
-    example: 'It is live, and I use it to run the product.',
+    title: 'I take it to production.',
+    text: 'Prototypes and real products, built with Claude Code on shadcn/ui components. I review them in the browser and in the code. I decide what ships.',
+    proof: {
+      label: 'Social Radar',
+      text: 'Live. 3,500+ visitors a month.',
+      link: { label: 'Visit the product', href: 'https://socialradar.dance', external: true },
+    },
   },
 ];
 
