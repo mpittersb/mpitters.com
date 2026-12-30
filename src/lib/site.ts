@@ -4,8 +4,7 @@ import type { FlagCode } from './assets';
 export const site = {
   name: 'Matías Pitters',
   domain: 'mpitters.com',
-  // PENDIENTE (brief §5): LinkedIn URL.
-  linkedin: 'https://www.linkedin.com/in/',
+  linkedin: 'https://www.linkedin.com/in/matiaspitters',
   // PENDIENTE (brief §5): fixed or computed dates.
   footerDates: 'Last update Jan ‘27 · shipped dec ‘26',
   /** Matt's time zone, used by the Time zone metric and the Let's talk success message. */
