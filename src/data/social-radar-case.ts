@@ -3,7 +3,7 @@
  * Subject set by Matías (2026-12-30: "hablar del user research"), instead of the AI pipeline, which stays as one paragraph.
  * In his tracker, 37 of the 87 Dream and OK offers with text ask for user research and 40 mention measuring. No other case covers it.
  * Sources: his notes "Social Radar: historias" (B, C, D, E), his doc "mpitters.com — contenido" and his CV figures (Dec 2026).
- * PENDIENTE (Matías): whether there was an A/B test, the dates compared, the exact question of the survey, the arrow's real place in the row.
+ * Session time was measured before and after, no A/B test (Matías, 2026-12-30). PENDIENTE (Matías): the dates compared, the exact question of the survey, the arrow's real place in the row.
  * Reading format: the headlines alone tell the story, in order.
  */
 export const socialRadar = {

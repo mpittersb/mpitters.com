@@ -1,0 +1,26 @@
+---
+/**
+ * Short list inside a case study in reading format: one quiet box, one text size, a line between rows.
+ * Items with `title` read as title + text; without it, as plain statements. ordered: the order matters (steps, numbered in the markup only).
+ */
+interface Props {
+  items: { title?: string; text: string }[];
+  ordered?: boolean;
+}
+
+const { items, ordered = false } = Astro.props;
+const Tag = ordered ? 'ol' : 'ul';
+---
+
+<div class="rounded-box bg-bg-surface p-gap">
+  <Tag class="type-body-xl rounded-inner bg-bg-surface-raised px-20 text-text-secondary">
+    {
+      items.map(({ title, text }) => (
+        <li class="border-t border-border-divider py-16 first:border-t-0">
+          {title && <span class="block text-text-primary">{title}</span>}
+          {text}
+        </li>
+      ))
+    }
+  </Tag>
+</div>
