@@ -15,7 +15,7 @@ export const socialRadar = {
   },
   intro: {
     headline: 'I asked 100 dancers.\n*Session time doubled*',
-    subtitle: 'Social Radar lists Latin dance events across Spain. My first listing showed too much. I asked the people who use it what matters, removed the rest and measured what changed.',
+    subtitle: 'Social Radar lists Latin dance events across Spain. My first listing showed too much. I asked the people who use it what matters, simplified it and measured what changed.',
     facts: [
       { label: 'Role', value: 'Founder and product designer. End to end' },
       { label: 'Timeline', value: 'Nov 2025 – today' },
@@ -35,8 +35,8 @@ export const socialRadar = {
     headline: 'My first version showed everything.',
     text: [
       'I wanted dancers to have all the information. So I put a lot of it on every card of the list, and built very deep filters on top.',
-      'It felt generous. In practice, all it did was overload the list and make it hard to move around.',
-      'It had to be much simpler. But I could not tell what to remove. I was one dancer, and everything looked useful to me. So before designing the second version, I asked.',
+      'All it did was overload the list and make it hard to move around.',
+      'It had to be much simpler. The question was what to keep. So before designing the second version, I asked other dancers.',
     ],
   },
   survey: {
@@ -44,13 +44,13 @@ export const socialRadar = {
     text: [
       'What really matters when choosing where to go? I asked it in a survey made with Tally. I shared it on Instagram, because that is where dancers already look. About 100 answered.',
       'Two answers stood out. Music style. And distance from home.',
-      'That gave me a rule for the list. If it doesn’t help you choose, it doesn’t go on the card.',
+      'That told me what the list had to say first.',
     ],
   },
   design: {
-    headline: 'So I kept those two and removed the rest.',
+    headline: 'So I put those two first and cut the noise.',
     text: [
-      'I dropped the idea of having everything in the list. Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, how far away it is. The rest waits inside the event.',
+      'I dropped the idea of having everything in the list. A card now keeps the basics, plus those two answers. Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, how far away it is.',
       'The deep filters became a few simple ones.',
       'Each event also has an avatar, like on Instagram, that links it to its account. Nine out of ten visits come from a phone, so it all had to work on a small screen first.',
     ],
