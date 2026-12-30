@@ -3,7 +3,7 @@
 /**
  * "How I work with AI": four ways of working, each with something the reader can check. Ideas by Matías (2026-12-30).
  * AI inside the product (Social Radar's pipeline) is not here: it has its own case study card on the same page.
- * 18 specs and 1,000+ commits: counted in the Social Radar repo in October 2026.
+ * 25 specs and 1,600+ commits: counted in the Social Radar repo on 2026-12-30 (1,629 on main).
  */
 export const aiWays = [
   {
@@ -23,7 +23,7 @@ export const aiWays = [
   {
     title: 'Every feature starts with a spec.',
     text: 'It begins as a conversation about the problem. GitHub Spec Kit turns it into a spec, a plan and tasks. Agents build from there.',
-    proof: { label: 'Social Radar', text: '18 specs and 1,000+ commits.' },
+    proof: { label: 'Social Radar', text: '25 specs and 1,600+ commits.' },
   },
   {
     title: 'I take it to production.',
