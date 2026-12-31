@@ -12,7 +12,9 @@ export default defineConfig({
   output: 'static',
   // /work/centiment was the case study's first URL and is in job applications already sent: it must keep opening the case.
   // The Centiment marketing site (selected work) is /work/centiment-website.
+  // /work was the index of the web work until the web design landing replaced it (2026-12-31).
   redirects: {
+    '/work': '/web-design',
     '/work/centiment': '/case-studies/centiment',
     '/work/centiment-web': '/work/centiment-website',
   },

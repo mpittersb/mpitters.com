@@ -35,7 +35,7 @@ export const webDesign = {
     headline: 'Not a site to be launched. *A product to be delivered.*',
   },
   experience: { headline: '15 years, *most of them on the web.*' },
-  /** Draft by the CV task (2026-12-30). PENDIENTE: Matías's approval before publishing. */
+  /** Approved by Matías (2026-12-31). Replace the file in /public to update it. */
   cv: '/Matias-Pitters-CV-Web-Design.pdf',
 };
 
