@@ -39,7 +39,7 @@ export const countries: { code: FlagCode; name: string; short?: string }[] = [
   { code: 'nz', name: 'New Zealand' },
 ];
 
-/** Map metrics (brief §5). PENDIENTE: "Companies" 30+ vs 50+. */
+/** Map metrics (brief §5). "Companies" 30+ confirmed by Matías (2026-12-31). */
 export const remoteStats = [
   { label: 'Countries', value: '10' },
   { label: 'Companies', value: '30+' },

@@ -3,7 +3,8 @@
  * What it answers comes from the offers in his tracker (Attio, Mira, Deel, Fingerprint): own the site end to end,
  * a system the marketing team can use, motion and craft, and working from data.
  * Facts: CV v3.0 and his own application letters. Not to claim (Matías's notes): Webflow Awards winner (finalist twice),
- * Edgar Allan as a client (that work was never published), writing React by hand, or conversion results of a marketing site (there are none).
+ * writing React by hand, or conversion results of a marketing site (there are none).
+ * Confirmed by Matías (2026-12-31): Edgar Allan was a client (an agency, he worked for its clients), Webflow Certified Partner 2019 to 2026, 30+ companies.
  */
 import type { WorkKey } from './works';
 
@@ -109,7 +110,7 @@ export const experience = [
     dates: 'May 2021 – Oct 2023',
     company: 'Masterflowmaker',
     role: 'Design systems & Webflow lead',
-    text: 'Enterprise Webflow builds for agencies and clients. Creator of The System. Led the team behind Appical’s site.',
+    text: 'Enterprise Webflow builds for agencies such as Edgar Allan and their clients. Creator of The System. Led the team behind Appical’s site. Webflow Certified Partner, 2019 to 2026.',
   },
   {
     dates: 'Feb 2019 – May 2021',
