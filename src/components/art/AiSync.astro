@@ -1,6 +1,6 @@
 ---
 /**
- * Artwork · "One design system, in Figma and in code": the same text style and colours on both sides, kept in sync. 320 × 168.
+ * Artwork · "One design system, in Figma and in code": the same text style and colours on both sides, kept in sync. 204 × 120.
  * No Figma node yet (PENDIENTE). Accent colours follow the site's accent picker.
  */
 import FigmaLogo from '../../assets/logos/figma-16.svg';
@@ -8,30 +8,25 @@ import FigmaLogo from '../../assets/logos/figma-16.svg';
 const sides = ['figma', 'code'] as const;
 ---
 
-<div aria-hidden="true" class="relative flex h-168 w-320 justify-between">
+<div aria-hidden="true" class="relative flex h-120 w-204 justify-between">
   {
     sides.map((side) => (
-      <div class="flex w-152 flex-col items-center justify-between rounded-[--spacing(16)] bg-bg-surface-raised p-16 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*12)_calc(var(--u)*24)_calc(var(--u)*-16)_var(--color-shadow-drop)]">
-        <div class="flex items-center gap-8">
-          <div class="flex size-16 items-center justify-center text-icon-strong">
-            {side === 'figma' ? (
-              <FigmaLogo />
-            ) : (
-              <svg class="size-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 1 8l4 4M11 4l4 4-4 4" /></svg>
-            )}
-          </div>
-          <p class="font-sans text-[length:--spacing(12)] leading-[--spacing(16)] text-text-tertiary">{side === 'figma' ? 'Figma' : 'Code'}</p>
-        </div>
-        <p class="font-serif text-[length:--spacing(48)] leading-[--spacing(48)] font-[300] text-text-primary">Aa</p>
-        <div class="flex gap-6">
-          <div class="size-20 rounded-pill bg-bg-inverse" />
-          <div class="size-20 rounded-pill bg-bg-accent" />
-          <div class="size-20 rounded-pill bg-bg-accent-subtle" />
+      <div class="flex w-96 flex-col items-center justify-between rounded-[--spacing(14)] bg-bg-surface-raised py-14 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]">
+        {side === 'figma' ? (
+          <FigmaLogo class="h-16" />
+        ) : (
+          <svg class="size-16 text-icon-strong" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4 1 8l4 4M11 4l4 4-4 4" /></svg>
+        )}
+        <p class="font-serif text-[length:--spacing(32)] leading-[--spacing(32)] font-[300] text-text-primary">Aa</p>
+        <div class="flex gap-4">
+          <div class="size-12 rounded-pill bg-bg-inverse" />
+          <div class="size-12 rounded-pill bg-bg-accent" />
+          <div class="size-12 rounded-pill bg-bg-accent-subtle" />
         </div>
       </div>
     ))
   }
-  <div class="absolute top-62 left-138 flex size-44 items-center justify-center rounded-pill bg-bg-accent text-icon-on-accent outline-[length:--spacing(5)] outline-bg-surface">
-    <svg class="size-20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h13M12.5 4 16 7.5M17 12.5H4M7.5 16 4 12.5" /></svg>
+  <div class="absolute top-46 left-88 flex size-28 items-center justify-center rounded-pill bg-bg-accent text-icon-on-accent outline-[length:--spacing(4)] outline-bg-surface">
+    <svg class="size-14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h13M12.5 4 16 7.5M17 12.5H4M7.5 16 4 12.5" /></svg>
   </div>
 </div>
