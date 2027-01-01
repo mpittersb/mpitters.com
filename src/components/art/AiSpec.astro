@@ -1,0 +1,37 @@
+---
+/**
+ * Artwork · "Every feature starts with a spec": spec, plan and tasks as a cascade; the tasks, in front, are being built. 320 × 152.
+ * No Figma node yet (PENDIENTE). Accent colours follow the site's accent picker.
+ */
+const row = 'absolute flex h-64 w-264 items-center gap-12 rounded-[--spacing(16)] bg-bg-surface-raised px-14 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*12)_calc(var(--u)*24)_calc(var(--u)*-16)_var(--color-shadow-drop)]';
+const steps = [
+  { name: 'Spec', note: 'What and why', pos: 'top-0 left-0' },
+  { name: 'Plan', note: 'How', pos: 'top-44 left-28' },
+  { name: 'Tasks', note: 'Agents build', pos: 'top-88 left-56', active: true },
+];
+---
+
+<div aria-hidden="true" class="relative h-152 w-320">
+  {
+    steps.map(({ name, note, pos, active }) => (
+      <div class:list={[row, pos]}>
+        <div class:list={['flex shrink-0 items-center justify-center rounded-pill', active ? 'size-32 bg-bg-accent text-icon-on-accent' : 'mx-4 mt-9 size-24 self-start bg-bg-accent-subtle text-text-accent']}>
+          {active ? (
+            <svg class="size-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m3 5 2.5 3L3 11M8.5 11H13" /></svg>
+          ) : (
+            <svg class="size-16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5 6.5 11.5l6-7" /></svg>
+          )}
+        </div>
+        <div class:list={['flex flex-1 font-sans', active ? 'flex-col' : 'h-full items-start gap-8 pt-12']}>
+          <p class="text-[length:--spacing(14)] leading-[--spacing(18)] font-[500] text-text-primary">{name}</p>
+          <p class="text-[length:--spacing(12)] leading-[--spacing(18)] text-text-tertiary">{note}</p>
+        </div>
+        {active && (
+          <div class="grid grid-cols-3 gap-4">
+            {[1, 1, 1, 1, 0, 0].map((done) => <div class:list={['size-12 rounded-[--spacing(4)]', done ? 'bg-bg-accent' : 'bg-(--art-bg-muted)']} />)}
+          </div>
+        )}
+      </div>
+    ))
+  }
+</div>

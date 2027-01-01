@@ -1,35 +1,46 @@
 ---
 /**
- * Home "How I work with AI" (2026-12-30, no Figma node yet: PENDIENTE). Sits after the case studies.
- * Section header + one raised row per way of working: title · what I do · proof (label, fact and optional link).
- * The titles alone tell the story when skimming.
- * Row: stacked up to Tablet (gap 12), 3 columns from Tablet L (gap 28).
+ * Home "How I work with AI" (cards proposal 2027-01-01, no Figma node yet: PENDIENTE). Sits after the case studies.
+ * Section header + one white card per way of working: title · what I do · optional link, and a small artwork in a grey panel below.
+ * Grid: 1 column on Mobile, 2 from Tablet. Text block: padding 12, gap 8 (as ThreeUpCard). Link 8 below the text (gap 16 in all).
+ * Panel height: 208 · Desktop 264. Art scale: 0.8 on Mobile, 0.6 on Tablet, 1 from Tablet L.
  */
 import Section from '../layout/Section.astro';
 import Box from '../layout/Box.astro';
 import Container1920 from '../layout/Container1920.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
 import TextLink from '../ui/TextLink.astro';
+import ArtScale from '../art/ArtScale.astro';
+import AiExplore from '../art/AiExplore.astro';
+import AiSync from '../art/AiSync.astro';
+import AiSpec from '../art/AiSpec.astro';
+import AiShip from '../art/AiShip.astro';
 import { aiWays } from '../../data/home';
+
+const arts = { explore: AiExplore, sync: AiSync, spec: AiSpec, ship: AiShip };
 ---
 
 <Section aria-label="How I work with AI">
 <Box>
   <Container1920 class="flex flex-col gap-gap">
     <SectionHeader eyebrow="How I work with AI" headline="Agentic design, agentic development, *human ownership.*" />
-    <ul class="flex flex-col gap-gap">
+    <ul class="grid grid-cols-1 gap-gap tablet:grid-cols-2">
       {
-        aiWays.map(({ title, text, proof }) => (
-          <li class="flex flex-col gap-12 rounded-inner bg-bg-surface-raised px-20 py-16 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-28 tablet-l:py-20">
-            <h3 class="type-heading-md text-text-primary">{title}</h3>
-            <p class="type-body-summary text-text-secondary">{text}</p>
-            <div class="flex flex-col items-start gap-8">
-              <p class="type-eyebrow text-text-accent">{proof.label}</p>
-              <p class="type-body-summary text-text-primary">{proof.text}</p>
-              {proof.link && <TextLink {...proof.link} />}
-            </div>
-          </li>
-        ))
+        aiWays.map(({ art, title, text, link }) => {
+          const Art = arts[art];
+          return (
+            <li class="flex min-w-0 flex-col justify-between gap-gap rounded-box bg-bg-surface-raised p-gap">
+              <div class="flex flex-col items-start gap-8 p-12">
+                <h3 class="type-heading-md text-text-primary">{title}</h3>
+                <p class="type-body-summary text-text-secondary">{text}</p>
+                {link && <TextLink {...link} class="mt-8" />}
+              </div>
+              <div class="flex h-208 items-center justify-center overflow-hidden rounded-inner bg-bg-surface desktop:h-264">
+                <ArtScale scale={{ mobile: 0.8, tablet: 0.6, tabletL: 1 }}><Art /></ArtScale>
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
   </Container1920>

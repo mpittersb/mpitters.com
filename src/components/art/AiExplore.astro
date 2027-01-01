@@ -1,0 +1,47 @@
+---
+/**
+ * Artwork · "I explore wide before I choose": seven screens from the same brief, fanned out; the chosen one in front. 320 × 200.
+ * No Figma node yet (PENDIENTE). Accent colours follow the site's accent picker.
+ */
+// Back to front: the outer screens first, the chosen one last.
+const screens = [
+  { x: -117, y: 34, r: -21, layout: 'list' },
+  { x: 117, y: 34, r: 21, layout: 'split' },
+  { x: -81, y: 16, r: -14, layout: 'media' },
+  { x: 81, y: 16, r: 14, layout: 'list' },
+  { x: -42, y: 5, r: -7, layout: 'split' },
+  { x: 42, y: 5, r: 7, layout: 'media' },
+] as const;
+const bar = 'rounded-pill bg-(--art-bg-muted)';
+---
+
+<div aria-hidden="true" class="relative h-200 w-320">
+  {
+    screens.map(({ x, y, r, layout }) => (
+      <div
+        class="absolute top-16 left-112 flex h-136 w-96 flex-col gap-6 rounded-[--spacing(12)] bg-bg-surface-raised p-8 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*8)_calc(var(--u)*20)_calc(var(--u)*-12)_var(--color-shadow-drop)]"
+        style={`transform:translate(calc(var(--u)*${x}),calc(var(--u)*${y})) rotate(${r}deg)`}
+      >
+        {layout === 'media' && <div class="h-64 rounded-[--spacing(6)] bg-(--art-bg-muted)" />}
+        {layout === 'split' && (
+          <div class="grid h-80 grid-cols-2 gap-6">
+            <div class="rounded-[--spacing(6)] bg-(--art-bg-muted)" />
+            <div class="rounded-[--spacing(6)] bg-bg-surface" />
+          </div>
+        )}
+        {layout === 'list' && [0, 1, 2].map(() => <div class="h-24 rounded-[--spacing(6)] bg-(--art-bg-muted)" />)}
+        <div class:list={['mt-2 h-6 w-56', bar]} />
+        <div class:list={['h-6 w-36', bar]} />
+      </div>
+    ))
+  }
+  <div class="absolute top-8 left-108 flex h-144 w-104 flex-col gap-6 rounded-[--spacing(12)] bg-bg-surface-raised p-8 shadow-[0_0_0_calc(var(--u)*2)_var(--color-accent),0_calc(var(--u)*16)_calc(var(--u)*28)_calc(var(--u)*-16)_var(--color-shadow-drop)]">
+    <div class="flex h-72 items-center justify-center rounded-[--spacing(6)] bg-bg-accent-subtle font-serif text-[length:--spacing(32)] leading-[--spacing(32)] font-[300] text-text-accent italic">Aa</div>
+    <div class="mt-4 h-6 w-64 rounded-pill bg-bg-inverse"></div>
+    <div class:list={['h-6 w-44', bar]}></div>
+    <div class="mt-auto h-14 w-40 rounded-pill bg-bg-accent"></div>
+  </div>
+  <div class="absolute top-[--spacing(-4)] left-200 flex size-24 items-center justify-center rounded-pill bg-bg-accent text-icon-on-accent outline-[length:--spacing(3)] outline-bg-surface">
+    <svg class="size-12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6" /></svg>
+  </div>
+</div>
