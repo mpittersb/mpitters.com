@@ -2,7 +2,8 @@
 /**
  * /web-design "Selected work" (2026-12-30, no Figma node yet: PENDIENTE). The marketing sites, shown big: for a web role
  * the work itself is read first. Each card is one link to its single work page: thumbnail, name, one line, arrow.
- * Thumbnails: the originals of El Patio's /creaciones (Matías, 2027-01-01), src/assets/works/thumbs/<work>.jpg.
+ * Thumbnails: the originals of El Patio's /creaciones (Matías, 2027-01-01), src/assets/works/thumbs/<work>.jpg,
+ * with their beige background turned white. On white (Box surface="plain"): grey cards, white thumbnails (Matías, 2027-01-01).
  * Mobile: 1 column. From Tablet: 2 in the first row, 3 in the second. Image: 3:2, cropped from the centre (the originals are square).
  * Data: src/data/web-design.ts (order, alt) + src/data/works.ts (name, line, link).
  */
@@ -22,15 +23,15 @@ const cards = showcase.map((s) => ({ ...s, work: works.find((w) => w.key === s.k
 ---
 
 <Section aria-label="Selected work">
-  <Box>
+  <Box surface="plain">
     <Container1920 class="flex flex-col gap-gap">
       <SectionHeader {...webDesign.showcase} />
       <ul class="grid grid-cols-1 gap-gap tablet:grid-cols-6">
         {
           cards.map(({ work, src, alt }, i) => (
             <li class:list={[i < 2 ? 'tablet:col-span-3' : 'tablet:col-span-2']}>
-              <a href={work.href} class="group flex h-full flex-col rounded-card bg-bg-surface-raised p-8">
-                <span class="block aspect-3/2 overflow-hidden rounded-inner bg-bg-surface">
+              <a href={work.href} class="group flex h-full flex-col rounded-card bg-bg-surface p-8">
+                <span class="block aspect-3/2 overflow-hidden rounded-inner bg-bg-surface-raised">
                   <Image
                     src={src}
                     alt={alt}
