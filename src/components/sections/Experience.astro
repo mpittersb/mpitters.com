@@ -6,8 +6,9 @@
  * - Logos: `src/assets/logos/company-*.svg`, 40×40, drawn at 28: brand colour as background, mark inverted and centred
  *   (Masterflowmaker: black on light grey, as in its own avatar).
  *   Same distance (12) from the logo to the top and to the left edge of the card, on every breakpoint.
+ *   The company name has 4 of top padding so its capitals, not its line box, are centred on the logo.
  * - Rail: a 2px line with a 12px solid dot per job, centred on the logo; the current job (first item) in accent.
- * - Below Desktop: date inside the card, everything stacked (rail → card gap 12).
+ * - Below Desktop: logo + company, then the date, the role and the text, stacked (rail → card gap 12).
  *   Desktop: date · rail · card (gap 20), and inside the card logo + company 2/5 · role + text 3/5 (gap 28).
  */
 import Section from '../layout/Section.astro';
@@ -59,14 +60,12 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
                   <span class:list={['absolute top-20 left-0 size-12 rounded-pill', current ? 'bg-bg-accent' : 'bg-bg-inverse']} />
                 </div>
                 <div class="flex min-w-0 flex-1 flex-col gap-12 rounded-inner bg-bg-surface-raised p-12 desktop:grid desktop:grid-cols-5 desktop:gap-28 desktop:pr-28">
-                  <div class="flex items-start gap-12 self-start desktop:items-center desktop:col-span-2">
+                  <div class="flex items-center gap-12 self-start desktop:col-span-2">
                     <img src={logos[e.logo].src} alt="" class="size-28 shrink-0 rounded-inner" />
-                    <div class="flex min-w-0 flex-col gap-4">
-                      <p class:list={['type-eyebrow desktop:hidden', current ? 'text-text-accent' : 'text-text-tertiary']}>{e.dates}</p>
-                      <h3 class="type-heading-md text-text-primary">{e.company}</h3>
-                    </div>
+                    <h3 class="type-heading-sm min-w-0 pt-4 text-text-primary">{e.company}</h3>
                   </div>
                   <div class="flex flex-col gap-4 desktop:col-span-3 desktop:pt-6 desktop:pb-4">
+                    <p class:list={['type-eyebrow pb-4 desktop:hidden', current ? 'text-text-accent' : 'text-text-tertiary']}>{e.dates}</p>
                     <p class="type-title text-text-primary">{e.role}</p>
                     {e.text && <p class="type-body-summary text-text-secondary">{e.text}</p>}
                   </div>
