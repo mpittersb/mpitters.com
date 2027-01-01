@@ -7,6 +7,8 @@
  * The art (WindowBuilder, the survey builder UI window built in code — D12) sits inside a raised card with a
  * "Block label" in its bottom corner. The window keeps its native 1104 width, scaled (ArtScale) and anchored top-left at
  * a 48 inset (28 on Mobile); the panel crops it right and bottom.
+ * `tools`: the tool logos next to the button. Off by default: on the home they live in DesignEngineerStack (Matías, 2027-01-01);
+ *   /web-design turns them on.
  * `art` (work collection): the builder window, or a small illustration centred in the panel (Centiment deep dives, 2026-12-30).
  */
 import type { CollectionEntry } from 'astro:content';
@@ -32,10 +34,11 @@ interface Props {
   headline?: string;
   summary?: string;
   art?: CollectionEntry<'work'>['data']['art'] | 'page';
+  tools?: boolean;
 }
 
 const { data } = Astro.props.entry;
-const { headline = data.headline, summary = data.summary, art = data.art } = Astro.props;
+const { headline = data.headline, summary = data.summary, art = data.art, tools = false } = Astro.props;
 ---
 
 <Box as="article">
@@ -49,7 +52,7 @@ const { headline = data.headline, summary = data.summary, art = data.art } = Ast
       </div>
       <div class="flex items-center justify-between gap-16">
         <Button label="View case study" href={data.href} compactBelowMd />
-        <ToolStack tools={data.tools} more={data.moreTools} />
+        {tools && <ToolStack tools={data.tools} more={data.moreTools} />}
       </div>
     </div>
 
