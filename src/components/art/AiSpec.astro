@@ -1,20 +1,20 @@
 ---
 /**
  * Artwork · "Every feature starts with a spec": spec, plan and tasks as a cascade; the tasks, in front, are being built. 200 × 120.
- * No Figma node yet (PENDIENTE). Accent colours follow the site's accent picker.
+ * No Figma node yet (PENDIENTE). Raw hex (artwork palette, not tokens): one colour per step.
  */
 const steps = [
-  { name: 'Spec', pos: 'top-0 left-0' },
-  { name: 'Plan', pos: 'top-36 left-20' },
-  { name: 'Tasks', pos: 'top-72 left-40', active: true },
+  { name: 'Spec', pos: 'top-0 left-0', c: 'bg-[#ffd84d] text-[#141414]' },
+  { name: 'Plan', pos: 'top-36 left-20', c: 'bg-[#9a7bff] text-[#ffffff]' },
+  { name: 'Tasks', pos: 'top-72 left-40', c: 'bg-[#1fb57a] text-[#ffffff]', active: true },
 ];
 ---
 
 <div aria-hidden="true" class="relative h-120 w-200">
   {
-    steps.map(({ name, pos, active }) => (
+    steps.map(({ name, pos, c, active }) => (
       <div class:list={['absolute flex h-48 w-160 items-start gap-10 rounded-[--spacing(14)] bg-bg-surface-raised px-12 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]', active ? 'pt-14' : 'pt-8', pos]}>
-        <div class:list={['flex size-20 shrink-0 items-center justify-center rounded-pill', active ? 'bg-bg-accent text-icon-on-accent' : 'bg-bg-accent-subtle text-text-accent']}>
+        <div class:list={['flex size-20 shrink-0 items-center justify-center rounded-pill', c]}>
           <svg class="size-10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={active ? 'm1.5 2.5 3.5 3.5-3.5 3.5M7 9.5h3.5' : 'M2.5 6.5 5 9l4.5-6'} /></svg>
         </div>
         <p class="font-sans text-[length:--spacing(13)] leading-[--spacing(20)] font-[500] text-text-primary">{name}</p>

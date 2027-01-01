@@ -1,8 +1,10 @@
 ---
 /**
  * Artwork · "One design system, in Figma and in code": the same text style and colours on both sides, kept in sync. 204 × 120.
- * No Figma node yet (PENDIENTE). Accent colours follow the site's accent picker.
+ * Claude sits between the two and keeps them in sync. No Figma node yet (PENDIENTE).
+ * Raw hex (brand and artwork palette, not tokens): Claude #d97757; swatches #141414, #d4f25c, #ff7a45.
  */
+import ClaudeLogo from '../../assets/logos/claude.svg';
 import FigmaLogo from '../../assets/logos/figma-16.svg';
 
 const sides = ['figma', 'code'] as const;
@@ -19,14 +21,14 @@ const sides = ['figma', 'code'] as const;
         )}
         <p class="font-serif text-[length:--spacing(32)] leading-[--spacing(32)] font-[300] text-text-primary">Aa</p>
         <div class="flex gap-4">
-          <div class="size-12 rounded-pill bg-bg-inverse" />
-          <div class="size-12 rounded-pill bg-bg-accent" />
-          <div class="size-12 rounded-pill bg-bg-accent-subtle" />
+          <div class="size-12 rounded-pill bg-[#141414]" />
+          <div class="size-12 rounded-pill bg-[#d4f25c]" />
+          <div class="size-12 rounded-pill bg-[#ff7a45]" />
         </div>
       </div>
     ))
   }
-  <div class="absolute top-46 left-88 flex size-28 items-center justify-center rounded-pill bg-bg-accent text-icon-on-accent outline-[length:--spacing(4)] outline-bg-surface">
-    <svg class="size-14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h13M12.5 4 16 7.5M17 12.5H4M7.5 16 4 12.5" /></svg>
+  <div class="absolute top-44 left-86 flex size-32 items-center justify-center rounded-[--spacing(10)] bg-[#d97757] outline-[length:--spacing(4)] outline-bg-surface">
+    <ClaudeLogo class="size-18" />
   </div>
 </div>
