@@ -1,28 +1,31 @@
 /**
- * Social Radar case study (/case-studies/social-radar). One subject: user research that changed the product, and what was measured after.
+ * Social Radar case study (/case-studies/social-radar). One subject: how user research decided what the event card shows, and what people did after.
  * Subject set by Matías (2026-12-30: "hablar del user research"), instead of the AI pipeline, which stays as one paragraph.
  * In his tracker, 37 of the 87 Dream and OK offers with text ask for user research and 40 mention measuring. No other case covers it.
  * Sources: his notes "Social Radar: historias" (B, C, D, E), his doc "mpitters.com — contenido" and his CV figures (Dec 2026).
- * Session time was measured before and after, no A/B test (Matías, 2026-12-30). PENDIENTE (Matías): the dates compared, the exact question of the survey, the arrow's real place in the row.
+ * Survey: 82 answers, Tally, 22-26 Sep 2026. 55 of 82 ranked music style or distance first. The redesign was already under way (Matías, 2027-01-01).
+ * Usage: PostHog, 15 Oct (public opening) to 31 Dec 2026. Every full page load counts as a new visitor, so the copy says "visit", not "person".
+ * Arrow: 3-16 Nov against 18 Nov-1 Dec 2026. Version 1 has no session time, so nothing compares the two versions.
+ * PENDIENTE: the arrow's real place in the row.
  * Version 1 (cards with too much information, very deep filters) and why it was dropped: told by Matías, 2026-12-30. PENDIENTE: a screenshot of version 1.
  * Reading format: the headlines alone tell the story, in order.
  */
 export const socialRadar = {
   meta: {
-    title: 'Social Radar: 100 dancers and a new listing · Matías Pitters',
+    title: 'Social Radar: what goes on the card · Matías Pitters',
     description:
-      'How Matías Pitters surveyed 100 dancers, rebuilt the Social Radar listing around their answers and saw session time double. A case study on user research and measuring.',
+      'How Matías Pitters simplified the Social Radar listing and asked 80 dancers what each event card should show. A case study on user research.',
   },
   intro: {
-    headline: 'I asked 100 dancers.\n*Session time doubled*',
-    subtitle: 'Social Radar lists Latin dance events across Spain. My first listing showed too much. I asked the people who use it what matters, simplified it and measured what changed.',
+    headline: 'One card, little space.\n*I asked 80 dancers what to keep*',
+    subtitle: 'Social Radar lists Latin dance events across Spain. My first listing showed too much. I simplified it, and asked the people who use it what the card had to say first.',
     facts: [
       { label: 'Role', value: 'Founder and product designer. End to end' },
       { label: 'Timeline', value: 'Nov 2025 – today' },
-      { label: 'Research', value: '100 dancers surveyed, 10 to 12 organisers interviewed' },
+      { label: 'Research', value: '80+ dancers surveyed, 10 to 12 organisers interviewed' },
     ],
   },
-  listing: { label: 'Event listing', alt: 'Social Radar listing on a phone. Each event shows its music style as a shape and its distance.' },
+  listing: { label: 'Event listing, October 2026', alt: 'Social Radar listing on a phone. Each event shows its music style as a shape and its distance.' },
   problem: {
     headline: 'I built it because I needed it.',
     text: [
@@ -36,39 +39,45 @@ export const socialRadar = {
     text: [
       'I wanted dancers to have all the information. So I put a lot of it on every card of the list, and built very deep filters on top.',
       'All it did was overload the list and make it hard to move around.',
-      'It had to be much simpler. The question was what to keep. So before designing the second version, I asked other dancers.',
+      'It had to be much simpler. I was already redesigning the list, and one question was still open: what deserves a place on the card? So I asked other dancers.',
     ],
   },
   survey: {
     headline: 'Two things decide where people go to dance.',
     text: [
-      'What really matters when choosing where to go? I asked it in a survey made with Tally. I shared it on Instagram, because that is where dancers already look. About 100 answered.',
-      'Two answers stood out. Music style. And distance from home.',
-      'That told me what the list had to say first.',
+      'I made a short survey in Tally and shared it on Instagram, because that is where dancers already look. It asked them to rank five things: music style, distance from home, price, people they know and whether there is a workshop.',
+      '82 answered. Two in three put music style or distance first. Only 6 put price first.',
+      'That told me what the card had to say first.',
     ],
   },
   design: {
-    headline: 'So I put those two first and cut the noise.',
+    headline: 'So the card says those two first.',
     text: [
-      'I dropped the idea of having everything in the list. A card now keeps the basics, plus those two answers. Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, how far away it is.',
+      'I dropped the idea of having everything in the list. Each event shows its music as a shape. A circle is salsa, a triangle is bachata, a square is kizomba. Next to it, the first release showed how far away it was.',
       'The deep filters became a few simple ones.',
       'Each event also has an avatar, like on Instagram, that links it to its account. Nine out of ten visits come from a phone, so it all had to work on a small screen first.',
     ],
     alt: 'Two events of the listing, enlarged. The shapes show the music style and the number shows the distance.',
   },
-  result: {
-    headline: 'People stayed twice as long.',
+  distance: {
+    headline: 'Then I took the distance out.',
     text: [
-      'Session time doubled. Bounce rate fell by more than half. Page views per visitor went up.',
-      'I compared before and after the new listing. It was not an A/B test, and several things changed at once. I can say the redesign worked. I can’t say how much each part did.',
+      'Dancers ranked it second, and I still removed it from the list in November. A number on every row made the list denser, and it isn’t an intuitive way to tell what is close. An easy list to scan was worth more.',
+      'Distance still matters. It just belongs on a map, where you see it at a glance. The map is next on the roadmap.',
+    ],
+  },
+  result: {
+    headline: 'Six in ten visits reach an event.',
+    text: [
+      'That is the new version, from October to December 2026. An average visit lasts 2 min 12 s and covers 3.6 pages. The first version didn’t record session time, so there is no before to compare.',
     ],
   },
   arrow: {
     headline: 'Then I looked at what people actually did.',
     text: [
-      'A survey tells you what people say. PostHog showed me what they do. Few people opened an event from the list.',
+      'A survey tells you what people say. PostHog showed me what they do. Almost four in ten visits ended without opening an event.',
       'My guess was that the rows didn’t look clickable. I tried the smallest change I could think of, an arrow on each one.',
-      'Events opened per person went from 1.37 to 1.66. That is 21% more.',
+      'Events opened per visit went from 1.54 to 1.57. Too little to credit the arrow.',
     ],
     alt: 'The same event twice, simplified. The second one has an arrow.',
   },
