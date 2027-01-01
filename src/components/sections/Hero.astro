@@ -26,13 +26,13 @@ import { site } from '../../lib/site';
 /** Props for landings other than the home (/web-design). Without them: the home's content. H1 in the default slot. */
 interface Props {
   eyebrow?: string;
-  /** \n = line break. */
+  /** Optional: the home has none (Matías, 2027-01-01). Two short lines (\n = line break), to stay clear of the photo and the Remote pill. */
   subtitle?: string;
   /** Eyebrow of the pill under the person (Desktop). */
   pill?: string;
 }
 
-const { eyebrow = site.role, subtitle = site.intro, pill = 'Product designer' } = Astro.props;
+const { eyebrow = site.role, subtitle, pill = 'Product designer' } = Astro.props;
 ---
 
 <Section aria-label="Introduction">

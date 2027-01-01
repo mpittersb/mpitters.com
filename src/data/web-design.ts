@@ -83,11 +83,11 @@ export const ways = [
     },
   },
   {
-    title: 'I look at what people do, then I change it.',
-    text: 'PostHog showed that few people opened an event. I made the cards look clickable.',
+    title: 'I ask before I decide.',
+    text: 'I asked dancers what decides where they go. Music style and distance came first. That told me what to design for.',
     proof: {
       label: 'Social Radar, my own product',
-      text: '+21% views per user.',
+      text: '80+ dancers surveyed.',
       link: { label: 'Read the case', href: '/case-studies/social-radar' },
     },
   },
