@@ -7,7 +7,7 @@
  *   (Masterflowmaker: black on light grey, as in its own avatar).
  *   Same distance (12) from the logo to the top and to the left edge of the card, on every breakpoint.
  *   The company name has 4 of top padding so its capitals, not its line box, are centred on the logo.
- * - White section box (Box surface="raised") with gray cards (Matías, 2027-01-01).
+ * - White section (Box surface="plain", with its own air above and below, as "How I work with AI") with gray cards (Matías, 2027-01-01).
  * - Rail: a 1px line with a 12px solid dot per job in the line's colour, centred on the logo; the current job in accent.
  * - Below Desktop: logo + company, then the date, the role and the text, stacked (rail → card gap 12).
  *   Desktop: date · rail · card (gap 20), and inside the card logo + company 2/5 · role + text 3/5 (gap 28).
@@ -45,7 +45,7 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
 ---
 
 <Section aria-label="Experience">
-  <Box surface="raised">
+  <Box surface="plain">
     <Container1920 class="flex flex-col gap-gap">
       <SectionHeader eyebrow="Experience" headline={headline} />
       <ol class="flex flex-col gap-gap">
