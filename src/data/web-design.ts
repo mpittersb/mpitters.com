@@ -122,8 +122,8 @@ export const experience = [
     role: 'UI designer, Webflow dev & project lead',
     text: 'Client sites from visual direction to launch, such as SurveyHoney, Sofar Ocean and Centiment. Centiment’s CEO then hired me to lead product design.',
   },
-  { dates: '2016 – 2021', company: 'Upwork', logo: 'company-upwork', role: 'Freelance UI/UX and web designer' },
   { dates: '2017 – 2019', company: 'Toptal', logo: 'company-toptal', role: 'Freelance UI/UX designer, accepted into the top 3%' },
+  { dates: '2016 – 2021', company: 'Upwork', logo: 'company-upwork', role: 'Freelance UI/UX and web designer' },
   { dates: '2014 – 2015', company: 'NV Interactive', logo: 'company-nv-interactive', role: 'UX/UI and motion designer, New Zealand' },
   { dates: '2011 – 2012', company: 'jobandtalent', logo: 'company-jobandtalent', role: 'UI, motion and front-end designer, Spain' },
 ];

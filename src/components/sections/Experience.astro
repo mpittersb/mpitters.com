@@ -3,7 +3,8 @@
  * "Experience" (home and /web-design): a timeline, latest job first. Direction chosen by Matías on 2027-01-01
  * (lo-fi "Riel con peso"); no Figma node yet: PENDIENTE. Same layout on every page; only the texts change.
  * - Every job has the same weight; the rhythm comes from the company logos (Matías, 2027-01-01).
- * - Logos: `src/assets/logos/company-*.svg`, 40×40: brand colour as background, mark inverted and centred.
+ * - Logos: `src/assets/logos/company-*.svg`, 40×40, drawn at 28: brand colour as background, mark inverted and centred
+ *   (Masterflowmaker: black on light grey, as in its own avatar).
  *   Same distance (12) from the logo to the top and to the left edge of the card, on every breakpoint.
  * - Rail: a 2px line with a 12px solid dot per job, centred on the logo; the current job (first item) in accent.
  * - Below Desktop: date inside the card, everything stacked (rail → card gap 12).
@@ -52,20 +53,20 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
             const last = i === items.length - 1;
             return (
               <li class="flex gap-12 desktop:gap-20">
-                <p class:list={['type-eyebrow hidden w-1/6 shrink-0 pt-26 text-right desktop:block', current ? 'text-text-accent' : 'text-text-tertiary']}>{e.dates}</p>
+                <p class:list={['type-eyebrow hidden w-1/6 shrink-0 pt-20 text-right desktop:block', current ? 'text-text-accent' : 'text-text-tertiary']}>{e.dates}</p>
                 <div class="relative w-12 shrink-0" aria-hidden="true">
-                  <span class:list={['absolute left-5 w-2 bg-border-divider', current ? 'top-32' : 'top-0', last ? 'h-32' : '-bottom-gap']} />
-                  <span class:list={['absolute top-26 left-0 size-12 rounded-pill', current ? 'bg-bg-accent' : 'bg-bg-inverse']} />
+                  <span class:list={['absolute left-5 w-2 bg-border-divider', current ? 'top-26' : 'top-0', last ? 'h-26' : '-bottom-gap']} />
+                  <span class:list={['absolute top-20 left-0 size-12 rounded-pill', current ? 'bg-bg-accent' : 'bg-bg-inverse']} />
                 </div>
                 <div class="flex min-w-0 flex-1 flex-col gap-12 rounded-inner bg-bg-surface-raised p-12 desktop:grid desktop:grid-cols-5 desktop:gap-28 desktop:pr-28">
-                  <div class="flex items-center gap-12 self-start desktop:col-span-2">
-                    <img src={logos[e.logo].src} alt="" class="size-40 shrink-0 rounded-inner" />
+                  <div class="flex items-start gap-12 self-start desktop:items-center desktop:col-span-2">
+                    <img src={logos[e.logo].src} alt="" class="size-28 shrink-0 rounded-inner" />
                     <div class="flex min-w-0 flex-col gap-4">
                       <p class:list={['type-eyebrow desktop:hidden', current ? 'text-text-accent' : 'text-text-tertiary']}>{e.dates}</p>
                       <h3 class="type-heading-md text-text-primary">{e.company}</h3>
                     </div>
                   </div>
-                  <div class="flex flex-col gap-4 desktop:col-span-3 desktop:pt-12 desktop:pb-8">
+                  <div class="flex flex-col gap-4 desktop:col-span-3 desktop:pt-6 desktop:pb-4">
                     <p class="type-title text-text-primary">{e.role}</p>
                     {e.text && <p class="type-body-summary text-text-secondary">{e.text}</p>}
                   </div>
