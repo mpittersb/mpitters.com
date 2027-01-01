@@ -4,9 +4,8 @@ import type { FlagCode } from './assets';
 export const site = {
   name: 'Matías Pitters',
   domain: 'mpitters.com',
-  /** Hero eyebrow and intro. Two short lines in the intro (\n), so it stays clear of the photo and the Remote pill. */
+  /** Hero eyebrow. */
   role: 'Senior product designer',
-  intro: 'Beyond a clean, intuitive UI.\n15 years in design, 12 remote.',
   email: 'me@mpitters.com',
   /** One page, in /public. Replace the file to update it. */
   cv: '/Matias-Pitters-CV.pdf',
