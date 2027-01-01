@@ -5,21 +5,27 @@
  * Hierarchy (Matías 2027-01-01): title Body/XL at weight 500, line height 23 (sans) over body Body/LG (13 on every mode),
  *   so the title leads clearly; gap 8. Body/Summary (15 on Desktop) sat too close to the 17 title.
  * Grid: 1 column on Mobile, 2 from Tablet, one row of 4 from Desktop. Text block: padding 12.
- * Panel: 208 tall · Desktop 200. Arts at native size (about 200 × 125, a third of the panel area),
- *   0.8 on Desktop (0.62 below `wide:`) so they breathe in the one-row layout.
+ * Panel: 208 tall · Desktop 200. Air around the art (Matías 2027-01-01): a small inline script scales each art to at most
+ *   60% of its panel's width and 70% of its height (never above native size), at any viewport width. Without JS: 0.6.
  */
 import Section from '../layout/Section.astro';
 import Box from '../layout/Box.astro';
 import Container1920 from '../layout/Container1920.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
-import ArtScale from '../art/ArtScale.astro';
 import AiExplore from '../art/AiExplore.astro';
 import AiSync from '../art/AiSync.astro';
 import AiSpec from '../art/AiSpec.astro';
 import AiShip from '../art/AiShip.astro';
 import { aiWays } from '../../data/home';
 
-const arts = { explore: AiExplore, sync: AiSync, spec: AiSpec, ship: AiShip };
+// Each art with its native size (w × h), used to fit it to its panel. fw: share of the panel width it may take
+// (explore: 0.8, its faded outer screens already read as air).
+const arts = {
+  explore: { Art: AiExplore, w: 360, h: 224, fw: 0.8 },
+  sync: { Art: AiSync, w: 220, h: 72 },
+  spec: { Art: AiSpec, w: 240, h: 104 },
+  ship: { Art: AiShip, w: 212, h: 132 },
+};
 ---
 
 <Section aria-label="How I work with AI">
@@ -29,7 +35,7 @@ const arts = { explore: AiExplore, sync: AiSync, spec: AiSpec, ship: AiShip };
     <ul class="grid grid-cols-1 gap-gap tablet:grid-cols-2 desktop:grid-cols-4">
       {
         aiWays.map(({ art, title, text }) => {
-          const Art = arts[art];
+          const { Art, w, h, fw } = { fw: 0.6, ...arts[art] };
           return (
             <li class="flex min-w-0 flex-col justify-between gap-gap rounded-box bg-bg-surface-raised p-gap">
               <div class="flex flex-col items-start gap-8 p-12">
@@ -37,7 +43,7 @@ const arts = { explore: AiExplore, sync: AiSync, spec: AiSpec, ship: AiShip };
                 <p class="type-body-lg text-text-secondary">{text}</p>
               </div>
               <div class="flex h-208 items-center justify-center overflow-hidden rounded-inner bg-bg-surface desktop:h-200">
-                <div class="desktop:[zoom:0.8] desktop:max-wide:[zoom:0.62]"><ArtScale scale={art === 'explore' ? { mobile: 0.62, desktop: 0.52 } : 1}><Art /></ArtScale></div>
+                <div data-art-fit data-w={w} data-h={h} data-fw={fw} class="shrink-0 [zoom:0.6]"><Art /></div>
               </div>
             </li>
           );
@@ -47,3 +53,22 @@ const arts = { explore: AiExplore, sync: AiSync, spec: AiSpec, ship: AiShip };
   </Container1920>
 </Box>
 </Section>
+
+<script is:inline>
+  // Fit every art to its panel: at most data-fw of the panel width (0.6 by default) and FIT_H of its height, never above 1.
+  // Runs on load and whenever a panel changes size, so the art keeps the same air at any viewport width.
+  {
+        const FIT_H = 0.7;
+    const fit = (el) => {
+      const panel = el.parentElement;
+      const k = Math.min((panel.clientWidth * el.dataset.fw) / el.dataset.w, (panel.clientHeight * FIT_H) / el.dataset.h, 1);
+      el.style.zoom = k.toFixed(3);
+    };
+    const arts = document.querySelectorAll('[data-art-fit]');
+    const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target.firstElementChild)));
+    arts.forEach((el) => {
+      fit(el);
+      ro.observe(el.parentElement);
+    });
+  }
+</script>
