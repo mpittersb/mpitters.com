@@ -38,33 +38,35 @@ export const experience = [
   {
     dates: 'Nov 2025 – now',
     company: 'Social Radar',
+    logo: 'company-social-radar',
     role: 'End-to-end product designer',
     text: 'My own product. A mobile-first web app designed and built with AI agents. 3,500+ monthly visitors.',
   },
   {
     dates: 'Nov 2023 – Aug 2025',
     company: 'Centiment',
+    logo: 'company-centiment',
     role: 'Product design lead',
     text: 'B2B SaaS for surveys. Survey builder, collaboration model and a design system from zero. Helped hire, onboard and lead 2 designers.',
   },
   {
     dates: 'May 2021 – Oct 2023',
     company: 'Masterflowmaker',
+    logo: 'company-masterflowmaker',
     role: 'Design systems & Webflow lead',
     text: 'Enterprise Webflow builds for agencies and clients. Creator of The System. 2× Webflow Awards finalist.',
   },
   {
     dates: 'Feb 2019 – May 2021',
     company: 'Finsweet',
+    logo: 'company-finsweet',
     role: 'UI designer, Webflow dev & project lead',
     text: 'Owned client projects end to end. Built Centiment’s marketing site, and its CEO then hired me to lead product design.',
   },
-  {
-    dates: '2011 – 2021',
-    company: 'Earlier',
-    role: 'UI/UX and digital designer',
-    text: 'Freelance through Toptal and Upwork, NV Interactive in New Zealand and jobandtalent in Spain.',
-  },
+  { dates: '2017 – 2019', company: 'Toptal', logo: 'company-toptal', role: 'Freelance UI/UX designer, accepted into the top 3%' },
+  { dates: '2016 – 2017', company: 'Upwork', logo: 'company-upwork', role: 'Freelance UI/UX and web designer' },
+  { dates: '2014 – 2015', company: 'NV Interactive', logo: 'company-nv-interactive', role: 'UX/UI and motion designer, New Zealand' },
+  { dates: '2011 – 2012', company: 'jobandtalent', logo: 'company-jobandtalent', role: 'UI, motion and front-end designer, Spain' },
 ];
 
 /**
