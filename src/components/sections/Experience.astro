@@ -8,7 +8,7 @@
  *   Same distance (12) from the logo to the top and to the left edge of the card, on every breakpoint.
  *   The company name has 4 of top padding so its capitals, not its line box, are centred on the logo.
  * - White section (Box surface="plain", with its own air above and below, as "How I work with AI") with gray cards (Matías, 2027-01-01).
- * - Rail: a 1px line with a solid dot per job, centred on the logo: 8px in the line's colour, 12px in accent for the current job.
+ * - Rail: a 1px line with an 8px solid dot per job, centred on the logo: in the line's colour, in accent for the current job.
  * - Below Desktop: logo + company, then the date, the role and the text, stacked (rail → card gap 12).
  *   Desktop: date · rail · card (gap 20), and inside the card logo + company 2/5 · role + text 3/5 (gap 28).
  */
@@ -58,7 +58,7 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
                 <p class:list={['type-eyebrow hidden w-1/6 shrink-0 pt-20 text-right desktop:block', current ? 'text-text-accent' : 'text-text-tertiary']}>{e.dates}</p>
                 <div class="relative w-12 shrink-0" aria-hidden="true">
                   <span class:list={['absolute left-5.5 w-1 bg-border-divider', current ? 'top-26' : 'top-0', last ? 'h-26' : '-bottom-gap']} />
-                  <span class:list={['absolute rounded-pill', current ? 'top-20 left-0 size-12 bg-bg-accent' : 'top-22 left-2 size-8 bg-border-divider']} />
+                  <span class:list={['absolute top-22 left-2 size-8 rounded-pill', current ? 'bg-bg-accent' : 'bg-border-divider']} />
                 </div>
                 <div class="flex min-w-0 flex-1 flex-col gap-12 rounded-inner bg-bg-surface p-12 desktop:grid desktop:grid-cols-5 desktop:gap-28 desktop:pr-28">
                   <div class="flex items-center gap-12 self-start desktop:col-span-2">
