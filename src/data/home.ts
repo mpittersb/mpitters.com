@@ -1,38 +1,36 @@
 /** Home sections that are not part of a case study. Facts come from the CV (v3.0, Dec 2026). */
 
 /**
- * "How I work with AI": four ways of working, each with something the reader can check. Ideas by Matías (2026-12-30).
+ * "How I work with AI": four ways of working, one card each (`art`: its artwork, see HowIWorkWithAI). Ideas by Matías (2026-12-30).
  * AI inside the product (Social Radar's pipeline) is not here: it has its own case study card on the same page.
  * 25 specs and 1,600+ commits: counted in the Social Radar repo on 2026-12-30 (1,629 on main).
  */
-export const aiWays = [
+interface AiWay {
+  art: 'explore' | 'sync' | 'spec' | 'ship';
+  title: string;
+  text: string;
+}
+
+export const aiWays: AiWay[] = [
   {
+    art: 'explore',
     title: 'I explore wide before I choose.',
     text: 'I ask Claude for seven screens with the same brief. Side by side, the visual direction shows up early. Then I refine it in Figma.',
-    proof: { label: 'With', text: 'Claude and Figma' },
   },
   {
+    art: 'sync',
     title: 'One design system, in Figma and in code.',
     text: 'Agents keep the two in sync. When the system changes, they sweep the Figma file and update every screen.',
-    proof: {
-      label: 'This website',
-      text: 'Same tokens and text styles on both sides.',
-      link: { label: 'See the repo', href: 'https://github.com/mpittersb/mpitters.com', external: true },
-    },
   },
   {
+    art: 'spec',
     title: 'Every feature starts with a spec.',
-    text: 'It begins as a conversation about the problem. GitHub Spec Kit turns it into a spec, a plan and tasks. Agents build from there.',
-    proof: { label: 'Social Radar', text: '25 specs and 1,600+ commits.' },
+    text: 'It begins as a conversation about the problem. GitHub Spec Kit turns it into a spec, a plan and tasks. Agents build from there. Social Radar: 25 specs and 1,600+ commits.',
   },
   {
+    art: 'ship',
     title: 'I take it to production.',
-    text: 'Prototypes and real products, built with Claude Code on shadcn/ui components. I review them in the browser and in the code. I decide what ships.',
-    proof: {
-      label: 'Social Radar',
-      text: 'Live. 3,500+ visitors a month.',
-      link: { label: 'Visit the product', href: 'https://socialradar.dance', external: true },
-    },
+    text: 'Prototypes and real products, built with Claude Code on shadcn/ui components. I review them in the browser and in the code. I decide what ships. Social Radar: 3,500+ visitors a month.',
   },
 ];
 
