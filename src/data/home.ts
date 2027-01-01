@@ -38,12 +38,14 @@ export const experience = [
   {
     dates: 'Nov 2025 – now',
     company: 'Social Radar',
+    size: 'large' as const,
     role: 'End-to-end product designer',
     text: 'My own product. A mobile-first web app designed and built with AI agents. 3,500+ monthly visitors.',
   },
   {
     dates: 'Nov 2023 – Aug 2025',
     company: 'Centiment',
+    size: 'large' as const,
     role: 'Product design lead',
     text: 'B2B SaaS for surveys. Survey builder, collaboration model and a design system from zero. Helped hire, onboard and lead 2 designers.',
   },

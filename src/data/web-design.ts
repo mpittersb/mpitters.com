@@ -97,12 +97,14 @@ export const experience = [
   {
     dates: 'Nov 2025 – now',
     company: 'Social Radar',
+    size: 'large' as const,
     role: 'End-to-end product designer',
     text: 'My own product. A mobile-first web app on Next.js, designed and built with AI agents. 3,500+ monthly visitors.',
   },
   {
     dates: 'Nov 2023 – Aug 2025',
     company: 'Centiment',
+    size: 'large' as const,
     role: 'Product design lead',
     text: 'B2B SaaS for surveys. I built its design system from zero in Figma: 2 libraries and 500+ tokens.',
   },

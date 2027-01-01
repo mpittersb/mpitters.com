@@ -1,8 +1,11 @@
 ---
 /**
- * Home "Experience" (2026-12-30, no Figma node yet: PENDIENTE). Same content and row construction as the CV:
- * dates + company on the left, role + one line on the right. Then CV and email.
- * Row: stacked up to Tablet (gap 8), 1/3 · 2/3 from Tablet L (gap 28).
+ * "Experience" (home and /web-design): a timeline, latest job first. Direction chosen by Matías on 2027-01-01
+ * (lo-fi "Riel con peso"); no Figma node yet: PENDIENTE. Same layout on every page; only the texts change.
+ * - Rail: a 2px line with a 12px dot per job; the current job (first item) has the accent dot and date.
+ * - `size: 'large'` in the data → bigger company name and more padding. Without it: compact row.
+ * - Below Desktop: date inside the card, everything stacked (rail → card gap 12).
+ *   Desktop: date · rail · card (gap 20), and inside the card company 1/3 · role + text 2/3 (gap 28).
  */
 import Section from '../layout/Section.astro';
 import Box from '../layout/Box.astro';
@@ -12,9 +15,17 @@ import Button from '../ui/Button.astro';
 import { experience } from '../../data/home';
 import { site } from '../../lib/site';
 
+interface Job {
+  dates: string;
+  company: string;
+  role: string;
+  text: string;
+  size?: 'large';
+}
+
 /** Props for landings other than the home (/web-design). Without them: the home's content. */
 interface Props {
-  items?: { dates: string; company: string; role: string; text: string }[];
+  items?: Job[];
   /** Headline with the *italic* fragment. */
   headline?: string;
   cv?: string;
@@ -31,18 +42,48 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
       <SectionHeader eyebrow="Experience" headline={headline} />
       <ol class="flex flex-col gap-gap">
         {
-          items.map((e) => (
-            <li class="flex flex-col gap-8 rounded-inner bg-bg-surface-raised px-20 py-16 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-28 tablet-l:py-20">
-              <div class="flex flex-col gap-8">
-                <p class="type-eyebrow text-text-accent">{e.dates}</p>
-                <h3 class="type-heading-md text-text-primary">{e.company}</h3>
-              </div>
-              <div class="flex flex-col gap-4 tablet-l:col-span-2">
-                <p class="type-title text-text-primary">{e.role}</p>
-                <p class="type-body-summary text-text-secondary">{e.text}</p>
-              </div>
-            </li>
-          ))
+          items.map((e, i) => {
+            const current = i === 0;
+            const last = i === items.length - 1;
+            const large = e.size === 'large';
+            const dateColor = current ? 'text-text-accent' : 'text-text-tertiary';
+            return (
+              <li class="flex gap-12 desktop:gap-20">
+                <p class:list={['type-eyebrow hidden w-1/6 shrink-0 text-right desktop:block', large ? 'pt-40' : 'pt-28', dateColor]}>{e.dates}</p>
+                <div class="relative w-12 shrink-0" aria-hidden="true">
+                  <span
+                    class:list={[
+                      'absolute left-5 w-2 bg-border-divider',
+                      current ? (large ? 'top-26 desktop:top-46' : 'top-22 desktop:top-34') : 'top-0',
+                      last ? (large ? 'h-26 desktop:h-46' : 'h-22 desktop:h-34') : '-bottom-gap',
+                    ]}
+                  />
+                  <span
+                    class:list={[
+                      'absolute left-0 size-12 rounded-pill border-3',
+                      large ? 'top-20 desktop:top-40' : 'top-16 desktop:top-28',
+                      current ? 'border-border-accent bg-bg-accent' : 'border-bg-inverse bg-bg-surface-raised',
+                    ]}
+                  />
+                </div>
+                <div
+                  class:list={[
+                    'flex min-w-0 flex-1 flex-col gap-8 rounded-inner bg-bg-surface-raised px-20 desktop:grid desktop:grid-cols-3 desktop:gap-28 desktop:px-28',
+                    large ? 'py-20 desktop:py-28' : 'py-16 desktop:py-20',
+                  ]}
+                >
+                  <div class="flex flex-col gap-8">
+                    <p class:list={['type-eyebrow desktop:hidden', dateColor]}>{e.dates}</p>
+                    <h3 class:list={[large ? 'type-heading-xl' : 'type-heading-md', 'text-text-primary']}>{e.company}</h3>
+                  </div>
+                  <div class:list={['flex flex-col gap-4 desktop:col-span-2', large ? 'desktop:pt-8' : 'desktop:pt-4']}>
+                    <p class="type-title text-text-primary">{e.role}</p>
+                    <p class="type-body-summary text-text-secondary">{e.text}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })
         }
       </ol>
       <div class="flex flex-wrap gap-gap p-header-padding">
