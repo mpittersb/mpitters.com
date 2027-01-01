@@ -2,7 +2,7 @@
 /**
  * Artwork · "One design system, in Figma and in code": the same text style and colours on both sides, kept in sync. 204 × 120.
  * Claude sits between the two and keeps them in sync. No Figma node yet (PENDIENTE).
- * Raw hex (brand and artwork palette, not tokens): Claude #d97757; swatches #141414, #d4f25c, #ff7a45.
+ * Raw hex (brand and artwork palette, not tokens): Claude mark #d97757 on white; lime #d4f25c as the one colour swatch.
  */
 import ClaudeLogo from '../../assets/logos/claude.svg';
 import FigmaLogo from '../../assets/logos/figma-16.svg';
@@ -23,12 +23,12 @@ const sides = ['figma', 'code'] as const;
         <div class="flex gap-4">
           <div class="size-12 rounded-pill bg-[#141414]" />
           <div class="size-12 rounded-pill bg-[#d4f25c]" />
-          <div class="size-12 rounded-pill bg-[#ff7a45]" />
+          <div class="size-12 rounded-pill bg-(--art-bg-muted)" />
         </div>
       </div>
     ))
   }
-  <div class="absolute top-44 left-86 flex size-32 items-center justify-center rounded-[--spacing(10)] bg-[#d97757] outline-[length:--spacing(4)] outline-bg-surface">
-    <ClaudeLogo class="size-18" />
+  <div class="absolute top-44 left-86 flex size-32 items-center justify-center rounded-[--spacing(10)] bg-bg-surface-raised shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring)] outline-[length:--spacing(4)] outline-bg-surface">
+    <ClaudeLogo class="size-18 [&_path]:fill-[#d97757]" />
   </div>
 </div>

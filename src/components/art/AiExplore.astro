@@ -1,48 +1,49 @@
 ---
 /**
- * Artwork · "I explore wide before I choose": seven screens from the same brief, fanned out; the chosen one in front. 320 × 200, drawn at 0.62.
+ * Artwork · "I explore wide before I choose": seven screens from the same brief, fanned out on an arc; the chosen one in front, larger and upright. 320 × 208, drawn at 0.62.
  * No Figma node yet (PENDIENTE). The check follows the site's accent picker.
- * Raw hex (artwork palette, not tokens): each screen tries a colour; the chosen one is black with lime.
+ * Raw hex (artwork palette, not tokens): only the chosen screen has colour, black with lime.
  */
-// Back to front: the outer screens first, the chosen one last.
+// Back to front: the outer screens first. Every screen turns around one point far below the fan, so they sit on an arc
+// (a rainbow); the further out, the more it turns and the more it fades.
 const screens = [
-  { x: -117, y: 34, r: -21, layout: 'list', c: '#ffb8d1' },
-  { x: 117, y: 34, r: 21, layout: 'split', c: '#ffd84d' },
-  { x: -81, y: 16, r: -14, layout: 'media', c: '#9a7bff' },
-  { x: 81, y: 16, r: 14, layout: 'list', c: '#1fb57a' },
-  { x: -42, y: 5, r: -7, layout: 'split', c: '#ff7a45' },
-  { x: 42, y: 5, r: 7, layout: 'media', c: '#d4f25c' },
+  { r: -39, o: 0.45, layout: 'list' },
+  { r: 39, o: 0.45, layout: 'split' },
+  { r: -26, o: 0.65, layout: 'media' },
+  { r: 26, o: 0.65, layout: 'list' },
+  { r: -13, o: 0.85, layout: 'split' },
+  { r: 13, o: 0.85, layout: 'media' },
 ] as const;
 const bar = 'rounded-pill bg-(--art-bg-muted)';
 ---
 
-<div aria-hidden="true" class="relative h-200 w-320">
+<div aria-hidden="true" class="relative h-208 w-320">
   {
-    screens.map(({ x, y, r, layout, c }) => (
+    screens.map(({ r, o, layout }) => (
       <div
-        class="absolute top-16 left-112 flex h-136 w-96 flex-col gap-6 rounded-[--spacing(12)] bg-bg-surface-raised p-8 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*8)_calc(var(--u)*20)_calc(var(--u)*-12)_var(--color-shadow-drop)]"
-        style={`transform:translate(calc(var(--u)*${x}),calc(var(--u)*${y})) rotate(${r}deg)`}
+        class="absolute top-44 left-116 flex h-120 w-88 flex-col gap-6 rounded-[--spacing(12)] bg-bg-surface-raised p-8 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*8)_calc(var(--u)*20)_calc(var(--u)*-12)_var(--color-shadow-drop)]"
+        style={`transform-origin:50% calc(var(--u)*260);transform:rotate(${r}deg);opacity:${o}`}
       >
-        {layout === 'media' && <div class="h-64 rounded-[--spacing(6)]" style={`background:${c}`} />}
+        {layout === 'media' && <div class="h-56 rounded-[--spacing(6)] bg-(--art-bg-muted)" />}
         {layout === 'split' && (
-          <div class="grid h-80 grid-cols-2 gap-6">
-            <div class="rounded-[--spacing(6)]" style={`background:${c}`} />
+          <div class="grid h-64 grid-cols-2 gap-6">
+            <div class="rounded-[--spacing(6)] bg-(--art-bg-muted)" />
             <div class="rounded-[--spacing(6)] bg-bg-surface" />
           </div>
         )}
-        {layout === 'list' && [1, 0.55, 0.3].map((o) => <div class="h-24 rounded-[--spacing(6)]" style={`background:${c};opacity:${o}`} />)}
-        <div class:list={['mt-2 h-6 w-56', bar]} />
+        {layout === 'list' && [0, 1, 2].map(() => <div class="h-18 rounded-[--spacing(6)] bg-(--art-bg-muted)" />)}
+        <div class:list={['mt-2 h-6 w-52', bar]} />
         <div class:list={['h-6 w-36', bar]} />
       </div>
     ))
   }
-  <div class="absolute top-8 left-108 flex h-144 w-104 flex-col gap-6 rounded-[--spacing(12)] bg-bg-surface-raised p-8 shadow-[0_0_0_calc(var(--u)*2)_var(--color-accent),0_calc(var(--u)*16)_calc(var(--u)*28)_calc(var(--u)*-16)_var(--color-shadow-drop)]">
-    <div class="flex h-72 items-center justify-center rounded-[--spacing(6)] bg-[#141414] font-serif text-[length:--spacing(32)] leading-[--spacing(32)] font-[300] text-[#d4f25c] italic">Aa</div>
-    <div class="mt-4 h-6 w-64 rounded-pill bg-bg-inverse"></div>
-    <div class:list={['h-6 w-44', bar]}></div>
+  <div class="absolute top-12 left-100 flex h-164 w-120 flex-col gap-6 rounded-[--spacing(12)] bg-bg-surface-raised p-8 shadow-[0_0_0_calc(var(--u)*2)_var(--color-accent),0_calc(var(--u)*24)_calc(var(--u)*40)_calc(var(--u)*-18)_var(--color-shadow-drop)]">
+    <div class="flex h-84 items-center justify-center rounded-[--spacing(6)] bg-[#141414] font-serif text-[length:--spacing(38)] leading-[--spacing(38)] font-[300] text-[#d4f25c] italic">Aa</div>
+    <div class="mt-4 h-6 w-76 rounded-pill bg-bg-inverse"></div>
+    <div class:list={['h-6 w-52', bar]}></div>
     <div class="mt-auto h-14 w-40 rounded-pill bg-[#d4f25c]"></div>
   </div>
-  <div class="absolute top-[--spacing(-4)] left-200 flex size-24 items-center justify-center rounded-pill bg-bg-accent text-icon-on-accent outline-[length:--spacing(3)] outline-bg-surface">
+  <div class="absolute top-0 left-206 flex size-26 items-center justify-center rounded-pill bg-bg-accent text-icon-on-accent outline-[length:--spacing(3)] outline-bg-surface">
     <svg class="size-12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6" /></svg>
   </div>
 </div>
