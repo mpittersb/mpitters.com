@@ -20,7 +20,7 @@ export const aiWays: AiWay[] = [
   {
     art: 'sync',
     title: 'One design system, in Figma and in code.',
-    text: 'Agents keep the two in sync. When the system changes, they sweep the Figma file and update every screen. This website has the same tokens and text styles on both sides.',
+    text: 'Agents keep the two in sync. When the system changes, they sweep the Figma file and update every screen.',
   },
   {
     art: 'spec',
