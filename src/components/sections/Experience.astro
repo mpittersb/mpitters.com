@@ -19,7 +19,8 @@ interface Job {
   dates: string;
   company: string;
   role: string;
-  text: string;
+  /** Without it: one-line row (company + role). */
+  text?: string;
   size?: 'large';
 }
 
@@ -78,7 +79,7 @@ const { items = experience, headline = 'From web design *to product.*', cv = sit
                   </div>
                   <div class:list={['flex flex-col gap-4 desktop:col-span-2', large ? 'desktop:pt-8' : 'desktop:pt-4']}>
                     <p class="type-title text-text-primary">{e.role}</p>
-                    <p class="type-body-summary text-text-secondary">{e.text}</p>
+                    {e.text && <p class="type-body-summary text-text-secondary">{e.text}</p>}
                   </div>
                 </div>
               </li>
