@@ -19,11 +19,11 @@ import AiShip from '../art/AiShip.astro';
 import { aiWays } from '../../data/home';
 
 // Each art with its native size (w × h), used to fit it to its panel. fw: share of the panel width it may take
-// (explore: 0.8, its faded outer screens already read as air).
+// (explore: 0.8, its faded outer screens already read as air; spec: 0.78, Matías 2027-01-01).
 const arts = {
   explore: { Art: AiExplore, w: 360, h: 224, fw: 0.8 },
   sync: { Art: AiSync, w: 220, h: 72 },
-  spec: { Art: AiSpec, w: 240, h: 104 },
+  spec: { Art: AiSpec, w: 240, h: 104, fw: 0.78 },
   ship: { Art: AiShip, w: 212, h: 132 },
 };
 ---
