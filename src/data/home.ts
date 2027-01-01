@@ -69,7 +69,8 @@ export const experience = [
 
 /**
  * "Design engineer stack" (Figma 492:2490): the tools of each step, from idea to deploy.
- * Tools and logos are the ones in the product CV (Matías, 2027-01-01), so the two always match; Figma still shows the older set.
+ * Tools and logos: the product CV plus the ones left out of its final version (Figma Weave, Next.js, Astro, Supabase, Convex,
+ *   Cloudflare), Matías 2027-01-01. Figma still shows the older set.
  * `logo`: key in src/assets/logos. `bg`: as in the CV, except white circles, which are bg/surface here (the cards are white).
  */
 interface StackTool {
@@ -92,12 +93,15 @@ export const stackSteps: { title: string; tools: StackTool[] }[] = [
     tools: [
       { name: 'Figma', text: 'Design system & exploration', logo: 'figma-16', bg: '#1e1e1e' },
       { name: 'Claude Design', text: 'Fast visual iterations', logo: 'claude-clay', bg: '#f3e5dc' },
+      { name: 'Figma Weave', text: 'AI visual generation', logo: 'weavy', bg: '#000000' },
     ],
   },
   {
     title: 'Code',
     tools: [
       { name: 'Claude Code', text: 'From brief to code', logo: 'claude', bg: '#d97757' },
+      { name: 'Next.js', text: 'Web apps', logo: 'nextjs', bg: '#000000' },
+      { name: 'Astro', text: 'Content sites', logo: 'astro', bg: 'linear-gradient(135deg, #171361 0%, #241879 40%, #571fa2 100%)' },
       { name: 'Tailwind CSS', text: 'Design tokens in code', logo: 'tailwind', bg: 'var(--color-bg-surface)' },
       { name: 'shadcn/ui', text: 'Accessible components', logo: 'shadcn', bg: '#000000' },
     ],
@@ -106,7 +110,10 @@ export const stackSteps: { title: string; tools: StackTool[] }[] = [
     title: 'Deploy',
     tools: [
       { name: 'GitHub', text: 'Versioning & PRs', logo: 'github', bg: '#141414' },
+      { name: 'Supabase', text: 'Database & auth', logo: 'supabase', bg: '#141414' },
+      { name: 'Convex', text: 'Realtime backend', logo: 'convex-color', bg: '#eeece2' },
       { name: 'Vercel', text: 'Live in production', logo: 'vercel-15', bg: '#141414' },
+      { name: 'Cloudflare', text: 'Domain & DNS', logo: 'cloudflare', bg: '#f38020' },
     ],
   },
 ];

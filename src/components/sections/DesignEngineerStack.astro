@@ -6,7 +6,7 @@
  * Tablet & Tablet L: steps stacked too, each one a row: head on the left (120 wide), tools on the right in columns of 200 or more.
  * Desktop: one row of 4 equal cards, arrows pointing right (each step after the first starts 32 wider: its arrow); inside, as Mobile.
  * Differences with Figma, to stay on the system: step title Heading/LG (29, was 28), step eyebrow Eyebrow (11, was 7),
- *   note Helper (9, was 7), and the same box padding and gap as the other home sections.
+ *   no closing note (Matías, 2027-01-01), and the same box padding and gap as the other home sections.
  */
 import Section from '../layout/Section.astro';
 import Box from '../layout/Box.astro';
@@ -44,7 +44,7 @@ import { stackSteps } from '../../data/home';
                 <ul class="grid flex-1 grid-cols-1 content-start gap-14 tablet:grid-cols-[repeat(auto-fill,minmax(--spacing(200),1fr))] tablet:gap-x-20 desktop:grid-cols-1">
                   {tools.map((tool) => (
                     <li class="flex items-center gap-12">
-                      <span class="flex size-32 shrink-0 items-center justify-center rounded-pill" style={`background-color:${tool.bg}`} aria-hidden="true">
+                      <span class="flex size-32 shrink-0 items-center justify-center rounded-pill" style={`background:${tool.bg}`} aria-hidden="true">
                         <img src={logos[tool.logo]?.src} alt="" class="max-h-16 max-w-16" />
                       </span>
                       <div class="flex min-w-0 flex-col gap-2">
@@ -59,9 +59,6 @@ import { stackSteps } from '../../data/home';
           ))
         }
       </ol>
-      <p class="type-helper px-header-padding py-12 text-text-subtle">
-        The same flow on every project. What this site is built with lives in the footer.
-      </p>
     </Container1920>
   </Box>
 </Section>
