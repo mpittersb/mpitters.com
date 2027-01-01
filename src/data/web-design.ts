@@ -39,57 +39,41 @@ export const webDesign = {
   cv: '/Matias-Pitters-CV-Web-Design.pdf',
 };
 
-/** Cards of "Selected work": the first screen of each site. Order: the two with the strongest visual identity first. */
-export const showcase: { key: WorkKey; image: string; alt: string }[] = [
-  { key: 'surveyhoney', image: 'surv003', alt: 'SurveyHoney home page: orange hexagon shapes around a sign-up form.' },
-  { key: 'sofar', image: 'sofa002', alt: 'Sofar Ocean home page: a blue sea seen from above.' },
-  { key: 'centiment', image: 'cent026', alt: 'Centiment home page: a headline that changes with the audience, and an email form.' },
-  { key: 'finsweet', image: 'fins014', alt: 'Finsweet Scrollbar page: the parts of a scrollbar you can style.' },
-  { key: 'ebertech', image: 'eber031', alt: 'Ebertech software development page.' },
+/** Cards of "Selected work": the El Patio thumbnail of each site (src/assets/works/thumbs). Order: the two with the strongest visual identity first. */
+export const showcase: { key: WorkKey; alt: string }[] = [
+  { key: 'surveyhoney', alt: 'SurveyHoney: orange hexagons and a blue one with a drawn person.' },
+  { key: 'sofar', alt: 'Sofar Ocean: a yellow ocean buoy with solar panels.' },
+  { key: 'centiment', alt: 'Centiment: a smiling woman with a yellow and a blue square over the photo.' },
+  { key: 'finsweet', alt: 'Finsweet Scrollbar: a circle, a bar, a square and a ring in the colours of the logo.' },
+  { key: 'ebertech', alt: 'Ebertech: concentric red diamonds joined by fine lines.' },
 ];
 
-/** Same construction as "How I work with AI": the titles alone tell the story, each with something to check. */
-export const ways = [
+/** Same layout as "How I work with AI" (home): title, what I do and a small drawing, which carries the proof. No links. */
+export const ways: { title: string; text: string; art: 'stages' | 'blocks' | 'motion' | 'code' | 'survey' }[] = [
   {
     title: 'I own the site end to end.',
     text: 'Visual direction, design, build, QA and launch. And the conversation with the client along the way.',
-    proof: { label: 'Finsweet', text: 'Every client project, from stylescape to launch.' },
+    art: 'stages',
   },
   {
     title: 'I hand over a system, not pages.',
     text: 'Components and a CMS the marketing team can use alone. The site grows and still looks like the brand.',
-    proof: {
-      label: 'Appical',
-      text: 'A component library and 18 CMS collections, in three languages.',
-      link: { label: 'Read the case', href: '/case-studies/appical' },
-    },
+    art: 'blocks',
   },
   {
     title: 'Motion is part of the design.',
     text: 'I published 100 Webflow interactions, one by one, for anyone to clone.',
-    proof: {
-      label: 'Webflow community',
-      text: 'My work there has been reused 19,000+ times.',
-      link: { label: 'See the interactions', href: 'https://webflow.com/@masterflowmaker', external: true },
-    },
+    art: 'motion',
   },
   {
     title: 'When Webflow isn’t enough, I use code.',
     text: 'I write HTML, CSS and JavaScript. For React and Next.js, I direct AI agents and review what they build.',
-    proof: {
-      label: 'This website',
-      text: 'Designed in Figma. Built with Astro, Tailwind and Claude Code.',
-      link: { label: 'See the repo', href: 'https://github.com/mpittersb/mpitters.com', external: true },
-    },
+    art: 'code',
   },
   {
     title: 'I ask before I decide.',
     text: 'I asked dancers what decides where they go. Music style and distance came first. That told me what to design for.',
-    proof: {
-      label: 'Social Radar, my own product',
-      text: '80+ dancers surveyed.',
-      link: { label: 'Read the case', href: '/case-studies/social-radar' },
-    },
+    art: 'survey',
   },
 ];
 

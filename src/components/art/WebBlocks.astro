@@ -1,0 +1,25 @@
+---
+/** Artwork · "I hand over a system, not pages": the marketing team drops a library block into a page. 240 × 148. Wireframe, not Appical's real components. No Figma node yet (PENDIENTE). */
+const shadow = 'shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
+const bar = 'rounded-[--spacing(2)] bg-border-divider';
+const box = 'rounded-[--spacing(5)] bg-(--art-bg-muted)';
+---
+
+<div aria-hidden="true" class="relative h-148 w-240 font-sans">
+  <div class:list={['absolute top-0 left-0 flex h-148 w-176 flex-col gap-8 rounded-[--spacing(14)] bg-bg-surface-raised p-12', shadow]}>
+    <div class="flex items-center gap-10">
+      <div class="flex flex-1 flex-col gap-6"><span class="h-8 w-4/5 rounded-[--spacing(3)] bg-text-primary"></span><span class:list={['h-5 w-full', bar]}></span></div>
+      <span class:list={['h-36 w-60', box]}></span>
+    </div>
+    <div class="h-44 rounded-[--spacing(8)] border border-dashed border-border-accent bg-bg-accent-subtle"></div>
+    <div class="grid flex-1 grid-cols-3 gap-6">{[0, 1, 2].map(() => <span class={box}></span>)}</div>
+  </div>
+  <div class:list={['absolute top-44 left-72 flex h-44 w-152 rotate-[-4deg] items-center gap-10 rounded-[--spacing(8)] bg-bg-surface-raised px-10', shadow]}>
+    <span class="size-24 shrink-0 rounded-pill bg-(--art-bg-muted)"></span>
+    <div class="flex flex-1 flex-col gap-6"><span class:list={['h-5 w-full', bar]}></span><span class:list={['h-5 w-2/3', bar]}></span></div>
+  </div>
+  <div class="absolute top-76 left-136 flex items-start">
+    <svg class="size-18 shrink-0 text-text-primary" viewBox="0 0 18 18" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linejoin="round"><path d="M3 2.5 15 8l-5 1.8L8 15z" /></svg>
+    <p class="mt-14 rounded-pill bg-bg-inverse px-10 py-4 text-[length:--spacing(11)] leading-[--spacing(16)] font-[500] whitespace-nowrap text-text-on-accent">Marketing</p>
+  </div>
+</div>

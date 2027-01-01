@@ -1,0 +1,18 @@
+---
+/**
+ * Artwork · "I ask before I decide": the survey of Social Radar, the two answers that came first on top. 240 × 140.
+ * The bars only say first and rest (same length for the two that led, no figures): not a chart of the results. No Figma node yet (PENDIENTE).
+ */
+const shadow = 'shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
+const row = 'flex h-24 items-center rounded-[--spacing(6)] px-10 text-[length:--spacing(12)] leading-[--spacing(16)]';
+---
+
+<div aria-hidden="true" class="relative h-140 w-240 font-sans">
+  <div class:list={['absolute top-0 left-0 flex h-128 w-224 flex-col gap-6 rounded-[--spacing(14)] bg-bg-surface-raised p-12', shadow]}>
+    <p class="pb-2 text-[length:--spacing(12)] leading-[--spacing(16)] font-[500] text-text-primary">What decides where you go?</p>
+    <p class:list={[row, 'w-full bg-bg-accent-subtle font-[500] text-text-primary']}>Music style</p>
+    <p class:list={[row, 'w-full bg-bg-accent-subtle font-[500] text-text-primary']}>Distance</p>
+    <div class="h-12 w-112 rounded-[--spacing(6)] bg-(--art-bg-muted)"></div>
+  </div>
+  <p class:list={['absolute right-0 bottom-0 rounded-pill bg-bg-surface-raised px-12 py-6 text-[length:--spacing(12)] leading-[--spacing(16)] font-[500] whitespace-nowrap text-text-primary', shadow]}>80+ dancers</p>
+</div>

@@ -1,0 +1,22 @@
+---
+/** Artwork · "Motion is part of the design": an easing curve with the trail of a moving dot. 240 × 140. Figure: times his interactions have been reused in the Webflow community. No Figma node yet (PENDIENTE). */
+const shadow = 'shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
+// Points of the curve M24 100 C 84 100, 84 24, 200 24 at t = 0.25, 0.45, 0.65 and its end.
+const at = (t: number) => {
+  const b = (a: number, c: number, d: number, e: number) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * c + 3 * (1 - t) * t * t * d + t ** 3 * e;
+  return [b(24, 84, 84, 200), b(100, 100, 24, 24)];
+};
+const trail = [0.25, 0.45, 0.65, 0.82].map((t, i) => ({ p: at(t), o: 0.12 + i * 0.14 }));
+---
+
+<div aria-hidden="true" class="relative h-140 w-240 font-sans">
+  <div class:list={['absolute top-0 left-0 h-124 w-224 rounded-[--spacing(14)] bg-bg-surface-raised', shadow]}>
+    <svg class="size-full" viewBox="0 0 224 124" fill="none">
+      <path d="M24 24H200M24 62H200M24 100H200" stroke="var(--color-border-divider)" stroke-dasharray="2 4" />
+      <path d="M24 100C84 100 84 24 200 24" stroke="var(--color-text-primary)" stroke-width="2" stroke-linecap="round" />
+      {trail.map(({ p, o }) => <circle cx={p[0]} cy={p[1]} r="8" fill="var(--color-accent)" opacity={o} />)}
+      <circle cx="200" cy="24" r="8" fill="var(--color-accent)" />
+    </svg>
+  </div>
+  <p class:list={['absolute right-0 bottom-0 rounded-pill bg-bg-surface-raised px-12 py-6 text-[length:--spacing(12)] leading-[--spacing(16)] font-[500] whitespace-nowrap text-text-primary', shadow]}>Reused 19,000+ times</p>
+</div>

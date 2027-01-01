@@ -1,0 +1,28 @@
+---
+/** Artwork · "I own the site end to end": the five stages on one line, all done by the same person. 296 × 104. No Figma node yet (PENDIENTE). */
+import { Image } from 'astro:assets';
+import avatar from '../../assets/photos/avatar-matias.png';
+
+const stages = ['Direction', 'Design', 'Build', 'QA', 'Launch'];
+const shadow = 'shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
+---
+
+<div aria-hidden="true" class="relative h-104 w-296 font-sans">
+  <div class="absolute top-15 left-28 h-2 w-240 bg-(--art-border-strong)"></div>
+  <div class="relative flex justify-between">
+    {
+      stages.map((s, i) => (
+        <div class="flex w-56 flex-col items-center gap-8">
+          <div class:list={['flex size-32 items-center justify-center rounded-pill', shadow, i === 4 ? 'bg-bg-accent text-icon-on-accent' : 'bg-bg-surface-raised text-icon-strong']}>
+            <svg class="size-12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6" /></svg>
+          </div>
+          <p class:list={['text-[length:--spacing(12)] leading-[--spacing(16)]', i === 4 ? 'font-[500] text-text-primary' : 'text-text-tertiary']}>{s}</p>
+        </div>
+      ))
+    }
+  </div>
+  <div class:list={['absolute bottom-0 left-1/2 flex -translate-x-1/2 items-center gap-8 rounded-pill bg-bg-surface-raised py-4 pr-12 pl-4', shadow]}>
+    <Image src={avatar} alt="" width={48} height={48} class="size-24 rounded-pill object-cover" />
+    <p class="text-[length:--spacing(12)] leading-[--spacing(16)] font-[500] whitespace-nowrap text-text-primary">One owner</p>
+  </div>
+</div>
