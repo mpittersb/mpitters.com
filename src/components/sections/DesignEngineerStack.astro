@@ -45,11 +45,7 @@ import { stackSteps } from '../../data/home';
                   {tools.map((tool) => (
                     <li class="flex items-center gap-12">
                       <span class="flex size-32 shrink-0 items-center justify-center rounded-pill" style={`background-color:${tool.bg}`} aria-hidden="true">
-                        {tool.logo ? (
-                          <img src={logos[tool.logo]?.src} alt="" class="max-h-16 max-w-16" />
-                        ) : (
-                          <span class="type-label text-text-on-accent">{tool.mark}</span>
-                        )}
+                        <img src={logos[tool.logo]?.src} alt="" class="max-h-16 max-w-16" />
                       </span>
                       <div class="flex min-w-0 flex-col gap-2">
                         <p class="type-title font-[500] text-text-primary">{tool.name}</p>

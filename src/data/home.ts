@@ -68,44 +68,45 @@ export const experience = [
 ];
 
 /**
- * "Design engineer stack" (Figma 492:2490): the tools of each step, from idea to deploy. Copy from Figma (Matías, 2026-12-05).
- * `logo`: key in src/assets/logos. Without it, `mark` is drawn as a monogram (Zoah: PENDIENTE, its logo file).
+ * "Design engineer stack" (Figma 492:2490): the tools of each step, from idea to deploy.
+ * Tools and logos are the ones in the product CV (Matías, 2027-01-01), so the two always match; Figma still shows the older set.
+ * `logo`: key in src/assets/logos. `bg`: as in the CV, except white circles, which are bg/surface here (the cards are white).
  */
 interface StackTool {
   name: string;
   text: string;
   bg: string;
-  logo?: string;
-  mark?: string;
+  logo: string;
 }
 
 export const stackSteps: { title: string; tools: StackTool[] }[] = [
   {
     title: 'Idea',
-    tools: [{ name: 'Linear', text: 'From idea to ready for dev', logo: 'linear', bg: '#5e6ad2' }],
+    tools: [
+      { name: 'Linear', text: 'From idea to ready for dev', logo: 'linear', bg: '#5e6ad2' },
+      { name: 'PostHog', text: 'Insights from real usage', logo: 'posthog', bg: 'var(--color-bg-surface)' },
+    ],
   },
   {
     title: 'Design',
     tools: [
       { name: 'Figma', text: 'Design system & exploration', logo: 'figma-16', bg: '#1e1e1e' },
-      { name: 'Claude Design', text: 'Fast visual iterations', logo: 'claude', bg: '#d97757' },
-      { name: 'Zoah', text: 'Design that ships', mark: 'Zo', bg: '#6b54f2' },
+      { name: 'Claude Design', text: 'Fast visual iterations', logo: 'claude-clay', bg: '#f3e5dc' },
     ],
   },
   {
     title: 'Code',
     tools: [
       { name: 'Claude Code', text: 'From brief to code', logo: 'claude', bg: '#d97757' },
-      { name: 'Codex', text: 'Second pair of hands', logo: 'codex', bg: '#141414' },
-      { name: 'Visual Studio Code', text: 'Review & ship', logo: 'vscode', bg: '#007acc' },
+      { name: 'Tailwind CSS', text: 'Design tokens in code', logo: 'tailwind', bg: 'var(--color-bg-surface)' },
+      { name: 'shadcn/ui', text: 'Accessible components', logo: 'shadcn', bg: '#000000' },
     ],
   },
   {
     title: 'Deploy',
     tools: [
       { name: 'GitHub', text: 'Versioning & PRs', logo: 'github', bg: '#141414' },
-      { name: 'Supabase', text: 'Data & auth', logo: 'supabase', bg: '#1c1c1c' },
-      { name: 'Vercel', text: 'Live in production', logo: 'vercel', bg: '#000000' },
+      { name: 'Vercel', text: 'Live in production', logo: 'vercel-15', bg: '#141414' },
     ],
   },
 ];

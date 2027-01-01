@@ -75,7 +75,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 |---|---|---|
 | `Nav` | Nav 352:7016 | — |
 | `HowIWorkWithAI` | Sin nodo en Figma (**PENDIENTE**) | Home, después de los casos (2026-12-30). Cuatro formas de trabajar con IA (ideas de Matías), cada una con una prueba. Textos en `src/data/home.ts` |
-| `DesignEngineerStack` | Design engineer stack 492:2490 (solo Desktop; Tablet y Mobile **PENDIENTE** en Figma) | Home, después de How I work with AI (2027-01-01). Herramientas por paso: idea, diseño, código, deploy. Sustituye a los logos de las tarjetas de la home. Datos en `src/data/home.ts`. Logo de Zoah **PENDIENTE** (monograma) |
+| `DesignEngineerStack` | Design engineer stack 492:2490 (solo Desktop; Tablet y Mobile **PENDIENTE** en Figma) | Home, después de How I work with AI (2027-01-01). Herramientas por paso: idea, diseño, código, deploy. Sustituye a los logos de las tarjetas de la home. Datos en `src/data/home.ts`. Herramientas y logos: los del CV de producto |
 | `Experience` | Sin nodo en Figma (**PENDIENTE**) | Home, después de How I work with AI (2026-12-30). Trayectoria del CV, CV en PDF (`public/Matias-Pitters-CV.pdf`) y email. Textos en `src/data/home.ts` |
 | `Hero` | Hero 352:6334 (Desktop / Tablet / Mobile) | Interpolación Mobile 390→640 con `clamp()` y unidades de contenedor |
 | `WorkCardFeatured` | Work card · Centiment 352:7249 | Horizontal solo ≥1440 (D4) |
