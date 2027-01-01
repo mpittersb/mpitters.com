@@ -3,6 +3,7 @@
  * Section box (brief §10.1): background + radius/box, NO padding (padding lives in Container1920).
  *
  * - surface="gray"    → bg/surface (default)
+ * - surface="raised"  → bg/surface-raised (white): for a section whose inner cards are gray (Experience)
  * - surface="outline" → no fill, 1px dashed border/divider that does not take layout space (brief §10.3.4)
  * - surface="brand-webflow" → bg/brand-webflow (Home Webflow card, Figma 502:2088)
  * - flat              → corners that sit under a BlockLabel with Placement=Corner are square (brief §10.2)
@@ -11,7 +12,7 @@ import type { HTMLAttributes } from 'astro/types';
 
 type Corner = 'tl' | 'tr' | 'bl' | 'br';
 type Props = HTMLAttributes<'div'> & {
-  surface?: 'gray' | 'outline' | 'brand-webflow';
+  surface?: 'gray' | 'raised' | 'outline' | 'brand-webflow';
   flat?: Corner[];
   as?: 'div' | 'article' | 'section';
 };
@@ -30,6 +31,7 @@ const flatClass: Record<Corner, string> = {
   class:list={[
     'relative rounded-box',
     surface === 'gray' && 'bg-bg-surface',
+    surface === 'raised' && 'bg-bg-surface-raised',
     surface === 'brand-webflow' && 'bg-bg-brand-webflow',
     surface === 'outline' && 'outline-[length:--spacing(1)] -outline-offset-[--spacing(1)] outline-dashed outline-border-divider',
     flat.map((c) => flatClass[c]),
