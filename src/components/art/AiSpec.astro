@@ -1,34 +1,34 @@
 ---
 /**
- * Artwork · "Every feature starts with a spec": spec, plan and tasks as a stack, the current step in front and the done ones
- * fading behind it (like a change history). 220 × 124.
- * No Figma node yet (PENDIENTE). Raw hex (artwork palette, not tokens): green #1fb57a for the step in progress.
+ * Artwork · "Every feature starts with a spec": spec, plan and tasks as a cascade (like a change history), each card
+ * 12 right and 22 down from the one behind, same width; the current step in front, the done ones fading behind. 240 × 104.
+ * No Figma node yet (PENDIENTE). Raw hex (artwork palette, not tokens): green #1fb57a / #157c54 for the step in progress.
  */
-const card = 'absolute flex items-center gap-10 rounded-[--spacing(14)] bg-bg-surface-raised px-12 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
-const check = '<svg class="size-10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6" /></svg>';
+const card = 'absolute flex w-216 gap-10 rounded-[--spacing(14)] bg-bg-surface-raised px-10 shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
+const check = '<svg class="size-12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-6" /></svg>';
 const behind = [
-  { name: 'Spec', pos: 'top-0 left-24 w-172 h-44 opacity-45' },
-  { name: 'Plan', pos: 'top-28 left-12 w-196 h-48 opacity-75' },
+  { name: 'Spec', pos: 'top-0 left-0', tone: 'text-text-subtle' },
+  { name: 'Plan', pos: 'top-22 left-12', tone: 'text-text-primary' },
 ];
 ---
 
-<div aria-hidden="true" class="relative h-124 w-220 font-sans">
+<div aria-hidden="true" class="relative h-104 w-240 font-sans">
   {
-    behind.map(({ name, pos }) => (
-      <div class:list={[card, pos, 'items-start pt-8']}>
+    behind.map(({ name, pos, tone }) => (
+      <div class:list={[card, pos, 'h-48 items-start pt-5']}>
         <div class="flex size-20 shrink-0 items-center justify-center rounded-pill bg-(--art-bg-muted) text-text-tertiary" set:html={check} />
-        <p class="flex-1 text-[length:--spacing(13)] leading-[--spacing(20)] font-[500] text-text-secondary">{name}</p>
-        <p class="rounded-pill bg-bg-surface px-8 py-2 text-[length:--spacing(11)] leading-[--spacing(16)] text-text-tertiary">Done</p>
+        <p class:list={['flex-1 text-[length:--spacing(13)] leading-[--spacing(20)] font-[500]', tone]}>{name}</p>
+        <p class="rounded-pill bg-bg-surface px-8 text-[length:--spacing(11)] leading-[--spacing(20)] text-text-tertiary">Done</p>
       </div>
     ))
   }
-  <div class:list={[card, 'top-60 left-0 h-64 w-220']}>
+  <div class:list={[card, 'top-44 left-24 h-56 items-center']}>
     <div class="flex size-28 shrink-0 items-center justify-center rounded-pill bg-bg-inverse text-text-on-accent">
       <svg class="size-12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m1.5 2.5 3.5 3.5-3.5 3.5M7 9.5h3.5" /></svg>
     </div>
     <div class="flex flex-1 flex-col">
       <p class="text-[length:--spacing(13)] leading-[--spacing(18)] font-[500] text-text-primary">Tasks</p>
-      <p class="text-[length:--spacing(11)] leading-[--spacing(16)] text-text-tertiary">Agents · 4 of 6</p>
+      <p class="text-[length:--spacing(11)] leading-[--spacing(16)] whitespace-nowrap text-text-tertiary">Agents · 4 of 6</p>
     </div>
     <p class="flex items-center gap-5 rounded-pill bg-(--art-bg-success-subtle) px-8 py-2 text-[length:--spacing(11)] leading-[--spacing(16)] font-[500] text-[#157c54]">
       <span class="size-5 rounded-pill bg-[#1fb57a]"></span>Building

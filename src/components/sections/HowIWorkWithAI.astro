@@ -1,18 +1,17 @@
 ---
 /**
  * Home "How I work with AI" (cards proposal 2027-01-01, no Figma node yet: PENDIENTE). Sits after the case studies.
- * Section header + one white card per way of working: title · what I do · optional link, and a small artwork in a grey panel below.
+ * Section header + one white card per way of working: title · what I do (no links, Matías 2027-01-01), and a small artwork in a grey panel below.
  * Hierarchy (Matías 2027-01-01): title Body/XL at weight 500, line height 23 (sans) over body Body/LG (13 on every mode),
  *   so the title leads clearly; gap 8. Body/Summary (15 on Desktop) sat too close to the 17 title.
- * Grid: 1 column on Mobile, 2 from Tablet, one row of 4 from Desktop. Text block: padding 12; link 8 further down.
+ * Grid: 1 column on Mobile, 2 from Tablet, one row of 4 from Desktop. Text block: padding 12.
  * Panel: 208 tall · Desktop 200. Arts at native size (about 200 × 125, a third of the panel area),
- *   0.75 on Desktop below `wide:` where the panel is narrower than the art.
+ *   0.8 on Desktop (0.62 below `wide:`) so they breathe in the one-row layout.
  */
 import Section from '../layout/Section.astro';
 import Box from '../layout/Box.astro';
 import Container1920 from '../layout/Container1920.astro';
 import SectionHeader from '../ui/SectionHeader.astro';
-import TextLink from '../ui/TextLink.astro';
 import ArtScale from '../art/ArtScale.astro';
 import AiExplore from '../art/AiExplore.astro';
 import AiSync from '../art/AiSync.astro';
@@ -29,17 +28,16 @@ const arts = { explore: AiExplore, sync: AiSync, spec: AiSpec, ship: AiShip };
     <SectionHeader eyebrow="How I work with AI" headline="Agentic design, agentic development, *human ownership.*" />
     <ul class="grid grid-cols-1 gap-gap tablet:grid-cols-2 desktop:grid-cols-4">
       {
-        aiWays.map(({ art, title, text, link }) => {
+        aiWays.map(({ art, title, text }) => {
           const Art = arts[art];
           return (
             <li class="flex min-w-0 flex-col justify-between gap-gap rounded-box bg-bg-surface-raised p-gap">
               <div class="flex flex-col items-start gap-8 p-12">
                 <h3 class="type-body-xl leading-[--spacing(23)] font-[500] text-balance text-text-primary">{title}</h3>
                 <p class="type-body-lg text-text-secondary">{text}</p>
-                {link && <TextLink {...link} class="mt-8" />}
               </div>
               <div class="flex h-208 items-center justify-center overflow-hidden rounded-inner bg-bg-surface desktop:h-200">
-                <div class="desktop:max-wide:[zoom:0.75]"><ArtScale scale={art === 'explore' ? 0.62 : 1}><Art /></ArtScale></div>
+                <div class="desktop:[zoom:0.8] desktop:max-wide:[zoom:0.62]"><ArtScale scale={art === 'explore' ? { mobile: 0.62, desktop: 0.52 } : 1}><Art /></ArtScale></div>
               </div>
             </li>
           );

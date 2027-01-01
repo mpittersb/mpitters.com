@@ -9,7 +9,6 @@ interface AiWay {
   art: 'explore' | 'sync' | 'spec' | 'ship';
   title: string;
   text: string;
-  link?: { label: string; href: string; external: boolean };
 }
 
 export const aiWays: AiWay[] = [
@@ -22,7 +21,6 @@ export const aiWays: AiWay[] = [
     art: 'sync',
     title: 'One design system, in Figma and in code.',
     text: 'Agents keep the two in sync. When the system changes, they sweep the Figma file and update every screen. This website has the same tokens and text styles on both sides.',
-    link: { label: 'See the repo', href: 'https://github.com/mpittersb/mpitters.com', external: true },
   },
   {
     art: 'spec',
@@ -33,7 +31,6 @@ export const aiWays: AiWay[] = [
     art: 'ship',
     title: 'I take it to production.',
     text: 'Prototypes and real products, built with Claude Code on shadcn/ui components. I review them in the browser and in the code. I decide what ships. Social Radar: 3,500+ visitors a month.',
-    link: { label: 'Visit the product', href: 'https://socialradar.dance', external: true },
   },
 ];
 
