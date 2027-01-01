@@ -25,6 +25,7 @@ import { surveyBuilder as cs } from '../../data/centiment-cases';
   <StoryChapter {...cs.types}><QuestionTypesGrid /></StoryChapter>
   <StoryChapter {...cs.logic}><div class="rounded-box bg-bg-surface p-gap"><LogicRule /></div></StoryChapter>
   <StoryChapter headline={cs.cases.headline} text={cs.cases.text}><StoryList items={cs.cases.list} /></StoryChapter>
+  <StoryChapter headline={cs.logicPlace.headline} text={cs.logicPlace.text}><StoryList items={cs.logicPlace.list} /></StoryChapter>
   <StoryChapter {...cs.others} />
   <StoryChapter {...cs.release} />
   <StoryChapter {...cs.outcome} />

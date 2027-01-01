@@ -4,6 +4,7 @@
  * One subject per case, chosen by what the job offers ask for (Matías, 2026-12-30): permissions · depth for expert users · running a design system.
  * Every case answers three questions (Matías, 2026-12-30): what I decided, how I worked with others, what changed after.
  * PENDIENTE (Matías): results after launch. Collaboration is live (Matías, 2026-12-30), without usage data; the builder became a new subscription line (Matías, 2026-12-30), without figures yet.
+ * Admin+, pricing and where logic lives: Matías's answers (MPI-50, 2027-01-01) and the alternatives on his FigJam boards.
  * Headlines use *asterisks* around the italic accent fragment (brief §11.1.2); \n = line break.
  */
 export interface CaseLink {
@@ -119,6 +120,14 @@ export const collaboration = {
       'Pick a role to see its rules.',
     ],
   },
+  removed: {
+    headline: 'We removed a role to keep the model easy to learn.',
+    text: [
+      'The first model had one more role in the organisation, Admin+. It let the owner hand full control of the organisation to someone else, billing and contacts included.',
+      'The need was real. But people already had to tell owner, admin and member apart, and a fourth role was too much to hold in your head.',
+      'So we kept the need and dropped the role. An admin can also be given billing, contacts or both. Inside the organisation there are still only three roles to learn.',
+    ],
+  },
   edges: {
     headline: 'The edge cases were the real design.',
     text: [
@@ -131,12 +140,24 @@ export const collaboration = {
       { title: 'What if I work with two companies?', text: 'One person can belong to several organisations.' },
     ],
   },
+  pricing: {
+    headline: 'The price follows the answers a team collects.',
+    text: [
+      'A new model for teams changes what you can charge for. That took a lot of debate. We started with two options and tested them on the same case, a consultant who works with several clients.',
+      'Both put a price on what we wanted people to do more of. Invite someone, or open another workspace.',
+      'So the price follows use, counted in the responses an organisation collects. Seats still count, but less. The more a team builds, the more it collects, and that is where Centiment grows.',
+    ],
+    list: [
+      { title: 'Per account', text: 'Dropped. Easy to manage and to budget. But every client you invite to edit is one more seat to pay.' },
+      { title: 'Per workspace', text: 'Dropped. Each project carries its own cost. But three clients mean three workspaces to pay for.' },
+      { title: 'Per response', text: 'Built. You can create as many surveys and workspaces as you want. You pay for the answers you get.' },
+    ],
+  },
   others: {
     headline: 'The hard part was not design.',
     text: [
       'The product already had its own access logic, and the new model had to replace it. The structure was a shared call with the engineering leads.',
       'I drove those conversations. I pushed back when a new feature request bent the model, and brought clear decisions so nobody had to guess what a role meant.',
-      'It touched revenue too, so pricing had to change with it. That took a lot of debate.',
     ],
   },
   outcome: {
@@ -153,7 +174,13 @@ export type Permission = 'yes' | 'limited' | 'no';
 export const roleActions = ['Use themes', 'Create themes', 'Edit themes', 'Add, manage and remove contacts', 'Use contacts', 'Work with email collectors'];
 export const roles: { name: string; rules: { access: Permission; note: string }[] }[] = [
   { name: 'Owner', rules: roleActions.map(() => ({ access: 'yes', note: 'Yes' })) },
-  { name: 'Admin', rules: roleActions.map(() => ({ access: 'yes', note: 'Yes' })) },
+  {
+    name: 'Admin',
+    // Managing contacts is a permission added to an admin, not part of the role (Matías, 2027-01-01).
+    rules: roleActions.map((action) =>
+      action === 'Add, manage and remove contacts' ? { access: 'limited', note: 'If given access' } : { access: 'yes', note: 'Yes' },
+    ),
+  },
   {
     name: 'Member',
     rules: [
@@ -258,6 +285,20 @@ export const surveyBuilder = {
       { title: 'Display logic', text: 'Show a question, or a single option, only to some people.' },
       { title: 'Carry forward', text: 'Reuse the options someone picked in a later question.' },
       { title: 'Quotas', text: 'Stop when a group has enough answers.' },
+    ],
+  },
+  logicPlace: {
+    headline: 'All that logic needed one place to live.',
+    text: [
+      'Some rules belong to one question. Others run across the whole survey. We sketched four places to put them.',
+      'Two things told them apart. Can you reach a question’s logic from the question? And can you check every rule in one place?',
+      'Only the fourth did both, so that is the one we built. Logic is a heavy task, and it gets a full screen of its own.',
+    ],
+    list: [
+      { title: '1. Everything in the left panel', text: 'Dropped. One place for all of it, but the panel was overloaded and a question’s own logic stayed hidden.' },
+      { title: '2. Split between the left and right panels', text: 'Dropped. A question’s logic was easy to reach, but there were two places to check.' },
+      { title: '3. A full-screen modal', text: 'Dropped. Space to think and one place to check, but a question’s own logic stayed hidden.' },
+      { title: '4. The same modal, also opened from the question', text: 'Built. The right panel of each question takes you to its logic, in the same place as the rest.' },
     ],
   },
   others: {
