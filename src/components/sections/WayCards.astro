@@ -1,0 +1,77 @@
+---
+/**
+ * "Way cards": a section of ways of working. Layout of the home "How I work with AI" (2027-01-01, no Figma node yet: PENDIENTE),
+ * shared with "How I work" of /web-design (Matías, 2027-01-01). Used through HowIWorkWithAI and HowIWork.
+ * On white (Box surface="plain", with its own air above and below; Matías 2027-01-01): grey cards, white art panels.
+ * Section header + one grey card per way of working: title · what I do (no links, Matías 2027-01-01), and a small artwork in a panel below.
+ * Hierarchy (Matías 2027-01-01): title Body/XL at weight 500, line height 23 (sans) over body Body/LG (13 on every mode),
+ *   so the title leads clearly; gap 8. Body/Summary (15 on Desktop) sat too close to the 17 title.
+ * Grid: 1 column on Mobile, 2 from Tablet. Desktop: one row of 4; with five cards, a row of 3 and a row of 2
+ *   (on Tablet the fifth takes the whole row). Text block: padding 12.
+ * Panel: 208 tall · Desktop 200. Air around the art (Matías 2027-01-01): a small inline script scales each art to at most
+ *   60% of its panel's width and 70% of its height (never above native size), at any viewport width. Without JS: 0.6.
+ */
+import Section from '../layout/Section.astro';
+import Box from '../layout/Box.astro';
+import Container1920 from '../layout/Container1920.astro';
+import SectionHeader from '../ui/SectionHeader.astro';
+
+interface Props {
+  eyebrow: string;
+  /** Headline with the *italic* fragment. */
+  headline: string;
+  /** Each art with its native size (w × h), used to fit it to its panel. fw: share of the panel width it may take (0.6 by default). */
+  items: { title: string; text: string; art: { Art: any; w: number; h: number; fw?: number } }[];
+}
+
+const { eyebrow, headline, items } = Astro.props;
+const five = items.length === 5;
+---
+
+<Section aria-label={eyebrow}>
+<Box surface="plain">
+  <Container1920 class="flex flex-col gap-gap">
+    <SectionHeader eyebrow={eyebrow} headline={headline} />
+    <ul class:list={['grid grid-cols-1 gap-gap tablet:grid-cols-2', five ? 'desktop:grid-cols-6' : 'desktop:grid-cols-4']}>
+      {
+        items.map(({ art: { Art, w, h, fw = 0.6 }, title, text }, i) => (
+            <li
+              class:list={[
+                'flex min-w-0 flex-col justify-between gap-gap rounded-box bg-bg-surface p-gap',
+                five && (i < 3 ? 'desktop:col-span-2' : 'desktop:col-span-3'),
+                five && i === 4 && 'tablet:max-desktop:col-span-2',
+              ]}
+            >
+              <div class="flex flex-col items-start gap-8 p-12">
+                <h3 class="type-body-xl leading-[--spacing(23)] font-[500] text-balance text-text-primary">{title}</h3>
+                <p class="type-body-lg text-text-secondary">{text}</p>
+              </div>
+              <div class="flex h-208 items-center justify-center overflow-hidden rounded-inner bg-bg-surface-raised desktop:h-200">
+                <div data-art-fit data-w={w} data-h={h} data-fw={fw} class="shrink-0 [zoom:0.6]"><Art /></div>
+              </div>
+            </li>
+        ))
+      }
+    </ul>
+  </Container1920>
+</Box>
+</Section>
+
+<script is:inline>
+  // Fit every art to its panel: at most data-fw of the panel width (0.6 by default) and FIT_H of its height, never above 1.
+  // Runs on load and whenever a panel changes size, so the art keeps the same air at any viewport width.
+  {
+        const FIT_H = 0.7;
+    const fit = (el) => {
+      const panel = el.parentElement;
+      const k = Math.min((panel.clientWidth * el.dataset.fw) / el.dataset.w, (panel.clientHeight * FIT_H) / el.dataset.h, 1);
+      el.style.zoom = k.toFixed(3);
+    };
+    const arts = document.querySelectorAll('[data-art-fit]');
+    const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target.firstElementChild)));
+    arts.forEach((el) => {
+      fit(el);
+      ro.observe(el.parentElement);
+    });
+  }
+</script>

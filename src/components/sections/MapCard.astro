@@ -1,6 +1,6 @@
 ---
 /**
- * Home "How I work · Map" (Figma "Map card" 352:7346 and the Home artboards; brief §6.4).
+ * Home and /web-design "Remote" (Figma: "How I work · Map", Figma "Map card" 352:7346 and the Home artboards; brief §6.4).
  * Desktop & Tablet L: "Section header" (forced to the Desktop Layout mode in Figma) + world map 868×347,
  * centred and cropped by the box (never scaled, §14.1.9).
  * Tablet & Mobile: no map, country pills that wrap (gap 6).
@@ -31,7 +31,7 @@ const pinGroups: { label: string; at: [number, number]; codes: string[] }[] = [
 const byCode = Object.fromEntries(countries.map((c) => [c.code, c]));
 ---
 
-<Section aria-label="How I work">
+<Section aria-label="Remote work">
   <Box>
     <Container1920 class="flex flex-col gap-28 pt-20 tablet-l:gap-0 tablet:pt-40 tablet-l:pt-gap">
       <!-- Header: text at the standard section inset (px-header-padding, like SectionHeader); vertical: Mobile 12 · Tablet 0 · Tablet L / Desktop 28 -->

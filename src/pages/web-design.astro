@@ -9,7 +9,8 @@ import WorkCardFeatured from '../components/sections/WorkCardFeatured.astro';
 import HowIWork from '../components/sections/HowIWork.astro';
 import WebflowCard from '../components/sections/WebflowCard.astro';
 import Experience from '../components/sections/Experience.astro';
-import { webDesign, ways, experience } from '../data/web-design';
+import MapCard from '../components/sections/MapCard.astro';
+import { webDesign, experience } from '../data/web-design';
 
 const appical = (await getEntry('work', 'appical'))!;
 ---
@@ -20,7 +21,8 @@ const appical = (await getEntry('work', 'appical'))!;
   <Section aria-label="Case study">
     <WorkCardFeatured entry={appical} {...webDesign.appical} art="page" tools />
   </Section>
-  <HowIWork {...webDesign.ways} items={ways} />
+  <HowIWork />
   <WebflowCard />
   <Experience headline={webDesign.experience.headline} items={experience} cv={webDesign.cv} other={{ label: 'Product work', href: '/' }} />
+  <MapCard />
 </PageLayout>

@@ -1,0 +1,18 @@
+---
+/** Artwork · "When Webflow isn't enough, I use code": a small code editor in front of the Webflow mark. 248 × 132. Raw hex (artwork palette, not tokens): editor #141414 and its syntax colours. No Figma node yet (PENDIENTE). */
+import WebflowMark from '../../assets/logos/webflow-mark-40.svg';
+
+const shadow = 'shadow-[0_0_0_calc(var(--u)*1)_var(--color-shadow-ring),0_calc(var(--u)*10)_calc(var(--u)*20)_calc(var(--u)*-14)_var(--color-shadow-drop)]';
+---
+
+<div aria-hidden="true" class="relative h-132 w-248">
+  <div class:list={['absolute top-0 left-0 flex size-72 items-start justify-start rounded-[--spacing(20)] bg-bg-surface-raised p-14 text-bg-brand-webflow', shadow]}><WebflowMark class="size-32" /></div>
+  <div class="absolute right-0 bottom-0 h-104 w-208 rounded-[--spacing(14)] bg-[#141414] p-14 shadow-[0_calc(var(--u)*16)_calc(var(--u)*28)_calc(var(--u)*-16)_var(--color-shadow-drop)]">
+    <div class="flex gap-4">{[0, 1, 2].map(() => <span class="size-6 rounded-pill bg-[#ffffff]/25"></span>)}</div>
+    <div class="mt-12 font-mono text-[length:--spacing(11)] leading-[--spacing(18)] whitespace-pre text-[#ffffff]">
+      <p><span class="text-[#d4f25c]">.card:hover</span> {'{'}</p>
+      <p>  <span class="text-[#ffffff]/60">transform:</span> scale(1.03);</p>
+      <p>{'}'}</p>
+    </div>
+  </div>
+</div>
