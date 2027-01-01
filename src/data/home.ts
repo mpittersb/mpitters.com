@@ -113,7 +113,7 @@ export const stackSteps: { title: string; tools: StackTool[] }[] = [
       { name: 'Supabase', text: 'Database & auth', logo: 'supabase', bg: '#141414' },
       { name: 'Convex', text: 'Realtime backend', logo: 'convex-color', bg: '#eeece2' },
       { name: 'Vercel', text: 'Live in production', logo: 'vercel-15', bg: '#141414' },
-      { name: 'Cloudflare', text: 'Domain & DNS', logo: 'cloudflare', bg: '#f38020' },
+      { name: 'Cloudflare', text: 'Workers, domain & DNS', logo: 'cloudflare', bg: '#f38020' },
     ],
   },
 ];
