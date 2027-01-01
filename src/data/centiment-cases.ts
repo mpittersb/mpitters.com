@@ -141,16 +141,16 @@ export const collaboration = {
     ],
   },
   pricing: {
-    headline: 'The price follows the answers a team collects.',
+    headline: 'The price follows the value, and the value is in the answers.',
     text: [
-      'A new model for teams changes what you can charge for. That took a lot of debate. We started with two options and tested them on the same case, a consultant who works with several clients.',
-      'Both put a price on what we wanted people to do more of. Invite someone, or open another workspace.',
-      'So the price follows use, counted in the responses an organisation collects. Seats still count, but less. The more a team builds, the more it collects, and that is where Centiment grows.',
+      'A new model for teams changes what you can charge for. That took a lot of debate. We looked at charging per account and per workspace, using the same case, a consultant who works with several clients.',
+      'The better question was where the value is. Nobody runs a survey to have a workspace. They run it for the results.',
+      'So the price follows use, counted in the responses an organisation collects. The more a team builds, the more it collects, and that is where Centiment grows too.',
     ],
     list: [
-      { title: 'Per account', text: 'Dropped. Easy to manage and to budget. But every client you invite to edit is one more seat to pay.' },
-      { title: 'Per workspace', text: 'Dropped. Each project carries its own cost. But three clients mean three workspaces to pay for.' },
-      { title: 'Per response', text: 'Built. You can create as many surveys and workspaces as you want. You pay for the answers you get.' },
+      { title: 'Responses', text: 'The main measure. You pay for the results you get.' },
+      { title: 'Seats', text: 'They count too, but less.' },
+      { title: 'Surveys and workspaces', text: 'No limit. A team creates as many as it needs.' },
     ],
   },
   others: {
@@ -176,10 +176,15 @@ export const roles: { name: string; rules: { access: Permission; note: string }[
   { name: 'Owner', rules: roleActions.map(() => ({ access: 'yes', note: 'Yes' })) },
   {
     name: 'Admin',
-    // Managing contacts is a permission added to an admin, not part of the role (Matías, 2027-01-01).
-    rules: roleActions.map((action) =>
-      action === 'Add, manage and remove contacts' ? { access: 'limited', note: 'If given access' } : { access: 'yes', note: 'Yes' },
-    ),
+    // Managing contacts is a permission added to an admin. Without it, they can still use their own contacts (Matías, 2027-01-01).
+    rules: [
+      { access: 'yes', note: 'Yes' },
+      { access: 'yes', note: 'Yes' },
+      { access: 'yes', note: 'Yes' },
+      { access: 'limited', note: 'If given access' },
+      { access: 'limited', note: 'Their own' },
+      { access: 'yes', note: 'Yes' },
+    ],
   },
   {
     name: 'Member',
