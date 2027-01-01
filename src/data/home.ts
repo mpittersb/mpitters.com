@@ -66,3 +66,46 @@ export const experience = [
     text: 'Freelance through Toptal and Upwork, NV Interactive in New Zealand and jobandtalent in Spain.',
   },
 ];
+
+/**
+ * "Design engineer stack" (Figma 492:2490): the tools of each step, from idea to deploy. Copy from Figma (Matías, 2026-12-05).
+ * `logo`: key in src/assets/logos. Without it, `mark` is drawn as a monogram (Zoah: PENDIENTE, its logo file).
+ */
+interface StackTool {
+  name: string;
+  text: string;
+  bg: string;
+  logo?: string;
+  mark?: string;
+}
+
+export const stackSteps: { title: string; tools: StackTool[] }[] = [
+  {
+    title: 'Idea',
+    tools: [{ name: 'Linear', text: 'From idea to ready for dev', logo: 'linear', bg: '#5e6ad2' }],
+  },
+  {
+    title: 'Design',
+    tools: [
+      { name: 'Figma', text: 'Design system & exploration', logo: 'figma-16', bg: '#1e1e1e' },
+      { name: 'Claude Design', text: 'Fast visual iterations', logo: 'claude', bg: '#d97757' },
+      { name: 'Zoah', text: 'Design that ships', mark: 'Zo', bg: '#6b54f2' },
+    ],
+  },
+  {
+    title: 'Code',
+    tools: [
+      { name: 'Claude Code', text: 'From brief to code', logo: 'claude', bg: '#d97757' },
+      { name: 'Codex', text: 'Second pair of hands', logo: 'codex', bg: '#141414' },
+      { name: 'Visual Studio Code', text: 'Review & ship', logo: 'vscode', bg: '#007acc' },
+    ],
+  },
+  {
+    title: 'Deploy',
+    tools: [
+      { name: 'GitHub', text: 'Versioning & PRs', logo: 'github', bg: '#141414' },
+      { name: 'Supabase', text: 'Data & auth', logo: 'supabase', bg: '#1c1c1c' },
+      { name: 'Vercel', text: 'Live in production', logo: 'vercel', bg: '#000000' },
+    ],
+  },
+];
