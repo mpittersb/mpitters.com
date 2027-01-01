@@ -5,13 +5,15 @@
  * - surface="gray"    → bg/surface (default)
  * - surface="outline" → no fill, 1px dashed border/divider that does not take layout space (brief §10.3.4)
  * - surface="brand-webflow" → bg/brand-webflow (Home Webflow card, Figma 502:2088)
+ * - surface="plain"   → no fill: the section sits on bg/page (Home "How I work with AI", Matías 2027-01-01). With no edge to
+ *   separate it, it takes its own air above and below: 40 · Tablet 56 · Desktop 80. PENDIENTE (Figma).
  * - flat              → corners that sit under a BlockLabel with Placement=Corner are square (brief §10.2)
  */
 import type { HTMLAttributes } from 'astro/types';
 
 type Corner = 'tl' | 'tr' | 'bl' | 'br';
 type Props = HTMLAttributes<'div'> & {
-  surface?: 'gray' | 'outline' | 'brand-webflow';
+  surface?: 'gray' | 'outline' | 'brand-webflow' | 'plain';
   flat?: Corner[];
   as?: 'div' | 'article' | 'section';
 };
@@ -31,6 +33,7 @@ const flatClass: Record<Corner, string> = {
     'relative rounded-box',
     surface === 'gray' && 'bg-bg-surface',
     surface === 'brand-webflow' && 'bg-bg-brand-webflow',
+    surface === 'plain' && 'py-40 tablet:py-56 desktop:py-80',
     surface === 'outline' && 'outline-[length:--spacing(1)] -outline-offset-[--spacing(1)] outline-dashed outline-border-divider',
     flat.map((c) => flatClass[c]),
     className,

@@ -1,7 +1,8 @@
 ---
 /**
  * Home "How I work with AI" (cards proposal 2027-01-01, no Figma node yet: PENDIENTE). Sits after the case studies.
- * Section header + one white card per way of working: title · what I do (no links, Matías 2027-01-01), and a small artwork in a grey panel below.
+ * On white (Box surface="plain", with its own air above and below; Matías 2027-01-01): grey cards, white art panels.
+ * Section header + one grey card per way of working: title · what I do (no links, Matías 2027-01-01), and a small artwork in a grey panel below.
  * Hierarchy (Matías 2027-01-01): title Body/XL at weight 500, line height 23 (sans) over body Body/LG (13 on every mode),
  *   so the title leads clearly; gap 8. Body/Summary (15 on Desktop) sat too close to the 17 title.
  * Grid: 1 column on Mobile, 2 from Tablet, one row of 4 from Desktop. Text block: padding 12.
@@ -29,7 +30,7 @@ const arts = {
 ---
 
 <Section aria-label="How I work with AI">
-<Box>
+<Box surface="plain">
   <Container1920 class="flex flex-col gap-gap">
     <SectionHeader eyebrow="How I work with AI" headline="Agentic design, agentic development, *human ownership.*" />
     <ul class="grid grid-cols-1 gap-gap tablet:grid-cols-2 desktop:grid-cols-4">
@@ -37,12 +38,12 @@ const arts = {
         aiWays.map(({ art, title, text }) => {
           const { Art, w, h, fw } = { fw: 0.6, ...arts[art] };
           return (
-            <li class="flex min-w-0 flex-col justify-between gap-gap rounded-box bg-bg-surface-raised p-gap">
+            <li class="flex min-w-0 flex-col justify-between gap-gap rounded-box bg-bg-surface p-gap">
               <div class="flex flex-col items-start gap-8 p-12">
                 <h3 class="type-body-xl leading-[--spacing(23)] font-[500] text-balance text-text-primary">{title}</h3>
                 <p class="type-body-lg text-text-secondary">{text}</p>
               </div>
-              <div class="flex h-208 items-center justify-center overflow-hidden rounded-inner bg-bg-surface desktop:h-200">
+              <div class="flex h-208 items-center justify-center overflow-hidden rounded-inner bg-bg-surface-raised desktop:h-200">
                 <div data-art-fit data-w={w} data-h={h} data-fw={fw} class="shrink-0 [zoom:0.6]"><Art /></div>
               </div>
             </li>
