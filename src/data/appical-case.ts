@@ -2,7 +2,8 @@
  * Appical case study (/case-studies/appical). One subject: a system the client's marketing team runs without developers.
  * Subject chosen by what the job offers ask for (Matías, 2026-12-30). In his tracker, 69 of the 87 Dream and OK offers with text mention design systems.
  * Source: Matías's own text in "mpitters.com — contenido", tab "Case study · Appical" (2026-11-24, narrative version).
- * PENDIENTE (Matías): what changed after launch (pages published since, traffic, leads), project duration, a quote from the client.
+ * Duration, handover and ownership today: Matías's answers (MPI-50, 2027-01-01).
+ * PENDIENTE (Matías): figures after launch (pages published since, traffic, leads) and a quote from the client.
  * Reading format: the headlines alone tell the story, in order. Only the H1 uses *asterisks* for the italic accent.
  */
 export const appical = {
@@ -16,7 +17,7 @@ export const appical = {
     subtitle: 'Our main user wasn’t the visitor. It was Appical’s marketing team. They built 10+ pages on their own before launch.',
     facts: [
       { label: 'Role', value: 'Team lead, Webflow lead and developer' },
-      { label: 'Timeline', value: 'Launched in 2023. Still live today' },
+      { label: 'Timeline', value: '5 months. Launched in 2023, still live today' },
       { label: 'Client', value: 'Appical, an employee journey platform' },
     ],
   },
@@ -69,11 +70,18 @@ export const appical = {
       'On the other side, four people from Appical. Project owner, designer, content marketing and marketing ops. They were the ones who would run the site.',
     ],
   },
-  outcome: {
-    headline: 'They built 10+ pages without us.',
+  handover: {
+    headline: 'They built 10+ pages before launch, without us.',
     text: [
-      'Before launch, and with no dev help. The site launched in 2023 and is still live today.',
-      'What I keep most isn’t the number. It’s building something with so many people, on both sides.',
+      'We set the site up from the start so that ownership could move to Appical’s marketing team. We built it and launched it with them, not for them.',
+      'We ran training sessions so they could work on their own. The pages they built before launch, with no dev help, were the proof that they could.',
+    ],
+  },
+  outcome: {
+    headline: 'Years later, the site is still theirs.',
+    text: [
+      'The project took five months and launched in 2023. Today the same team still has full ownership of the site.',
+      'What I keep most isn’t the number of pages. It’s building something with so many people, on both sides.',
     ],
   },
 };

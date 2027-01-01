@@ -30,7 +30,9 @@ const { before, after } = centiment.collaboration;
   <StoryChapter {...cs.model} />
   <StoryChapter headline={cs.levels.headline} text={cs.levels.text}><StoryList items={cs.levels.list} /></StoryChapter>
   <StoryChapter {...cs.roles}><div class="rounded-box bg-bg-surface p-gap"><RoleRules /></div></StoryChapter>
+  <StoryChapter {...cs.removed} />
   <StoryChapter headline={cs.edges.headline} text={cs.edges.text}><StoryList items={cs.edges.list} /></StoryChapter>
+  <StoryChapter headline={cs.pricing.headline} text={cs.pricing.text}><StoryList items={cs.pricing.list} /></StoryChapter>
   <StoryChapter {...cs.others} />
   <StoryChapter {...cs.outcome} />
 
