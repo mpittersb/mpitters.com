@@ -1,3 +1,4 @@
+import { figmaLinks } from './figma-links';
 import type { FlagCode } from '../lib/assets';
 
 /**
@@ -10,6 +11,7 @@ export const centiment = {
     // \n = line break (Figma breaks the line after "facelift." in every breakpoint).
     headline: 'Hired for a facelift\nBuilt *the foundations*',
     subtitle: 'A UI refresh became a design system, a shared data model and a design team.',
+    figma: figmaLinks.centiment,
     tools: [
       { name: 'Figma', logo: 'figma-chip', bg: '#1e1e1e' },
       { name: 'Linear', logo: 'linear', bg: '#5e6ad2' },

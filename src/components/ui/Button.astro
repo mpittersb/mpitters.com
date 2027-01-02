@@ -16,7 +16,8 @@
  *     compactBelowMd → icon-only 36×36 circle on Mobile (Figma Variant=Icon only) (decision D5);
  *     the label stays for screen readers.
  *     iconOnly       → Figma Variant=Icon only on every breakpoint (slider arrows, Work item).
- * - icon: arrow-right (default), arrow-left (the right arrow mirrored, Figma "Previous"), arrow-up-right.
+ * - icon: arrow-right (default), arrow-left (the right arrow mirrored, Figma "Previous"), arrow-up-right,
+ *     figma (the Figma logo in colour, before the label: "View in Figma", 2027-01-02).
  * - decorative: the button sits inside a bigger link (Work item): a <span>, hidden from screen readers,
  *     styled as enabled.
  *
@@ -24,6 +25,7 @@
  */
 import ArrowRight from '../../assets/icons/arrow-right-18.svg';
 import ArrowUpRight from '../../assets/icons/arrow-up-right.svg';
+import FigmaLogo from '../../assets/logos/figma-16.svg';
 
 interface Props {
   label: string;
@@ -31,7 +33,7 @@ interface Props {
   variant?: 'primary' | 'secondary' | 'outline';
   /** State: no action, gray. A link without `href` (and not a form button) is also disabled. */
   disabled?: boolean;
-  icon?: 'arrow-right' | 'arrow-left' | 'arrow-up-right';
+  icon?: 'arrow-right' | 'arrow-left' | 'arrow-up-right' | 'figma';
   external?: boolean;
   compactBelowMd?: boolean;
   iconOnly?: boolean;
@@ -100,6 +102,7 @@ const outlineDisabled = 'cursor-default ring-border-divider text-text-tertiary';
     className,
   ]}
 >
+  {icon === 'figma' && <FigmaLogo aria-hidden="true" class="-my-4 h-16 w-auto shrink-0" />}
   <span class:list={[compactBelowMd && 'max-tablet:sr-only', iconOnly && 'sr-only']} data-label>{label}</span>
-  <Icon aria-hidden="true" class:list={['size-12 shrink-0', icon === 'arrow-left' && '-scale-x-100']} />
+  {icon !== 'figma' && <Icon aria-hidden="true" class:list={['size-12 shrink-0', icon === 'arrow-left' && '-scale-x-100']} />}
 </Tag>

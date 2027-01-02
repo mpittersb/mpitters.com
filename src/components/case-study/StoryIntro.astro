@@ -2,21 +2,24 @@
 /**
  * Intro of a case study in reading format (approved by Matías, 2026-12-30): H1, one sentence with the result, and the facts as a plain list.
  * No box, no eyebrow. Text styles: Display/XL, Body/XL, Body/LG.
- * Spacing (D15): top 28 / 40 / 80 · H1 → sentence 16 / 20 · sentence → facts 28 / 40. Facts: 1 column on Mobile, 2 from Tablet, 3 from Desktop.
+ * Spacing (D15): top 28 / 40 / 80 · H1 → sentence 16 / 20 · sentence → "View in Figma" 16 / 20 · sentence or button → facts 28 / 40. Facts: 1 column on Mobile, 2 from Tablet, 3 from Desktop.
  */
 import Section from '../layout/Section.astro';
 import Container1920 from '../layout/Container1920.astro';
 import Headline from '../ui/Headline.astro';
 import AccentText from '../ui/AccentText.astro';
+import ViewInFigma from '../ui/ViewInFigma.astro';
 
 interface Props {
   /** \n = line break, *asterisks* = italic accent (only here: chapter headlines have none). */
   headline: string;
   subtitle: string;
+  /** Link to the page of this case in the public Figma file. */
+  figma?: string;
   facts: { label: string; value: string }[];
 }
 
-const { headline, subtitle, facts } = Astro.props;
+const { headline, subtitle, figma, facts } = Astro.props;
 ---
 
 <Section aria-label="Intro">
@@ -26,6 +29,7 @@ const { headline, subtitle, facts } = Astro.props;
         {headline.split('\n').map((line, i) => <>{i > 0 && <br />}<AccentText text={line} /></>)}
       </Headline>
       <p class="type-body-xl max-w-563 text-text-secondary">{subtitle}</p>
+      {figma && <ViewInFigma href={figma} />}
     </div>
     <dl class="type-body-lg grid grid-cols-1 gap-x-28 px-header-padding tablet:grid-cols-2 desktop:grid-cols-3">
       {

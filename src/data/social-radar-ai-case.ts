@@ -8,6 +8,8 @@
  * PENDIENTE (Matías): time saved per week, a real screenshot of the inbox to compare the drawing with.
  * Reading format: the headlines alone tell the story, in order. Only the H1 uses *asterisks* for the italic accent.
  */
+import { figmaLinks } from './figma-links';
+
 export const socialRadarAi = {
   meta: {
     title: 'Social Radar: when the AI asks · Matías Pitters',
@@ -17,6 +19,7 @@ export const socialRadarAi = {
   intro: {
     headline: 'The AI decides.\n*Or it asks me*',
     subtitle: 'Social Radar lists Latin dance events across Spain. An AI finds them on Instagram, and 70% go in with no human touch. I designed what it can do alone and when it needs a person.',
+    figma: figmaLinks.socialRadarAi,
     facts: [
       { label: 'Role', value: 'Founder and product designer. End to end' },
       { label: 'Timeline', value: 'Nov 2025 – today' },

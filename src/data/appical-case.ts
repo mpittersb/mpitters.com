@@ -6,6 +6,8 @@
  * PENDIENTE (Matías): figures after launch (pages published since, traffic, leads) and a quote from the client.
  * Reading format: the headlines alone tell the story, in order. Only the H1 uses *asterisks* for the italic accent.
  */
+import { figmaLinks } from './figma-links';
+
 export const appical = {
   meta: {
     title: 'Appical: a marketing site built like a product · Matías Pitters',
@@ -15,6 +17,7 @@ export const appical = {
   intro: {
     headline: 'A marketing site,\n*built like a product*',
     subtitle: 'Our main user wasn’t the visitor. It was Appical’s marketing team. They built 10+ pages on their own before launch.',
+    figma: figmaLinks.appical,
     facts: [
       { label: 'Role', value: 'Team lead, Webflow lead and developer' },
       { label: 'Timeline', value: '5 months. Launched in 2023, still live today' },

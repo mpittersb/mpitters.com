@@ -10,6 +10,8 @@
  * Version 1 (cards with too much information, very deep filters) and why it was dropped: told by Matías, 2026-12-30. PENDIENTE: a screenshot of version 1.
  * Reading format: the headlines alone tell the story, in order.
  */
+import { figmaLinks } from './figma-links';
+
 export const socialRadar = {
   meta: {
     title: 'Social Radar: what goes on the card · Matías Pitters',
@@ -19,6 +21,7 @@ export const socialRadar = {
   intro: {
     headline: 'One card, little space.\n*I asked 80 dancers what to keep*',
     subtitle: 'Social Radar lists Latin dance events across Spain. My first listing showed too much. I simplified it, and asked the people who use it what the card had to say first.',
+    figma: figmaLinks.socialRadar,
     facts: [
       { label: 'Role', value: 'Founder and product designer. End to end' },
       { label: 'Timeline', value: 'Nov 2025 – today' },

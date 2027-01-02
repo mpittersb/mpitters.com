@@ -98,6 +98,7 @@ Inventario de lo construido, de dónde sale en Figma y qué falta. Complementa a
 | `ThreeUpCard` | Cards de 3 columnas: verticales en Desktop, horizontales (texto 30 % · arte) en Tablet y Tablet L, apiladas en Mobile |
 | `WindowCard` | Ventanas de UI de 1104: ancladas con `window-inset` y centradas por encima de `window-slot` |
 | `StoryIntro` · `StoryChapter` · `StoryList` · `StoryNext` | Estructura de los casos a fondo (formato de lectura): intro con 3 datos, capítulos, listas cortas y enlaces a los otros casos. `MoreCases` queda solo en la página general de Centiment |
+| `ViewInFigma` | Botón "View in Figma" al principio de cada caso (`Button icon="figma"`, 2027-01-02). Enlaza a la portada del caso en el archivo público "Matías Pitters · Case studies"; enlaces en `src/data/figma-links.ts` |
 | `RoleRules` · `LogicRule` · `ApprovalChecks` | Pieza interactiva protagonista de cada caso (`src/scripts/case-interactions.ts`). `OptionPills`: radios en forma de pill |
 | `PipelineRun` · `PageBuilder` | Pieza interactiva de Social Radar IA (elegir un post) y de Appical (elegir bloques) |
 | `QuestionTypes` | Los 15 tipos de pregunta como `Tag` (también en `/case-studies/centiment`) |

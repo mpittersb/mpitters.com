@@ -9,6 +9,7 @@ import Box from '../../components/layout/Box.astro';
 import Container1920 from '../../components/layout/Container1920.astro';
 import Headline from '../../components/ui/Headline.astro';
 import HeroHeader from '../../components/ui/HeroHeader.astro';
+import ViewInFigma from '../../components/ui/ViewInFigma.astro';
 import AccentText from '../../components/ui/AccentText.astro';
 import SectionHeader from '../../components/ui/SectionHeader.astro';
 import MetricCard from '../../components/ui/MetricCard.astro';
@@ -58,6 +59,7 @@ const waysArt = { tooling: WaysTooling, ready: WaysReadyForDev, ownership: WaysO
         <div class="flex flex-col gap-12 px-header-padding py-12 tablet:gap-28 tablet:pt-40 tablet:pb-0 tablet-l:grid tablet-l:grid-cols-3 tablet-l:gap-x-28 tablet-l:gap-y-16">
           <HeroHeader eyebrow={cs.intro.eyebrow} subtitle={cs.intro.subtitle} size="xl" tone="tertiary" class="tablet-l:col-span-2 tablet-l:max-w-563 tablet-l:min-w-268">
             {cs.intro.headline.split('\n').map((line, i) => <>{i > 0 && <br />}<AccentText text={line} /></>)}
+            <ViewInFigma slot="action" href={cs.intro.figma} />
           </HeroHeader>
           <ul class="flex flex-wrap content-start gap-8 tablet-l:justify-end tablet-l:gap-12" aria-label="Tools">
             {cs.intro.tools.map((t) => <li><Chip logo={t.logo} bg={t.bg} label={t.name} shadow={false} /></li>)}

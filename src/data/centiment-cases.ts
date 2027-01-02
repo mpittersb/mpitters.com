@@ -7,6 +7,8 @@
  * Admin+, pricing and where logic lives: Matías's answers (MPI-50, 2027-01-01) and the alternatives on his FigJam boards.
  * Headlines use *asterisks* around the italic accent fragment (brief §11.1.2); \n = line break.
  */
+import { figmaLinks } from './figma-links';
+
 export interface CaseLink {
   key: string;
   title: string;
@@ -50,6 +52,7 @@ export const collaboration = {
   intro: {
     headline: 'From shared surveys\nto *shared workspaces*',
     subtitle: 'Access was granted survey by survey. I led the design of the model that replaced it. We designed it in four months, and it is live today.',
+    figma: figmaLinks.centimentCollaboration,
     facts: [
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Duration', value: 'Feb – Jun 2025' },
@@ -224,6 +227,7 @@ export const surveyBuilder = {
     headline: 'Once free.\nNow *a revenue line*',
     subtitle:
       'Centiment gave its survey builder away. I led the redesign, and it became a new subscription-based revenue line.',
+    figma: figmaLinks.centimentSurveyBuilder,
     facts: [
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Duration', value: 'Nov 2023 – Aug 2025' },
@@ -351,6 +355,7 @@ export const designSystem = {
   intro: {
     headline: 'A design system\n*a team can run*',
     subtitle: 'I built the library from zero. Then I wrote the rules that keep it standing without me. The product is still built on it.',
+    figma: figmaLinks.centimentDesignSystem,
     facts: [
       { label: 'Role', value: 'Product Design Lead' },
       { label: 'Duration', value: 'Nov 2023 – Aug 2025' },
