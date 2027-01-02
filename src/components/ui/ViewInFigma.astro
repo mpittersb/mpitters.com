@@ -1,0 +1,10 @@
+---
+/** "View in Figma" at the top of a case study: opens the page of that case in the public Figma file (src/data/figma-links.ts). */
+import Button from './Button.astro';
+
+interface Props {
+  href: string;
+}
+---
+
+<div class="flex"><Button label="View in Figma" href={Astro.props.href} variant="secondary" icon="figma" external /></div>

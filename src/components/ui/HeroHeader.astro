@@ -9,6 +9,7 @@
  *
  * `size`: display style of the H1 (Home = lg, case studies = xl).
  * `subtitle`: optional, \n = line break (/web-design).
+ * Slot `action`: optional button under the subtitle, 8 more than the text gap (Centiment: "View in Figma").
  * `tone`: subtitle colour. Hero uses subtle, Centiment tertiary (PENDIENTE: unify in Figma).
  */
 import Headline from './Headline.astro';
@@ -31,4 +32,5 @@ const { eyebrow, subtitle, size = 'lg', tone = 'subtle', class: className } = As
     <Headline as="h1" style={`display-${size}`}><slot /></Headline>
   </div>
   {subtitle && <p class:list={['type-heading-md whitespace-pre-line', tone === 'subtle' ? 'text-text-subtle' : 'text-text-tertiary']}>{subtitle}</p>}
+  {Astro.slots.has('action') && <div class="pt-8"><slot name="action" /></div>}
 </div>
